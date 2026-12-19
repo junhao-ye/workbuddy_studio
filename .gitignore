@@ -1,0 +1,14 @@
+# Local previews, editor settings and temporary files
+/.hallmark/
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+node_modules/
+.env
+.env.*
+
+# Superseded contact image, kept locally only
+/assets/wechat-qr.jpg
