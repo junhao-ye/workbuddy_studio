@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkBuddy 功能进阶：让 AI 从「会回答」到「能干活」 · WorkBuddy工作坊</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script defer src="../assets/language.js"></script>
+  
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../index.html#route" class="">学习路线</a>
+      <a href="../index.html#resources" class="active">课程与实践</a>
+      <a href="../solutions.html" class="">解决方案库</a>
+      <a href="../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main>
+            <div class="detail-hero">
+              <div class="container">
+                <div class="breadcrumb"><a href="../index.html">首页导航</a><span class="sep">/</span><a href="../index.html#resources">课程</a><span class="sep">/</span><span>WorkBuddy 功能进阶：让 AI 从「会回答」到「能干活」</span></div>
+                <h1>WorkBuddy 功能进阶：让 AI 从「会回答」到「能干活」</h1>
+                <p class="detail-sub">讲透连接—能力—知识—角色闭环，动手建专家、技能包并配置 MCP 读取文档</p>
+                <div class="detail-meta">
+                  <span class="pill pill-course">系统课程</span>
+                  <span class="pill pill-video">图文整理版（源自 49 分钟 视频 · 1 节）</span>
+                  <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">文件处理</span> <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">办公协作</span> <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">专家</span> <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">技能</span> <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">连接器</span>
+                </div>
+              </div>
+            </div>
+            <div class="container editorial-layout">
+              <aside class="editorial-side">
+                
+                <h4>本章内容大纲</h4>
+                <div id="section-outline"></div>
+                <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
+                  <a id="dl-txt" class="dl-btn" href="#" download>下载完整 .txt 逐字稿</a>
+                </div>
+              </aside>
+              <div class="editorial-main">
+                <section class="summary-panel" id="ai-summary-panel"></section>
+                <article class="transcript-article">
+                  <div class="transcript-head">
+                    <div>
+                      <span class="section-kicker" style="margin-bottom:4px">ILLUSTRATED TRANSCRIPT</span>
+                      <h2 style="margin:0;font-size:22px" id="transcript-title">完整图文逐字稿</h2>
+                    </div>
+                    <div class="transcript-tools">
+                      <input id="seg-search" type="search" placeholder="搜索逐字稿关键词...">
+                      <span id="seg-count" style="font-size:12px;color:var(--muted)"></span>
+                    </div>
+                  </div>
+                  <div id="transcript-body"></div>
+                </article>
+                <section class="summary-panel intro-md"><h3>官方课程简介</h3><h3>课程简介</h3>
+<p>先讲清 MCP／Skill／RAG／专家模式四个概念的「连接—能力—知识—角色」闭环与三条升维路线，再完整演示用 expert-manager 建「周报撰写助手」专家、用 skill-creator 建「自动处理客户邮件」技能包并展示 SKILL.md、在 mcp.json 配置腾讯文档 MCP 读取假合同 PDF 出风险报告、召唤「软件开发团队」专家团做贪吃蛇游戏；让学员能把个人经验固化成可复用的专家、技能与连接能力。</p>
+<h3>课程目标</h3>
+<p>能说清 MCP、Skill、RAG、专家模式分别管连接、能力、知识、角色的分工与闭环；用 expert-manager 固化周报助手，用 skill-creator 打包客户邮件技能包并读懂 SKILL.md，配好腾讯文档连接读取合同 PDF 出风险提示；产出可复用、可交付的专家、技能与连接配置；并清楚外部文档授权、第三方技能上传与合同风险结论要人工审核，配置出错会直接影响结果。</p></section>
+              </div>
+            </div>
+            <script id="video-lessons-data" type="application/json">[{"lessonId": "2128070739502911488", "title": "WorkBuddy 功能进阶：让 AI 从「会回答」到「能干活」", "durationSec": 2969.088, "txtSrc": "../media/transcripts/2128070737894117376_2128070739502911488.txt", "hasTranscript": true, "keyframeCount": 21, "sections": [{"index": 1, "title": "痛点引入与四大高阶能力全景定位", "excerpt": "分析常规对话风格不稳、反复返工的痛点，引出 MCP、Skill、RAG 与专家模式四大核心概念及其各自解决的问题。", "startTs": "00:00", "endTs": "07:14", "blocks": [{"type": "para", "start": 0.0, "end": 72.44, "ts": "00:00", "text": "我们今天一起来学习和探讨 WorkBuddy 的功能进阶探索，主要讲解 MCP、Skill、RAG 以及专家模式。相信前面我们已经打下了一些基础，已经能让 AI 帮助我们处理一些单次任务了。但真正让人头痛的可能是另一层场景：能不能让 AI 不止一次地帮我们做工作，而是重复地做一件事，或者持续地做一件事，并且在持续过程中越用越懂你？这一章我们将把这件事讲透。首先讲几个常见场景，大家大概率都遇到过：场景一，让 AI 帮我写周报，但风格完全不对，大改好几次之后才最终形成自己想要的，花的时间可能比从一开始自己完成还要更长；场景二，让 AI 帮我做个表。"}, {"type": "figure", "ts": "00:00", "ts_sec": 0.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_00000.jpg", "caption": "我们今天一起来学习和探讨 WorkBuddy 的功能进阶探索，主要讲解 MCP、Skill、RAG 以及专家模式。相信前面我们已经打下了一些基础，已经能让 AI 帮助我们处理一些单…"}, {"type": "para", "start": 72.44, "end": 148.56, "ts": "01:12", "text": "还是得一步步教它怎么弄，最后自己既要做还要教，花的时间也比较长；第三种场景，就是让 AI 帮你审合同、写方案，结果它给的建议都比较泛，根本用不着，输出了大量无用的废话。其实我们都在同一个坑里面，接下来我带大家看看如何避坑。本次课程我先把整体脉络带大家了解一下：第一层，先把基础概念都搞明白；然后再看怎么样把 AI 调教得更专业，把最终的知识经验沉淀成资产，真正做到越来越好用。下面来看第一部分内容，相信之前的课程已经让大家对 WorkBuddy 有了一定了解，这一章我们将带领大家往更深处走，首先来看刚才说到的四个核心概念。"}, {"type": "figure", "ts": "01:45", "ts_sec": 105.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_00105.jpg", "caption": "还是得一步步教它怎么弄，最后自己既要做还要教，花的时间也比较长；第三种场景，就是让 AI 帮你审合同、写方案，结果它给的建议都比较泛，根本用不着，输出了大量无用的废话。其实我们都在…"}, {"type": "para", "start": 148.56, "end": 224.82, "ts": "02:28", "text": "MCP、Skill、RAG 以及专家模式，先把这四个概念理清楚，后面遇到高阶进阶功能你都能一眼看穿，别被这些概念给吓到了。其实这几个概念一句话就能讲明白：MCP 其实就是 AI 连接外界系统的通道；Skill 是让 AI 配上对应的操作手册；RAG 是让 AI 先查资料再做回答。因为平时如果我们没有配对应的资料库，基于预设模型给出来的回答可能会存在幻觉，可能是答非所问，甚至完全没有的东西它都可能虚构出来。如果我们给它配置相应的资料库，它就可以参考资料库，最终给出相应答案并标出出处。而专家模式，其实就是让 AI 换上一个更加专业的角度。"}, {"type": "para", "start": 224.82, "end": 293.94, "ts": "03:44", "text": "来帮我们回答问题。先快速过一遍，后面都会逐个展开落地。这四个概念构成了 WorkBuddy 进阶功能的底层逻辑，缺一不可。我们先看 MCP，MCP 的全称是 Model Context Protocol（模型上下文协议），它决定了 AI 怎么连接外部系统，是其他能力落地的基础，对应就是一个连接器。比如后面给大家演示访问我的腾讯文档，这时候我们就需要配置 MCP 的相应配置，才可以访问到自己腾讯文档上面的内容。第二个是 Skill（技能），给 AI 配对应的操作手册或者工具包，让它学会按流程办事，也就是我们的 SOP。"}, {"type": "figure", "ts": "04:00", "ts_sec": 240.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_00240.jpg", "caption": "来帮我们回答问题。先快速过一遍，后面都会逐个展开落地。这四个概念构成了 WorkBuddy 进阶功能的底层逻辑，缺一不可。我们先看 MCP，MCP 的全称是 Model Conte…"}, {"type": "para", "start": 293.94, "end": 369.04, "ts": "04:53", "text": "标准的操作流程就可以通过 Skill 来生成。第三个是 RAG，也就是 Retrieval-Augmented Generation（检索增强生成），方便我们解决 AI 容易编造信息的毛病，必须通过从资料库中查找资料再回答，这样回答的内容才会更加贴合我们需要的知识。最后一个是专家模式，就是给 AI 套上一层更专业的提示，让它能输出更有专业度的信息。这四块结合起来，就像是从连接、到能力、到知识、再到角色这样一个完整的闭环。大家也不用担心一下子记不住这四个对应的概念，接下来每一页都会拆开细讲，这里先有个整体印象，后面遇到这些概念。"}, {"type": "para", "start": 369.04, "end": 429.06, "ts": "06:09", "text": "就会自动对上号。MCP 可以理解为调通外部或者我们自己的私有业务系统，打通这个环节；Skill 其实就是操作流程，先做什么、再做什么、最后做什么，形成一个 Skill；RAG 其实就是我们的资料库，你可以理解为 AI 可能本身不具备相应的能力，但如果我给它一些知识，它就可以通过这些知识去做检索，把对应的知识片段投递到大模型里面去，这个时候大模型生成出来的最终交付或文件，就已经比较贴合我们最终的需求了。"}, {"type": "para", "start": 429.06, "end": 434.62, "ts": "07:09", "text": "专家模式其实就是整体修改我们的提示词。"}]}, {"index": 2, "title": "底层原理解析：MCP、Skill、RAG 与专家模式", "excerpt": "逐一剖析 MCP 开放协议数据流、Skill 安装注册与自动触发机制、RAG 检索消除幻觉与突破训练时效、以及专家模式 System Prompt 的三大价值。", "startTs": "07:14", "endTs": "16:08", "blocks": [{"type": "para", "start": 434.62, "end": 511.78, "ts": "07:14", "text": "让回答更有深度。下面来看 MCP，也就是 AI 与外界系统的标准连接。先看 MCP 能解决什么痛点：以前每接一个外部系统都要单独写一套对接代码，系统一多，维护起来就比较乱，这也是传统应用程式开发的结果。MCP 做的事情相对简单，在 AI 和外部系统之间构建一层标准协议，统一用一套标准，把各家不同的 API 翻译成 AI 能懂的统一格式，就类似于我们用 U 盘拷数据，大家使用的都是统一的 USB 协议。从图中看就是三段原理：最左边是 LLM 大模型发请求。"}, {"type": "para", "start": 511.78, "end": 584.52, "ts": "08:31", "text": "中间是 MCP 协议层，负责翻译和路由；最右边是到 MCP Server 端，持有资源和工具。落到 WorkBuddy 上面，像 QQ 邮箱、腾讯文档这些连接器都跑在 MCP 上，自建系统也能通过编辑 mcp.json 文件来接进来。说白了，就是让 AI 跟外部系统之间的连接形成标准的数据流，这就是 MCP 的整体特点。接下来再看 Skill，Skill 其实就是给 AI 加上专业能力。Skill 的整个生命周期有四步：起点是安装，从技能市场上可以搜索需要的 Skill，安装完之后，系统就会把它注册到对应的工具列表里面去。"}, {"type": "figure", "ts": "09:15", "ts_sec": 555.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_00555.jpg", "caption": "中间是 MCP 协议层，负责翻译和路由；最右边是到 MCP Server 端，持有资源和工具。落到 WorkBuddy 上面，像 QQ 邮箱、腾讯文档这些连接器都跑在 MCP 上，…"}, {"type": "para", "start": 584.52, "end": 642.44, "ts": "09:44", "text": "当我们在 WorkBuddy 里面输入相关话语时，如果满足触发条件，它就会自动调用这个 Skill。核心环节是识别，AI 会分析你的话，自动判断要不要调用某个 Skill。就像刚才说的，只要某些关键词达到触发条件，它就会直接在跟大模型交互的过程中调用该 Skill，不需要手动指定；当然，你也可以直接通过斜杠手动指定并调用 Skill。匹配上之后就进行执行，AI 会按照 SKILL.md 里面写好的步骤来做。我们的 Skill 有一个对应的文件，里面写好了整个标准工作流是怎么做的，第一步做什么、第二步做什么、第三步做什么。"}, {"type": "para", "start": 642.44, "end": 711.68, "ts": "10:42", "text": "最后做什么，以及输出的格式是什么样的，在 SKILL.md 文件里面都会写清楚。最后一步是输出，把执行结果整理好交给你。整个链路是一次安装，只需要第一次安装，后面就可以不断地反复调用。它背后的逻辑，其实就是通过 SKILL.md 这份操作手册来支撑整个 Skill 的使用，里面会写清楚触发条件、执行步骤和支持脚本，AI 照着它干活就可以了。后面会带大家演示怎么创建对应的 Skill。接下来再看 RAG（检索增强生成），它解决的主要问题是 AI 容易瞎编的毛病，也就是幻觉。"}, {"type": "figure", "ts": "11:45", "ts_sec": 705.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_00705.jpg", "caption": "最后做什么，以及输出的格式是什么样的，在 SKILL.md 文件里面都会写清楚。最后一步是输出，把执行结果整理好交给你。整个链路是一次安装，只需要第一次安装，后面就可以不断地反复调…"}, {"type": "para", "start": 711.68, "end": 785.46, "ts": "11:51", "text": "传统模式下 AI 只能凭训练时的记忆来回答，因为大模型训练出来之后，知识就截止到那个时间点之前，之后的东西它是不知道的，而且有些比较专业的东西它也不知道。我们肯定需要在初始模型之上，额外引入现在需要的技术或经验，让它能为我们提供相应操作。比如碰到企业内部的新政策、新数据，大模型是没有办法的，只能瞎猜，这个时候就一定要使用到资料库了。RAG 的思路比较直接，反馈答案的时候是先查资料再作答，不是凭记忆回答。流程里面也分四步：用户提问，系统去资料库里。"}, {"type": "para", "start": 785.46, "end": 859.46, "ts": "13:05", "text": "检索相应的文档，把找到的文档和原问题拼在一起当上下文，直接扔给 AI，最后 AI 基于这些真实材料生成相应答案。这样做的好处也很直接，就是答案有据可查，它不是瞎编的，而是有出处的，可以引用对应的数据源，能够突破训练时间限制，拿到最新信息，还会自动标出引用来源，方便我们溯源。最终就是一句话：它让 AI 从凭记忆作答，变成了查了资料再给出比较准确的答案。接下来我们再看专家模式，就是给 AI 换上一个更加专业的角色。专家模式说白了，其实就是给 AI 换一套 System Prompt（系统提示词）。"}, {"type": "para", "start": 859.46, "end": 930.86, "ts": "14:19", "text": "这样一个框架，它定义扮演什么角色、定义什么语境，以及按什么风格来做内容输出。比如同一句话“要不要做这个项目”，普通 AI 可能会列出项目的利与弊；但如果你切换到一个法务专家的角度，就会从合规、风险角度切入，给出更专业的回答。它有三大价值：术语更专业，输出有支撑，还能主动提示合规风险。这三个事例大家可以感受一下：法务顾问会引用对应的法律法规条款，做到回答有据可查；财务专家会给出数据模型、做模型分析，并给出实际数据参考，最终答案是有参考依据的；架构师则会给出技术选型的评比。"}, {"type": "para", "start": 930.86, "end": 968.14, "ts": "15:30", "text": "给出一套更适合你的方案。从更加专业的角度去处理问题时，它给出的建议是完全不一样的。用专家模式的核心就是遇到专业领域问题时，别让 AI 通用地应答，可以切换一个更加专业的专家视角，输出质量就可以立马上一个台阶。这就是四个概念，这里也给大家阐述清楚了。"}]}, {"index": 3, "title": "三条进阶路线与系统级协同架构", "excerpt": "对比切换专家、沉淀 Skill 与接入 MCP 三条路径的适用场景，说明三者如何互补打通腾讯邮箱、腾讯文档等业务流。", "startTs": "16:08", "endTs": "19:33", "blocks": [{"type": "para", "start": 968.14, "end": 1044.5, "ts": "16:08", "text": "聊完四个概念之后，接下来看怎么落地，最终还是要看实际怎么动手。在第二章，我们来讲能力提升的三条路线：切换专家模式、安装技能、配置连接器，以及怎么组合使用让 AI 更加专业。三条线路各有侧重点：切专家适合快速获得某个领域的专业回答；安装技能适合把固定流程沉淀下来反复调用，按统一标准反复使用；配置连接器适合让 AI 直接读取你自己的业务系统数据，打通外部链路。三条路线不是非此即彼，后面会演示怎么按场景组合，让能力叠加而不是堆砌。如果想让 AI 像专业同事一样和我们工作，这一页把三条线路放在了一张图上。"}, {"type": "figure", "ts": "17:15", "ts_sec": 1035.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_01035.jpg", "caption": "聊完四个概念之后，接下来看怎么落地，最终还是要看实际怎么动手。在第二章，我们来讲能力提升的三条路线：切换专家模式、安装技能、配置连接器，以及怎么组合使用让 AI 更加专业。三条线路…"}, {"type": "para", "start": 1044.5, "end": 1112.92, "ts": "17:24", "text": "切专家、安装技能和配置连接器，主要是看它们各自补什么短板。切专家解决的是通用模型没有行业深度、回答问题比较泛的问题；安装技能补的是能力边界，遇到特殊格式文件或专业任务时就不会抓瞎；配置连接器则是打通系统隔离，让 AI 能够读取外部系统数据。后面我们会演示 QQ 邮箱、腾讯文档等外部系统，配置好相应连接器之后，就可以直接通过 AI 去查询和处理邮件，或者处理腾讯文档上的文档，也可以在做数据分析或合同合规检查后，把最终文件保存到腾讯文档里。"}, {"type": "para", "start": 1112.92, "end": 1173.32, "ts": "18:32", "text": "光看单点还不够，PPT 下方也给出了一组案例：像法务专家就可以做到自动化审批流，只需要配合 PDF 解析技能，再加上腾讯文档连接器，一路下来就可以从生成、审批到归档全流程自动化，在腾讯文档上直接处理内容，最终生成合规合同并落回腾讯文档。这块要记住，这三条不是二选一，而是可以组合使用的，发挥出来的效果肯定要大于平时单点应付式的任务处理。"}, {"type": "figure", "ts": "19:30", "ts_sec": 1170.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_01170.jpg", "caption": "光看单点还不够，PPT 下方也给出了一组案例：像法务专家就可以做到自动化审批流，只需要配合 PDF 解析技能，再加上腾讯文档连接器，一路下来就可以从生成、审批到归档全流程自动化，在…"}]}, {"index": 4, "title": "路线一实战：自定义「周报专家」演示", "excerpt": "讲解通用型/行业型/个人型角色分类及专家三要素，演示生成周报专家规则、提示补全及使用反斜杠快速调用。", "startTs": "19:33", "endTs": "27:18", "blocks": [{"type": "para", "start": 1173.32, "end": 1250.04, "ts": "19:33", "text": "接下来看路线一：切专家。切专家的底层逻辑，就是把 AI 的 System Prompt（系统提示词）换成更加专业的指令集。方向分类体系分三层，PPT 图片里可以看到：首先是精选场景专家，针对特定工作流做预设，像内容创作、投资分析等，都可以在精选场景专家里找；领域专家可以按业务职能来划分，覆盖技术工程、金融投资、法务安全等；还有按层级分的，从基础业务助手到资深顾问，再到垂直领域大咖等。但我们要知道什么时候需要切专家，这里有几个重要信号：第一个是 AI 回答问题不带专业性，显得太外行。"}, {"type": "para", "start": 1250.04, "end": 1326.12, "ts": "20:50", "text": "这个时候就需要切换到对应的领域专家了；泛泛而谈、没有直接落地时，也需要切产品专家；碰到法律合规这类高风险问题，也必须立马切换法务专家、安全专家，图中也列出了这些判断信号。接下来再看自定义专家，把自己的经验沉淀成角色。当内置专家不够用时，就轮到自定义专家登场了。腾讯这边也给出很多预设专家，在专家市场上可以看到，等一下给大家演示。什么场景值得自己造？有三类：通用型角色，跨行业都能用的方法论，如写作风格指导、代码审查标准等；行业型角色，需要专业知识才能写的，比如医疗器械注册流程等；个人型角色，比如自己的一些 SOP，也就是标准作业流。"}, {"type": "figure", "ts": "21:15", "ts_sec": 1275.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_01275.jpg", "caption": "这个时候就需要切换到对应的领域专家了；泛泛而谈、没有直接落地时，也需要切产品专家；碰到法律合规这类高风险问题，也必须立马切换法务专家、安全专家，图中也列出了这些判断信号。接下来再看…"}, {"type": "para", "start": 1326.12, "end": 1402.44, "ts": "22:06", "text": "操作流以及偏好的输出格式等，别人用不上，但能让你的效率倍增，这就是需要做自定义专家的几种场景。说到把自定义专家写好，有三个关键要素：第一是角色要具体，别光说你是文案，更具体的写法是“你是一个消费品文案策划，擅长用口语化短语传递品牌主张，拒绝形容词堆砌”，这样就显得更专业了；经验要可验证，给数字或案例当锚点；表达要准确，输入要专业，输出格式要锁死。PPT 中也给了一个实际指令示例：“你是一个有五年工作经验的消费品文案策划，操盘过三个消费品牌从 0 到 1 的。"}, {"type": "para", "start": 1402.44, "end": 1474.44, "ts": "23:22", "text": "文案搭建，请以主标题加副标题加一行卖点的格式输出，字数控制在 50 个以内，不用形容词、不用感叹号”等，这就说得非常具体了，而且还要求不要盲目重写。下面我们来看如何做到自定义专家，我切换到 WorkBuddy 上面来。其实我刚才提前生成了一个，因为有时执行时间会比较长，像这边跑完整个过程花了四分钟，所以为了节约时间我提前建好了。我们在做周报撰写助手时，底层调用了 Expert Manager 这个 Skill 来创建对应的周报助手，里面写清楚了写作风格、风格要求、按大的法则组织内容、输出格式。"}, {"type": "figure", "ts": "24:00", "ts_sec": 1440.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_01440.jpg", "caption": "文案搭建，请以主标题加副标题加一行卖点的格式输出，字数控制在 50 个以内，不用形容词、不用感叹号”等，这就说得非常具体了，而且还要求不要盲目重写。下面我们来看如何做到自定义专家，…"}, {"type": "para", "start": 1474.44, "end": 1535.84, "ts": "24:34", "text": "以及下周计划等，这就是专家的模板。具体做的时候，你要根据实际情况输出相应内容，越具体越好，这样 AI 回答问题就会更准确。虽然整个生成过程中没有生成图像，但最终生成的专家在这里是可以看到的，我自动生成了这个周报专家。调用它的时候，它会直接给出相应的规则；不过因为我生成时没有给出很明细的资料，比如流水账或其他相关内容都没给，所以它会提示我去补全。当然，从专家这个入口也能看出来。"}, {"type": "para", "start": 1535.84, "end": 1604.88, "ts": "25:35", "text": "在“专家”和“我的专家”里，就能看到我刚才通过运行 Expert Manager 生成出来的专家。大家也可以试一试，根据自己的要求生成独有的专家。系统里面也有很多预设专家，可以直接召唤使用。它解决的主要是比较专业的行业知识问题，不像行外人看可能会看不明白，让这些专家助手去做处理，输出的内容和知识相对而言就会比较专业。这里除了单专家，还有专家团，等一下也会讲到。这里主要带大家看整个生成过程和逻辑，当然我们去调用它的时候。"}, {"type": "para", "start": 1604.88, "end": 1638.16, "ts": "26:44", "text": "也可以直接通过反斜杠去调用，做专家包的全生命周期运营，这也是由这个 Skill 来生成的。我这边调用这个 Skill 生成完之后，直接就可以在“我的专家”里面看到对应的专家了。我们继续回到 PPT 上面来，刚才讲到自定义专家，接下来再看路线二。"}]}, {"index": 5, "title": "路线二实战：Skill 安装路径与邮件 SOP 解剖", "excerpt": "对比官方、社区与 AI 推荐三种 Skill 安装方式，讲解自定义 Skill 三要素并解压展示客户邮件处理 Skill 的 `SKILL.md` 结构。", "startTs": "27:18", "endTs": "37:38", "blocks": [{"type": "para", "start": 1638.16, "end": 1714.56, "ts": "27:18", "text": "路线二就是安装技能。刚才通过技能来创建专家，系统里面默认也会有一个 Expert Manager 的 Skill，管理专家的整个生命周期，由它直接帮我们生成专家。现在来看路线二“安装技能”，其实就是给 AI 加上可插拔的能力模块。看 PPT 中间这张表，平时办公用得比较多的五个高频技能：比如 XLSX 读取并分析 Excel，能做复杂公式和可视化；PPT 合并拆分也经常会用到；支持文章解析和多语言翻译；PPTX 自动排版可以一键生成演示文稿；还有联网搜索和图片生成。像联网搜索，就可以做到实时抓取全网资讯。"}, {"type": "figure", "ts": "27:15", "ts_sec": 1635.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_01635.jpg", "caption": "路线二就是安装技能。刚才通过技能来创建专家，系统里面默认也会有一个 Expert Manager 的 Skill，管理专家的整个生命周期，由它直接帮我们生成专家。现在来看路线二“安…"}, {"type": "para", "start": 1714.56, "end": 1783.72, "ts": "28:34", "text": "来做交叉印证。因为有时候我们提供了资料库，AI 会去资料库查找，但有些资料可能需要到最新官网去获取以核实信息，用到交叉印证方法时，它就会去官网搜索相应知识内容，看是不是最新的、跟当前资料库有没有冲突。像图像生成，主要是文本转图形加风格迁移等。整个 Skill 的安装有三种方式：第一种是从技能市场搜索，这是首选，也是最安全的，这些 Skill 都得到官方认证，安全且高效；第二种是从 SkillHub 里面复制指令，可以。"}, {"type": "para", "start": 1783.72, "end": 1844.4, "ts": "29:43", "text": "拿到一些社区贡献者开发的新技能，但一般查找时最好还是从技能市场里找；第三种是在处理比较复杂的问题时，AI 也会智能推荐并自动安装一些 Skill。这也是根据当前工作自动匹配的，比如我要对一个 PPT 或 PDF 做相应操作时，在它的思考过程中可以看到，它会自动安装一些解析类的 Skill，方便我们通过读取或 OCR 等方式获取 PDF 上的文字，而不需要自己主动去搜。像这种基本上就是在整个任务过程中，为了解决你的问题。"}, {"type": "figure", "ts": "30:45", "ts_sec": 1845.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_01845.jpg", "caption": "拿到一些社区贡献者开发的新技能，但一般查找时最好还是从技能市场里找；第三种是在处理比较复杂的问题时，AI 也会智能推荐并自动安装一些 Skill。这也是根据当前工作自动匹配的，比如…"}, {"type": "para", "start": 1844.4, "end": 1915.92, "ts": "30:44", "text": "AI 自动进行的智能推荐。接下来再看自定义技能。因为技能市场里的基本都是通用型技能，如果你有一些自己特有的问题处理方式或特定流程，想把它沉淀下来并分享给团队其他人员，让大家按照同样的处理流程去做，就可以把它做成自定义技能，把重复的流程固定下来。自定义技能适合把固定的输入输出流程化，创建有三条路：第一条是查找技能，直接在技能中心搜出已有模板，适合通用标准需求；第二个是上传技能，可以从其他地方导出。"}, {"type": "para", "start": 1915.92, "end": 1978.24, "ts": "31:55", "text": "对应的 Skill，导入到本地配置文件，适合团队分享迁移。比如你自己创建了一些技能，导出后可以直接发给其他同事，让他上传到自己的 WorkBuddy 里；第三个是创建技能，从零开始配置触发条件和执行步骤，适合团队专属定制。就像刚才讲到的，如果你有固定的 SOP 和操作流程，就可以自己创建技能，从零开始配置触发条件，在 WorkBuddy 的提示词框里输入哪些文字就会触发该 Skill 自动调用；当然也可以通过斜杠直接输入 Skill 名称，就像刚才创建专家时一样。"}, {"type": "para", "start": 1978.24, "end": 2050.42, "ts": "32:58", "text": "写好技能描述主要有三个要素。怎样编写技能？首先必须有触发条件，明确什么时候能触发，避免误触发；第二步是正常的流程步骤，把复杂流程拆分成一二三四，第一、第二、第三怎么做，AI 才能按你的流程按部就班执行操作，显著提高任务执行效率；输出格式也需要有一定限制，比如明确输出内容具体是要表格、CSV、HTML 还是 Markdown 等。正式发布前，先拿经典案例做多轮测试，千万不要一上来没测试就直接给团队使用，一定要反复多轮测试。"}, {"type": "para", "start": 2050.42, "end": 2118.22, "ts": "34:10", "text": "确认没问题后，再把 Skill 交给其他同事使用。下面我们回到 WorkBuddy 里面看自定义技能。我之前也通过 skill-creator 创建过一个自动处理客户邮件的 Skill，设定当提到“处理邮件”“回复客户”“邮件分类”等词时触发，然后给出流程，它就会生成并放在 Skill 的用户级别目录下，打包后的文件叫 customer-mail.zip。我们生成一个 Skill 其实就是这样一个 zip 包，可以分享给其他同事，同事上传后就能通过我配置的 Skill 来做相应操作了。"}, {"type": "figure", "ts": "34:30", "ts_sec": 2070.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02070.jpg", "caption": "确认没问题后，再把 Skill 交给其他同事使用。下面我们回到 WorkBuddy 里面看自定义技能。我之前也通过 skill-creator 创建过一个自动处理客户邮件的 Ski…"}, {"type": "para", "start": 2118.22, "end": 2187.8, "ts": "35:18", "text": "它的文档结构这边也给到了，刚才提到，最主要的就是 SKILL.md 文件，里面包含主流程、输出规范等；像 reference 里面会有其他内容，比如 agentmail 这种调用外部工具的说明，还有模板等，都在里面。我把文件打开给大家看一下，这就是刚才那个 customer-mail 文件，最终生成在对应目录里，解压后其实就是四个 MD 文件，我们可以打开 SKILL.md 来看一下。"}, {"type": "figure", "ts": "36:15", "ts_sec": 2175.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02175.jpg", "caption": "它的文档结构这边也给到了，刚才提到，最主要的就是 SKILL.md 文件，里面包含主流程、输出规范等；像 reference 里面会有其他内容，比如 agentmail 这种调用外…"}, {"type": "para", "start": 2187.8, "end": 2258.0, "ts": "36:27", "text": "里面写到了客户邮件自动触发、触发条件以及工作流步骤。你也可以根据实际情况调整自己的 SOP，第一步做什么、第二步做什么、第三步做什么。它这里第一步是读取邮件，第二步是对邮件做分类并评估紧急度，最后生成回复草稿，等我们确认完之后再把邮件发送出去。这就是邮件处理 Skill 完整的 SKILL.md 文件。接着回到 PPT 中来，我们再看路线三：配置连接器。之前说过。"}, {"type": "figure", "ts": "37:30", "ts_sec": 2250.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02250.jpg", "caption": "里面写到了客户邮件自动触发、触发条件以及工作流步骤。你也可以根据实际情况调整自己的 SOP，第一步做什么、第二步做什么、第三步做什么。它这里第一步是读取邮件，第二步是对邮件做分类并…"}]}, {"index": 6, "title": "路线三实战：MCP 连接器配置与合同审查", "excerpt": "讲解现成接入与自建 MCP 路径及工具数量上限提示，演示配置 QQ 与腾讯文档 MCP 后直接读取合同并生成风险报告。", "startTs": "37:38", "endTs": "43:14", "blocks": [{"type": "para", "start": 2258.0, "end": 2325.74, "ts": "37:38", "text": "通过配置连接器，能够让 AI 连接并读取外部系统的数据，中间靠 MCP Server 来做桥接。第一种方式是用现成的，比如 QQ 邮箱、腾讯文档，这些都是现成的产品，可以直接使用；第三方平台也有，比如 Facebook、钉钉等都可以接入。除此之外，也可以自定义自己的 MCP 连接器，写好之后让别人用，但这就主要需要我们自己写代码了。路径 A 是用别人写好的连接器，相对省时省力；路径 B 是完全自己搭建，从需求对接、API 对接。"}, {"type": "para", "start": 2325.74, "end": 2395.72, "ts": "38:45", "text": "写代码，到部署联调，再到发布，这是自定义连接器的配置过程，一共两种方式。安全这块在 MCP 上基本上不太需要担心，因为所有连接器走的都是开放协议，数据做了加密且不会出域。MCP Hub 的地址这里可以看到，需要自建或找现成的都可以上去找，上面有很多 MCP 地址，比如等下给大家看连接腾讯文档，也是通过这上面去查看的。下面再回到 WorkBuddy 界面，比如刚才要访问腾讯文档上的内容。"}, {"type": "figure", "ts": "39:45", "ts_sec": 2385.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02385.jpg", "caption": "写代码，到部署联调，再到发布，这是自定义连接器的配置过程，一共两种方式。安全这块在 MCP 上基本上不太需要担心，因为所有连接器走的都是开放协议，数据做了加密且不会出域。MCP H…"}, {"type": "para", "start": 2395.72, "end": 2451.5, "ts": "39:55", "text": "这个合同是 AI 帮我生成出来的假合同，大家可以看到我这边已经在下方配置好了 QQ 邮箱和腾讯文档。在连接器这块，除了前面讲到的专家、技能以及可在 SkillHub 找技能或套件（多个 Skill 组合）外，我们只看连接器：比如连腾讯文档，你配了之后即使登录了，其实并不能直接访问连接，因为需要配置对应的腾讯文档 MCP。点击这个配置。"}, {"type": "figure", "ts": "41:00", "ts_sec": 2460.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02460.jpg", "caption": "这个合同是 AI 帮我生成出来的假合同，大家可以看到我这边已经在下方配置好了 QQ 邮箱和腾讯文档。在连接器这块，除了前面讲到的专家、技能以及可在 SkillHub 找技能或套件（…"}, {"type": "para", "start": 2451.5, "end": 2507.7, "ts": "40:51", "text": "就会打开 WorkBuddy 主目录下的 mcp.json 文件，你要把对应的 MCP 地址配上去才可以，打开之后再把“受信任”全开就可以了。但这里也讲到，一般不建议启动太多工具，你看里面工具其实有 200 多个，实际启动不要超过 80 个。如果勾选过多，很多工具根本用不着，但 AI 处理时会一股脑把这么多工具全部扔进上下文里，非常浪费 token，所以一般不建议全开。"}, {"type": "para", "start": 2507.7, "end": 2566.4, "ts": "41:47", "text": "在这里去做配置，配好地址和认证（等下我这边就把认证作废）。配置好 mcp.json 之后，就能直接访问并打开腾讯文档了。我之前也做过几次测试，比如打开腾讯文档查合同，在“更多”里面查看我的腾讯文档，里面刚上传了一份直接由 AI 帮我生成的 PDF 合同。这时我们可以直接调用腾讯文档里的合同，AI 就会给出建议，最终生成一份风险报告并保存在资料库里面，你看这就是最终生成出来的。"}, {"type": "figure", "ts": "42:15", "ts_sec": 2535.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02535.jpg", "caption": "在这里去做配置，配好地址和认证（等下我这边就把认证作废）。配置好 mcp.json 之后，就能直接访问并打开腾讯文档了。我之前也做过几次测试，比如打开腾讯文档查合同，在“更多”里面…"}, {"type": "para", "start": 2566.4, "end": 2594.02, "ts": "42:46", "text": "合同审查报告，把违规项、风险点等全部列出来了，红色的是风险比较高的，这里只是做一下演示，并给出相应建议。接着再回到 PPT 中间来看，刚才讲到了单专家和专家团。"}]}, {"index": 7, "title": "专家团多角色协作与个人短板补齐方法论", "excerpt": "对比单专家与专家团的 4 步协同流程，演示召唤软件开发专家团，并总结个人及小团队按短板配专家的实用策略与防冲突提示。", "startTs": "43:14", "endTs": "49:22", "blocks": [{"type": "para", "start": 2594.02, "end": 2670.86, "ts": "43:14", "text": "怎么选用？两种模式不是谁替换谁，而是看任务的复杂程度。单专家是找一个对口角色咨询，适合任务没那么复杂、需要快速获取特定领域知识或日常问答润色等单一任务，找一个单专家就可以了。它用起来就是四步：明确需求、选择对口专家、设定背景上下文、多轮迭代对话，最终输出就会比较专业。而专家团不一样，启动时是一支多角色的团队，由团队负责协调，适合跨部门、复杂的问题。专家团里肯定有一个团长和多位专家，团长整体负责协调工作。专家团也有四步：第一步是拆分问题。"}, {"type": "figure", "ts": "43:30", "ts_sec": 2610.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02610.jpg", "caption": "怎么选用？两种模式不是谁替换谁，而是看任务的复杂程度。单专家是找一个对口角色咨询，适合任务没那么复杂、需要快速获取特定领域知识或日常问答润色等单一任务，找一个单专家就可以了。它用起…"}, {"type": "para", "start": 2670.86, "end": 2746.64, "ts": "44:30", "text": "组建跨界团队、设定各方角色，最后引导综合决策。核心原则就是：简单任务单点突破，复杂任务多维共识，这是选单专家还是专家团的核心准则。我也给大家做了一个例子，回到 WorkBuddy 界面来看：今天我通过组建专家团来完成任务，大家可以看到，点击这个地方，在选专家时从专家团里面召唤了一个“软件开发团队”，点召唤之后就会由多人协调。"}, {"type": "figure", "ts": "45:15", "ts_sec": 2715.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02715.jpg", "caption": "组建跨界团队、设定各方角色，最后引导综合决策。核心原则就是：简单任务单点突破，复杂任务多维共识，这是选单专家还是专家团的核心准则。我也给大家做了一个例子，回到 WorkBuddy …"}, {"type": "para", "start": 2746.64, "end": 2824.0, "ts": "45:46", "text": "里面包含交付总监、工程师、PVI 等角色，按照各自职责来协同工作。比如让它帮我开发一个贪吃蛇游戏，这就是一个简单的贪吃蛇游戏，通过键盘的上下左右键就可以实现控制。这就是用专家团来实现一个简单贪吃蛇游戏的开发。再回到 PPT，接下来看 OPC，也就是 One Person Company（一人公司），用 AI 来补齐所有专业的短板：一人做决策和创意，AI 团队来补专业短板。PPT 中列出了三种典型身份如何搭配：比如独立开发者，短板在设计和。"}, {"type": "figure", "ts": "46:30", "ts_sec": 2790.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02790.jpg", "caption": "里面包含交付总监、工程师、PVI 等角色，按照各自职责来协同工作。比如让它帮我开发一个贪吃蛇游戏，这就是一个简单的贪吃蛇游戏，通过键盘的上下左右键就可以实现控制。这就是用专家团来实…"}, {"type": "para", "start": 2824.0, "end": 2899.36, "ts": "47:04", "text": "营销增长，可以配产品经理加营销总监加 UI 设计，先把身份和短板列出来；比如自由职业者，短板在客户沟通、账目和内容，就配客户成功助理、账目助手加内容创作专家；像小微创业者，缺战略协助和数据洞察，这时就要配战略顾问、运营总监加数据分析师。OPC 的落地分三步：首先明确自己缺什么、短板是什么，再给每个短板配一个专家，最后先在一个高频场景验证有效后再做扩张，不要一上来就把所有缺的都补齐上去。这里还有几个坑要提醒大家：别一上来就上太多角色，一般建议不要超过三个，因为角色越多，输出就越可能。"}, {"type": "para", "start": 2899.36, "end": 2962.64, "ts": "48:19", "text": "相互冲突；第二个坑是指令要清晰具体，就像从最开始讲到过的，不管是做专家还是做 Skill，指令都要相对明确，给清目标范围和输出格式，AI 拿着这些数据才不会跑偏；同时也要给自己两到三周的磨合期，磨合完之后再逐步去加其他角色，不要指望一天就能把整个 OPC 公司搭建好。另外还有一个示例，就是把腾讯文档接入并配置好之后，就可以直接列出腾讯文档里的相应资源了。"}, {"type": "figure", "ts": "49:15", "ts_sec": 2955.0, "file": "media/keyframes/2128070737894117376_2128070739502911488/kf_02955.jpg", "caption": "相互冲突；第二个坑是指令要清晰具体，就像从最开始讲到过的，不管是做专家还是做 Skill，指令都要相对明确，给清目标范围和输出格式，AI 拿着这些数据才不会跑偏；同时也要给自己两到…"}]}], "analysis": {"summary": "本节课程深入解析 WorkBuddy 的四大高阶核心能力——MCP、Skill、RAG 与专家模式（含专家团），系统梳理从概念原理到组合落地的三条进阶路线。讲师通过自定义「周报专家」、解压剖析客户邮件分类 Skill 包结构、配置 QQ 与腾讯文档 MCP 完成合同风险审查，以及召唤软件开发专家团等实战演示，指导用户实现从「让 AI 回答」到「让 AI 稳定干活」并补齐个人专业短板的跃迁。", "audience": "已具备 WorkBuddy 基础对话经验，希望沉淀可复用工作流、打通外部办公系统或构建多角色专家协作的职场人士、自由职业者与开发者。", "capabilities": ["MCP 与连接器", "技能与 Skill", "资料库与记忆", "专家与智能体", "Prompt 工程", "安全与企业治理"], "workflows": ["路线一「定制与调用专家」：明确身份、能力风格与输出边界三要素，通过自然语言或模板生成专属专家（如周报专家），完成后在对话框中用反斜杠「/」直接唤起并按规则补全或产出结果。", "路线二「安装与开发 Skill」：通过官方内置、社区获取或 AI 智能推荐安装 PPTX/Excel/全网抓取等技能包；或编写包含触发条件、SOP 工作流与输出格式的 `SKILL.md` 打包创建自定义 Skill（如客户邮件自动分类回复）。", "路线三「配置 MCP 打通外部系统」：选用现成连接器或自建 MCP Server 接入 QQ、腾讯文档等外部工具并完成授权认证，随后在对话中直接读取云端腾讯文档内的合同并输出风险排查报告。", "召唤「专家团」多角色协同：选择或组建多角色团队（如含交付总监等的软件开发专家团），设定背景上下文与分工规则，由协调者统筹各角色形成共识并产出开发或业务方案。"], "keyTakeaways": ["四大高阶能力各有精准分工：MCP 解决外部系统连接与数据隔离，Skill 将标准操作流程（SOP）固化为可插拔技能包，RAG 通过检索资料库让回答有据可查并消除幻觉，专家模式则通过切换 System Prompt 提供专业视角与风险提示。", "专家模式、Skill 与 MCP 三条进阶路线并非互斥，而是互补组合，各自补齐能力深度、流程复用与系统连通的短板。", "设计自定义专家需抓牢「身份定位、能力风格、输出边界与字数约束」三要素；设计自定义 Skill 需明确「触发条件、SOP 步骤、输出格式」三要素并在 `SKILL.md` 中写清。", "个人或小团队可通过「明确自身短板 + 为每个短板配置对应领域专家（如 UI、法务、运营、客户成功）」的方式，用 AI 专家团补齐跨职能能力。"], "pitfalls": ["配置 MCP 工具时不要贪多，建议连接的外部工具数量不要超过 80 个，避免将过多冗余工具全部塞给 AI 导致上下文过载与调用准确率下降，同时需严格做好授权认证与隐私保护。", "自定义 Skill 在正式发布给团队其他成员使用前，务必先完成充分自测，确保触发条件准确且流程稳定。", "使用专家或专家团时，切忌一上来就堆砌过多角色，角色过多容易导致指令互相冲突、输出失焦，应按核心短板精简配置并分步验证。"], "timeline": [{"start": 0.0, "ts": "00:00", "title": "痛点引入与四大高阶能力全景定位", "excerpt": "分析常规对话风格不稳、反复返工的痛点，引出 MCP、Skill、RAG 与专家模式四大核心概念及其各自解决的问题。"}, {"start": 434.4, "ts": "07:14", "title": "底层原理解析：MCP、Skill、RAG 与专家模式", "excerpt": "逐一剖析 MCP 开放协议数据流、Skill 安装注册与自动触发机制、RAG 检索消除幻觉与突破训练时效、以及专家模式 System Prompt 的三大价值。"}, {"start": 968.1, "ts": "16:08", "title": "三条进阶路线与系统级协同架构", "excerpt": "对比切换专家、沉淀 Skill 与接入 MCP 三条路径的适用场景，说明三者如何互补打通腾讯邮箱、腾讯文档等业务流。"}, {"start": 1173.3, "ts": "19:33", "title": "路线一实战：自定义「周报专家」演示", "excerpt": "讲解通用型/行业型/个人型角色分类及专家三要素，演示生成周报专家规则、提示补全及使用反斜杠快速调用。"}, {"start": 1633.6, "ts": "27:13", "title": "路线二实战：Skill 安装路径与邮件 SOP 解剖", "excerpt": "对比官方、社区与 AI 推荐三种 Skill 安装方式，讲解自定义 Skill 三要素并解压展示客户邮件处理 Skill 的 `SKILL.md` 结构。"}, {"start": 2255.2, "ts": "37:35", "title": "路线三实战：MCP 连接器配置与合同审查", "excerpt": "讲解现成接入与自建 MCP 路径及工具数量上限提示，演示配置 QQ 与腾讯文档 MCP 后直接读取合同并生成风险报告。"}, {"start": 2594.0, "ts": "43:14", "title": "专家团多角色协作与个人短板补齐方法论", "excerpt": "对比单专家与专家团的 4 步协同流程，演示召唤软件开发专家团，并总结个人及小团队按短板配专家的实用策略与防冲突提示。"}], "replacements": [["Workbody生命去", "WorkBuddy里面去"], ["Workbody", "WorkBuddy"], ["workbody", "WorkBuddy"], ["workboard", "WorkBuddy"], ["Ocavote", "WorkBuddy"], ["scaleDMD", "SKILL.md"], ["scale.md", "SKILL.md"], ["scalehub", "SkillHub"], ["scale hub", "SkillHub"], ["scalecreator", "skill-creator"], ["scales", "Skill"], ["Skale", "Skill"], ["Scale", "Skill"], ["scale", "Skill"], ["GAL", "Skill"], ["Gail", "Skill"], ["一个cl", "一个Skill"], ["Rag", "RAG"], ["Rack", "RAG"], ["rack", "RAG"], ["retravel argument generation", "Retrieval-Augmented Generation"], ["让AR", "让AI"], ["给AR", "给AI"], ["普通AR", "普通AI"], ["就是AR", "就是AI"], ["export manager", "Expert Manager"], ["PPG", "PPT"], ["KK邮箱", "QQ邮箱"], ["PP邮箱", "QQ邮箱"], ["一个DMD", "一个MD"], ["cast.mail.zip", "customer-mail.zip"], ["FIFE草稿", "回复草稿"], ["装甲模式", "专家模式"], ["装件模式", "专家模式"], ["装夹", "专家"], ["专交", "专家"], ["切庄稼", "切专家"], ["精险场景", "精选场景"], ["搜报", "周报"], ["字欧报", "周报"], ["同学文章", "腾讯文档"], ["腾讯文端", "腾讯文档"], ["通讯文档", "腾讯文档"], ["预色", "预设"], ["达非所问", "答非所问"], ["画上一个", "换上一个"], ["耗上一层", "套上一层"], ["进阶根能", "进阶功能"], ["根源进阶", "功能进阶"], ["全程是", "全称是"], ["web系统", "外部系统"], ["操作守着", "操作手册"], ["流承", "流程"], ["编造兴起", "编造信息"], ["投提", "投递"], ["实面周期", "生命周期"], ["生命轴起", "生命周期"], ["事不走完", "四步走完"], ["观念制", "关键词"], ["加护", "交互"], ["反鞋干", "反斜杠"], ["鞋竿", "斜杠"], ["斜杆", "斜杠"], ["步驻", "步骤"], ["节制到", "截止到"], ["回导", "回答"], ["以印", "引用"], ["听记忆做达", "凭记忆作答"], ["分险", "风险"], ["技术选情", "技术选型"], ["通运行", "通用型"], ["通印型", "通用型"], ["通运", "通用"], ["安装机能", "安装技能"], ["侧用点", "侧重点"], ["统密", "统一"], ["非死即比", "非此即彼"], ["抓虾", "抓瞎"], ["规档", "归档"], ["运到", "用到"], ["专业序", "专业性"], ["外寒", "外行"], ["呈定", "沉淀"], ["正常了", "登场了"], ["上场口语化", "擅长口语化"], ["形成词", "形容词"], ["寻找词", "形容词"], ["堆切", "堆砌"], ["耕作", "工作"], ["整数控制", "字数控制"], ["证写", "撰写"], ["补权", "补全"], ["调运", "调用"], ["调应", "调用"], ["对内", "对应"], ["查分", "拆分"], ["方译", "翻译"], ["自动牌版", "自动排版"], ["加差印证", "交叉印证"], ["乘复", "重复"], ["技能增心", "技能中心"], ["提示实况", "提示词框"], ["统设区", "同事去"], ["使处发", "时触发"], ["应付级别", "用户级别"], ["制度触发", "自动触发"], ["发生出去", "发送出去"], ["音信成的", "用现成的"], ["介入", "接入"], ["不费出域", "不会出域"], ["支建", "自建"], ["找线程的", "找现成的"], ["主摸摸", "主目录"], ["收信任", "受信任"], ["配信", "配置"], ["做费", "作废"]], "source": "ai_analyzed"}}]</script>
+            </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="../index.html">首页</a>
+      <a href="../solutions.html">解决方案库</a>
+      <a href="../analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
+          const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
+          const content=code.cloneNode(true);
+          content.querySelectorAll('button').forEach(b=>b.remove());
+          const text=content.textContent.trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=window.WorkshopChinese?.toSimplified(copyBtn.textContent) ?? copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  <script>
+              (function(){
+                const lessons=JSON.parse(document.getElementById('video-lessons-data').textContent);
+                const summaryEl=document.getElementById('ai-summary-panel');
+                const outlineEl=document.getElementById('section-outline');
+                const bodyEl=document.getElementById('transcript-body');
+                const titleEl=document.getElementById('transcript-title');
+                const dlTxt=document.getElementById('dl-txt');
+                const segSearch=document.getElementById('seg-search'),segCount=document.getElementById('seg-count');
+                const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                let curIdx=0,query='';
+
+                function renderSummary(l){
+                  const a=l.analysis||{};
+                  const caps=(a.capabilities||[]).map(c=>`<span class="mini-tag">${esc(c)}</span>`).join('');
+                  const listBlock=(title,items,ordered)=>items&&items.length?`<div class="analysis-block"><h3>${title}</h3><${ordered?'ol':'ul'}>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</${ordered?'ol':'ul'}></div>`:'';
+                  summaryEl.innerHTML=`
+                    <span class="section-kicker" style="margin-bottom:4px">AI STRUCTURED ANALYSIS</span>
+                    <h2 style="margin:0 0 8px;font-size:21px">${esc(l.title)} · 核心内容分析整理</h2>
+                    <p style="margin:0;font-size:14.5px;color:#2c423b;line-height:1.8">${esc(a.summary)}</p>
+                    ${a.audience?`<p style="margin:8px 0 0;font-size:13px;color:var(--muted)"><strong>适用人群：</strong>${esc(a.audience)}</p>`:''}
+                    ${caps?`<div class="tag-row" style="margin-top:12px;margin-bottom:0">${caps}</div>`:''}
+                    <div class="summary-grid">
+                      ${listBlock('实操工作流与演示步骤',a.workflows,true)}
+                      ${listBlock('关键知识点与方法论',a.keyTakeaways,false)}
+                      ${listBlock('避坑指南与边界提醒',a.pitfalls,false)}
+                    </div>
+                  `;
+                }
+
+                function renderTranscript(){
+                  const l=lessons[curIdx];
+                  const secs=l.sections||[];
+                  if(!secs.length){
+                    outlineEl.innerHTML='<p style="font-size:12px;color:var(--muted)">等待语音识别...</p>';
+                    bodyEl.innerHTML='<div class="empty">该章节逐字稿正在识别中。</div>';
+                    segCount.textContent='';
+                    return;
+                  }
+                  outlineEl.innerHTML=secs.map(s=>`<a class="outline-link" href="#sec-${s.index}">${String(s.index).padStart(2,'0')} · ${esc(s.title)} <span style="opacity:.65">(${esc(s.startTs)})</span></a>`).join('');
+                  const q=(window.WorkshopChinese?.toSimplified(query) ?? query).trim().toLowerCase();
+                  let shownParas=0,shownFigs=0;
+                  const htmlParts=[];
+                  for(const s of secs){
+                    const blocks=[];
+                    for(const b of s.blocks){
+                      if(b.type==='para'){
+                        if(q && !b.text.toLowerCase().includes(q)) continue;
+                        let tx=esc(b.text);
+                        if(q){const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');tx=tx.replace(re,'<mark>$1</mark>');}
+                        blocks.push(`<div class="t-para"><span class="ts-badge">${esc(b.ts)}</span><div>${tx}</div></div>`);
+                        shownParas++;
+                      }else if(b.type==='figure' && !q){
+                        blocks.push(`<figure class="kf-figure"><img src="../${esc(b.file)}" alt="${esc(s.title)} 视频图解 ${esc(b.ts)}"><figcaption><span class="kf-badge">视频图解 · ${esc(b.ts)}</span><span>${esc(b.caption)}</span></figcaption></figure>`);
+                        shownFigs++;
+                      }
+                    }
+                    if(blocks.length){
+                      htmlParts.push(`
+                        <section class="t-section" id="sec-${s.index}">
+                          <h2><span>${String(s.index).padStart(2,'0')} · ${esc(s.title)}</span><span class="t-section-range">${esc(s.startTs)} – ${esc(s.endTs)}</span></h2>
+                          ${s.excerpt?`<p class="t-section-excerpt"><strong>本段要点：</strong>${esc(s.excerpt)}</p>`:''}
+                          ${blocks.join('')}
+                        </section>
+                      `);
+                    }
+                  }
+                  segCount.textContent=q?`匹配 ${shownParas} 段`:`共 ${secs.length} 章 · ${shownParas} 段正文 · ${shownFigs} 张视频图解`;
+                  bodyEl.innerHTML=htmlParts.length?htmlParts.join(''):'<div class="empty">未匹配到包含该关键词的段落。</div>';
+                }
+
+                function selectLesson(i){
+                  curIdx=i;
+                  const l=lessons[i];
+                  titleEl.textContent=`${l.title} · 排版完整逐字稿与视频图解`;
+                  dlTxt.href=l.txtSrc;
+                  document.querySelectorAll('.lesson-btn').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+                  renderSummary(l);
+                  renderTranscript();
+                }
+
+                document.querySelectorAll('.lesson-btn').forEach(b=>b.addEventListener('click',()=>selectLesson(Number(b.dataset.idx))));
+                segSearch.addEventListener('input',e=>{query=e.target.value;renderTranscript();});
+                selectLesson(0);
+              })();
+            </script>
+</body>
+</html>

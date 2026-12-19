@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拧紧扭矩特征衍生与异常判定 · WorkBuddy工作坊</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script defer src="../assets/language.js"></script>
+  <link rel="stylesheet" href="../assets/official-content.css">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../index.html#route" class="">学习路线</a>
+      <a href="../index.html#resources" class="">课程与实践</a>
+      <a href="../solutions.html" class="active">解决方案库</a>
+      <a href="../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main>
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html">首页导航</a><span class="sep">/</span>
+            <a href="../solutions.html">解决方案库 (278)</a><span class="sep">/</span>
+            <span>拧紧扭矩特征衍生与异常判定</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><a class="pill pill-solution" href="../solutions.html?dim=industry&cat=2117902822788956160">汽车产业</a> <a class="pill pill-solution" href="../solutions.html?dim=role&cat=2117903765110652928">运营</a> <a class="pill pill-solution" href="../solutions.html?dim=scene&cat=2127664233406869504">数据分析</a> <a class="pill pill-solution" href="../solutions.html?dim=scene&cat=2127664892310441984">应用开发</a> <a class="pill pill-solution" href="../solutions.html?dim=function&cat=2127667134485815296">技能</a></div>
+        </div>
+        <div class="academy-scene-page">
+<section class="scene-hero"><div class="container"><div class="scene-hero-inner"><h1 class="scene-title">拧紧扭矩特征衍生与异常判定</h1><span class="scene-ind">汽车与出行场景解决方案</span><p class="scene-standfirst"><span>扭矩在范围内、角度也在范围内，拧得对不对却没人说得清。在保留标识字段的基础上衍生扭矩角度比、以组内中位数为基准度量偏离：</span><strong>60 条拧紧记录中 5 个不合格点被标出</strong><span>，最大偏离 </span><strong>+23.2%</strong><span>（R009，扭矩角度比 3.943 vs 组内基准 3.200）——判定逻辑用业务语言描述，由 AI 落成可执行脚本。</span></p></div></div></section>
+<section class="scene-body">
+<div class="container scene-layout">
+<aside class="scene-side"><nav class="article-toc article-toc-rail" aria-label="本章导航"><div class="article-toc-label">本章导航</div><div class="article-toc-list"><a class="article-toc-item active" href="#scene-overview">场景概览</a><a class="article-toc-item" href="#scene-pain">现状与痛点</a><a class="article-toc-item" href="#scene-value">WorkBuddy 的解决与价值</a><a class="article-toc-item" href="#scene-workflow">解决方案的工作流程</a><a class="article-toc-item" href="#scene-case">案例基本介绍</a><a class="article-toc-item" href="#scene-assets">具体案例的解决方案</a></div></nav></aside>
+<div id="wb-scene-content">
+<div class="scene-sec" id="scene-overview">
+<h2>场景概览</h2>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h3>现状痛点</h3><ul><li>单列看都在范围内</li><li>合起来异常没人发现</li><li>跨工位比较没有意义</li><li>均值被异常值拉偏</li></ul></div>
+<div class="scene-grid-cell"><h3>WorkBuddy价值</h3><ul><li>衍生扭矩角度比可比</li><li>组内中位数稳健基准</li><li>偏离度带符号可判读</li><li>业务语言落成脚本</li></ul></div>
+<div class="scene-grid-cell"><h3>工作流程</h3><ul><li>保留标识衍生特征</li><li>工位加螺栓分组</li><li>偏离度相对中位数</li><li>10%阈值给判定</li><li>格式迁移不改逻辑</li></ul></div>
+<div class="scene-grid-cell"><h3>案例落地</h3><ul><li>某商用车企业制造质量</li><li>60条记录20组基准</li><li>5个不合格点全标出</li><li>最大偏离+23.2%</li></ul></div>
+</div></div><div class="scene-sec" id="scene-pain">
+<h2>现状与痛点</h2>
+<p class="scene-lead">制造与质量工程师高远征拿到一批拧紧抽检数据：4 个工位、每个工位 5 个螺栓位、每个螺栓位 3 条记录，共 60 行。扭矩值、角度值各自看都在工艺范围内，但质量例会上总有人问：这批拧得到底稳不稳？</p>
+<div class="scene-points">
+<div class="scene-point"><div><h4>单列看都在范围内，合起来异常没人发现</h4><p>扭矩 276Nm 不超上限、角度 70 度也在窗口内，但两者组合出的「拧紧斜率」严重偏硬——原始两列谁都不报警。</p><span class="scene-point-meta">漏检</span></div></div>
+<div class="scene-point"><div><h4>跨工位、跨螺栓比较没有意义</h4><p>车架大螺栓与驾驶室小螺栓的工艺基准天差地别，把 60 行拉通算一个平均，等于把四种工艺混成一锅粥。</p><span class="scene-point-meta">口径混乱</span></div></div>
+<div class="scene-point"><div><h4>均值基准被异常值本身拉偏</h4><p>每组只有 3 条记录，一条异常就能把均值拉走，越异常的数据越难被识别——用均值找异常，等于让嫌疑人参与定罪标准。</p><span class="scene-point-meta">方法缺陷</span></div></div>
+<div class="scene-point"><div><h4>既有脚本面向旧格式，新数据跑不了</h4><p>推理脚本按旧窄表（单列扭矩序列）编写，新产线导出的是宽表；改写脚本要排数据工程的队，质量分析只能等。</p><span class="scene-point-meta">门槛高</span></div></div>
+</div>
+<blockquote class="scene-quote"><p>&#34;质量判定的规则由工程人员用业务语言描述，再由 AI 落成可执行脚本——数据工程的门槛降下来了。&#34;</p></blockquote>
+</div><div class="scene-sec" id="scene-value">
+<h2>WorkBuddy 的解决与价值</h2>
+<p class="scene-lead">差别不在算得快，在于判定逻辑可以用业务语言描述并直接落成脚本，而且每个结论都带着可复算的过程列。</p>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h4>传统做法</h4><p>拉通 60 行算总均值与上下限 → 或者每个工位设固定阈值，靠老师傅经验标定 → 扭矩角度组合异常完全靠肉眼扫表格 → 新格式数据来了排队等数据工程改脚本，分析滞后一个批次。异常判定结果既说不清依据，也没法复算。</p></div>
+<div class="scene-grid-cell accent"><h4>WorkBuddy 做法</h4><p>在保留标识字段的基础上衍生扭矩角度比 → 按「工位 + 螺栓编号」分 20 组，每组取中位数为稳健基准 → 逐行计算带符号的偏离度 → 10% 阈值给出合格判定 → 判定逻辑用业务语言描述（衍生公式 → 组内中位数 → 偏离度 → 阈值），由 AI 落成可执行脚本，格式迁移不改逻辑。</p></div>
+</div>
+<h3 class="scene-sub-title">三个核心价值</h3>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>让「合起来的异常」现形</h4><p>扭矩角度比把两列原始值压成一个可比的拧紧斜率：R009 的 276Nm ÷ 70 度 = 3.943，相对组内基准 3.200 偏离 +23.2%——单列都合格、组合严重偏硬的记录从此藏不住。</p></div>
+<div><h4><span class="scene-list-no">02</span>组内中位数让异常无处置身事外</h4><p>每个螺栓位有自己的工艺基准，组内中位数既解决了「跨工位不可比」，又对单条异常稳健——异常值再大也拉不偏判定基准，5 个不合格点全部可复算。</p></div>
+<div><h4><span class="scene-list-no">03</span>判定逻辑从业务语言直达脚本</h4><p>「衍生公式 → 组内中位数 → 偏离度 → 10% 阈值」这套逻辑由质量工程师口述，AI 直接落成脚本并在新格式数据上执行——格式迁移只改读取方式，判定逻辑一字不动。</p></div>
+</div>
+<div class="scene-callout"><span class="scene-callout-title">方案定位</span><p>不替质量工程师决定「这批放行还是拦截」，而是把 60 行原始拧紧数据变成一张每行带偏离度与判定的可复算清单。阈值 10% 的工艺口径确认、不合格点现场复检、设备参数调整与批次放行仍然属于人——本场景全部输出只呈现度量与判定，不出现放行结论。</p></div>
+</div><div class="scene-sec" id="scene-workflow">
+<h2>解决方案的工作流程</h2>
+<p class="scene-lead">从两份素材到一张 60 行的特征衍生与异常判定表，共 5 步，每步都有正式产出。</p>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>衍生特征</h4><p>保留记录编号、工位、螺栓、节拍等标识字段，逐行计算扭矩角度比 = 扭矩 ÷ 角度。</p></div>
+<div><h4><span class="scene-list-no">02</span>分组定基准</h4><p>按「工位代码 + 螺栓编号」分 20 组，每组取扭矩角度比的中位数为稳健基准。</p></div>
+<div><h4><span class="scene-list-no">03</span>度量偏离</h4><p>逐行计算偏离度 =（本条比值 ÷ 组内中位数 − 1）× 100，正值偏硬、负值偏软。</p></div>
+<div><h4><span class="scene-list-no">04</span>阈值判定</h4><p>|偏离度| &gt; 10.0% 判不合格，≤ 10.0% 判合格；60 行全部给出判定与可复算依据。</p></div>
+<div><h4><span class="scene-list-no">05</span>格式迁移</h4><p>既有窄表推理脚本按「逻辑不变、读取与分组改写」的原则迁到宽表上执行，输出保留全部标识列。</p></div>
+</div>
+<div class="scene-flow">
+<div class="scene-flow-row"><span class="scene-flow-label">输入层</span><ul class="scene-flow-items"><li>拧紧扭矩原始数据</li><li>60 行 / 4 工位</li><li>特征与判定规则</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">规则层</span><ul class="scene-flow-items"><li>比值=扭矩÷角度</li><li>组内中位数基准</li><li>10% 阈值判定</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">分析层</span><ul class="scene-flow-items"><li>20 组逐行偏离度</li><li>合格/不合格标记</li><li>不合格点溯源</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">输出层</span><ul class="scene-flow-items"><li>特征衍生与</li><li>异常判定表 60 行</li><li>5 个不合格点</li></ul></div>
+</div></div><div class="scene-sec" id="scene-case">
+<h2>案例基本介绍</h2>
+<p class="scene-lead">某商用车企业制造与质量团队对一次拧紧抽检批次做的特征衍生与异常判定。</p>
+<div class="scene-callout"><span class="scene-callout-title">脱敏案例：某商用车企业 · 拧紧抽检批次异常判定</span><p>本批次覆盖 ST10 车架、ST20 动力总成、ST30 桥壳、ST40 驾驶室 4 个拧紧工位，每个工位 5 个螺栓位各 3 条记录，共 60 行、20 个分组基准。按「扭矩角度比 → 组内中位数 → 偏离度 → 10% 阈值」判定：55 条合格、5 个不合格点。最严重的是 R009（ST10 车架拧紧 B03）：扭矩 276Nm、角度 70 度，单列都在工艺窗口内，但扭矩角度比 3.943 相对组内基准 3.200 偏离 +23.2%——拧得偏硬。ST20 动力总成工位最需要盯：B01 偏软（-18.0%）、B05 偏硬（+15.0%）两个不合格点。判定逻辑与既有窄表推理脚本完全一致，仅把读取方式改为宽表逐行、分组方式改为工位 + 螺栓编号，每个不合格点都可由原始两列相除复算。</p></div>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="案例基本信息表"><thead><tr><th>维度</th><th>案例设定</th><th>业务解读</th></tr></thead><tbody><tr><td>企业与角色</td><td>某商用车企业 · 制造与质量工程师（高远征）</td><td>装配拧紧工艺质量，多工位多螺栓位监控</td></tr><tr><td>数据规模</td><td>60 行 = 4 工位 × 5 螺栓位 × 3 条记录</td><td>按「工位 + 螺栓编号」分 20 组，各组独立基准</td></tr><tr><td>判定结果</td><td>合格 55 / 不合格 5</td><td>不合格点：ST10-B03 / ST20-B01 / ST20-B05 / ST30-B02 / ST40-B04</td></tr><tr><td>星标异常</td><td>R009：276Nm ÷ 70 度 = 3.943，偏离 +23.2%</td><td>单列都在窗口内，组合斜率严重偏硬</td></tr><tr><td>重点工位</td><td>ST20 动力总成：2 个不合格点</td><td>B01 偏软 -18.0% / B05 偏硬 +15.0%</td></tr><tr><td>方法要点</td><td>组内中位数基准 + 10% 阈值</td><td>中位数对单条异常稳健，阈值对应工艺窗口 ±10%</td></tr></tbody></table></div>
+</div><div class="scene-sec" id="scene-assets">
+<h2>具体案例的解决方案</h2>
+<p class="scene-lead">完整的 Skill 定义、原始素材、提示词与预期交付物，均可下载复用。</p>
+<h3 class="scene-sub-title">Skill 包</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">SKILL</span><h4>拧紧扭矩特征衍生与异常判定 · SKILL.md</h4><p>定义衍生特征公式、组内中位数口径、偏离度与 10% 阈值、格式迁移原则与人工边界。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/6710ce54c6/skill.md" href="../media/attachments/6710ce54c6/skill.md">打开 Skill 定义</a></div>
+<div class="scene-file"><div><span class="scene-file-label">Skill包</span><h4>制造与质量工程师-拧紧扭矩特征衍生与异常判定.zip</h4><p>仅含 SKILL.md 的技能定义，解压后可直接导入 WorkBuddy 启用；素材与交付物在本目录单独下载。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/569cb230e8/zhi-zao-yu-zhi-liang-gong-cheng-shi-ning-jin-niu-ju-te-zheng-yan-sheng-yu-yi-chang-pan-ding.zip" href="../media/attachments/569cb230e8/zhi-zao-yu-zhi-liang-gong-cheng-shi-ning-jin-niu-ju-te-zheng-yan-sheng-yu-yi-chang-pan-ding.zip">下载完整 Skill 包</a></div>
+</div>
+<h3 class="scene-sub-title">原始数据源</h3>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="原始数据源清单"><thead><tr><th>文件</th><th>角色</th><th>在场景中的作用</th></tr></thead><tbody><tr><td><a data-act="asset" data-href="../media/attachments/2c3aa93558/ning-jin-niu-ju-yuan-shi-shu-ju.csv" href="../media/attachments/2c3aa93558/ning-jin-niu-ju-yuan-shi-shu-ju.csv">拧紧扭矩原始数据.csv</a></td><td>原始输入</td><td>60 行拧紧记录：4 工位 × 5 螺栓 × 3 条，含记录编号、扭矩值、角度值、节拍时间</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/2947ef606e/te-zheng-yu-pan-ding-gui-ze.md" href="../media/attachments/2947ef606e/te-zheng-yu-pan-ding-gui-ze.md">特征与判定规则.md</a></td><td>原始输入</td><td>衍生特征公式（扭矩角度比）、组内中位数离群口径、10% 不合格阈值、格式迁移原则</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/e7d3c38ff4/readme.md" href="../media/attachments/e7d3c38ff4/readme.md">README.md</a></td><td>场景说明</td><td>文件清单、使用步骤、交付物验证记录与页面数字对齐表</td></tr></tbody></table></div>
+<h3 class="scene-sub-title">提示词</h3>
+<div class="scene-prompt"><span class="scene-prompt-label">Prompt · 复制即用</span><pre class="scene-prompt-text">请基于我上传的两份素材，为「某商用车企业 · 制造与质量」做拧紧扭矩数据的特征衍生与异常判定。我们已有一套面向旧格式（窄表扭矩序列）的推理脚本，本批数据是新格式（宽表、每行一条拧紧记录），请按「判定逻辑不变、读取与分组改写」的原则在新格式上执行判定，输出特征衍生与异常判定表。
+
+【输入 1 · 原始数据】拧紧扭矩原始数据.csv（60 行）
+- 4 个拧紧工位（ST10 车架 / ST20 动力总成 / ST30 桥壳 / ST40 驾驶室）× 5 个螺栓编号 × 3 条记录
+- 每行含：记录编号、工位代码、工位名称、螺栓编号、扭矩值Nm、角度值度、节拍时间秒
+【输入 2 · 判定规则】特征与判定规则.md
+- 扭矩角度比 = 扭矩值 ÷ 角度值（保留 3 位小数）
+- 分组 = 工位代码 + 螺栓编号；组内基准 = 该组扭矩角度比的中位数（不用均值）
+- 偏离度 = (本条比值 ÷ 组内中位数 − 1) × 100，保留 1 位小数、带正负号
+- 判定：|偏离度| &gt; 10.0% 不合格；≤ 10.0% 合格
+- 标识字段（记录编号/工位/螺栓/节拍）全程保留，禁止只输出判定结论
+
+【输出】特征衍生与异常判定表.csv——列名与格式按技能输出定义执行。
+
+执行步骤、判定规则、硬性约束与生成后自检，一律按已启用的「拧紧扭矩特征衍生与异常判定」技能执行（技能附录含本案例完整执行细则）。</pre><div class="scene-prompt-actions"><button class="btn btn-primary" type="button" data-act="copy">复制提示词</button><a class="btn btn-secondary" data-act="asset" data-href="../media/attachments/61d55dc8a8/zhu-ti-shi-ci.md" href="../media/attachments/61d55dc8a8/zhu-ti-shi-ci.md">查看完整提示词说明</a></div></div>
+<h3 class="scene-sub-title">怎么用</h3>
+<div class="scene-list">
+<div><p><span class="scene-list-no">01</span>在 WorkBuddy 左侧「专家·技能·连接器」入口点击「添加技能 → 上传技能」，导入本场景 Skill 包（zip 解压后的 拧紧扭矩特征衍生与异常判定/ 文件夹或上方 Skill 包），并在「已安装」列表中启用该技能</p></div>
+<div><p><span class="scene-list-no">02</span>从拧紧系统导出抽检批次为 拧紧扭矩原始数据.csv，确认每行都有工位代码、螺栓编号、扭矩值、角度值四列（缺一无法分组或计算）</p></div>
+<div><p><span class="scene-list-no">03</span>与质量工程师核对 特征与判定规则.md：10% 阈值是否符合当前工艺窗口口径、分组方式（工位 + 螺栓编号）是否与产线一致</p></div>
+<div><p><span class="scene-list-no">04</span>复制上方提示词，上传两份素材后发送；拿到结果后按 主提示词.md 文末五条关键追问逐一质询（尤其「为什么用中位数而不是均值」）</p></div>
+<div><p><span class="scene-list-no">05</span>核对验收清单：60 行输出、5 个不合格点、最大偏离 +23.2%（R009）、合格 55 条全部 ≤ 10%；抽两条不合格记录用原始扭矩 ÷ 角度手工复算偏离度</p></div>
+<div><p><span class="scene-list-no">06</span>不合格点转现场复检与原因分析；批次放行/拦截由质量工程师决定——AI 输出的是度量与判定，不是放行结论</p></div>
+</div>
+<h3 class="scene-sub-title">预期交付物</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">CSV</span><h4>特征衍生与异常判定表.csv</h4><p>60 行判定结果：每条记录的扭矩角度比、组内中位数、带符号偏离度与合格判定，5 个不合格点可由原始两列相除复算。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/f7593bef4a/te-zheng-yan-sheng-yu-yi-chang-pan-ding-biao.csv" href="../media/attachments/f7593bef4a/te-zheng-yan-sheng-yu-yi-chang-pan-ding-biao.csv">下载交付物</a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+</div>
+        </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="../index.html">首页</a>
+      <a href="../solutions.html">解决方案库</a>
+      <a href="../analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
+          const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
+          const content=code.cloneNode(true);
+          content.querySelectorAll('button').forEach(b=>b.remove());
+          const text=content.textContent.trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=window.WorkshopChinese?.toSimplified(copyBtn.textContent) ?? copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  
+</body>
+</html>

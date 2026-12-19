@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交易与做市系统研发协同 · WorkBuddy工作坊</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script defer src="../assets/language.js"></script>
+  <link rel="stylesheet" href="../assets/official-content.css">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../index.html#route" class="">学习路线</a>
+      <a href="../index.html#resources" class="">课程与实践</a>
+      <a href="../solutions.html" class="active">解决方案库</a>
+      <a href="../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main>
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html">首页导航</a><span class="sep">/</span>
+            <a href="../solutions.html">解决方案库 (278)</a><span class="sep">/</span>
+            <span>交易与做市系统研发协同</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><a class="pill pill-solution" href="../solutions.html?dim=industry&cat=2117902795236405248">金融业</a> <a class="pill pill-solution" href="../solutions.html?dim=role&cat=2127663732476928000">开发者</a> <a class="pill pill-solution" href="../solutions.html?dim=scene&cat=2127664892310441984">应用开发</a> <a class="pill pill-solution" href="../solutions.html?dim=function&cat=2127667134485815296">技能</a></div>
+        </div>
+        <div class="academy-scene-page">
+<section class="scene-hero"><div class="container"><div class="scene-hero-inner"><h1 class="scene-title">交易与做市系统研发协同</h1><span class="scene-ind">金融业场景解决方案</span><p class="scene-standfirst"><span>做市与交易系统涉及成交回报、损益汇总、确认书生成等多个服务，接口多、会话状态多。</span><strong>9 个接口 × 20 条用例</strong><span>：取市场可成交量、缓存传值更新等 </span><strong>4 个接口的文档说明随实现同步补全</strong><span>，用例生成加入会话参数并输出会话配置，接口参数一变就整批再生成。</span></p></div></div></section>
+<section class="scene-body">
+<div class="container scene-layout">
+<aside class="scene-side"><nav class="article-toc article-toc-rail" aria-label="本章导航"><div class="article-toc-label">本章导航</div><div class="article-toc-list"><a class="article-toc-item active" href="#scene-overview">场景概览</a><a class="article-toc-item" href="#scene-pain">现状与痛点</a><a class="article-toc-item" href="#scene-value">WorkBuddy 的解决与价值</a><a class="article-toc-item" href="#scene-workflow">解决方案的工作流程</a><a class="article-toc-item" href="#scene-case">案例基本介绍</a><a class="article-toc-item" href="#scene-assets">具体案例的解决方案</a></div></nav></aside>
+<div id="wb-scene-content">
+<div class="scene-sec" id="scene-overview">
+<h2>场景概览</h2>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h3>现状痛点</h3><ul><li>读懂代码靠口头交接</li><li>文档与实现不同步</li><li>脚本按单条手工改写</li><li>参数一变用例重写</li></ul></div>
+<div class="scene-grid-cell"><h3>WorkBuddy价值</h3><ul><li>代码上下文里问清逻辑</li><li>改完代码顺带补文档</li><li>按样式批量构造脚本</li><li>用例随参数批量再生成</li></ul></div>
+<div class="scene-grid-cell"><h3>工作流程</h3><ul><li>代码理解定位逻辑</li><li>方案比对再落地</li><li>用例按会话参数输出</li><li>接口说明同步补全</li></ul></div>
+<div class="scene-grid-cell"><h3>案例落地</h3><ul><li>某投资银行研发岗</li><li>9接口20条用例</li><li>4接口文档同步补全</li><li>10种会话参数组合</li></ul></div>
+</div></div><div class="scene-sec" id="scene-pain">
+<h2>现状与痛点</h2>
+<p class="scene-lead">做市与交易系统的改动通常要先对齐接口文档与传值方式。但现实是文档滞后于实现、脚本靠手工、用例跟着需求变更一遍遍重写——研发协同的成本都花在「重新对齐」上。</p>
+<div class="scene-points">
+<div class="scene-point"><div><h4>读懂他人代码主要靠口头交接</h4><p>成交回报、损益汇总、确认书生成等多个服务交叉，调用链路与会话状态流转没人说得全，改一处要在会议室里对半天。</p><span class="scene-point-meta">交接成本</span></div></div>
+<div class="scene-point"><div><h4>接口文档与实现长期不同步</h4><p>取市场可成交量等能力实现上线了，文档里的参数、会话要求、错误码还停在旧版本；下一个接手的人只能读代码反推。</p><span class="scene-point-meta">文档滞后</span></div></div>
+<div class="scene-point"><div><h4>脚本按单条手工改写</h4><p>调用脚本一条一条复制粘贴再改参数，样式很快发散；缓存传值链路里堆满中间类型转换与冗余类型定义。</p><span class="scene-point-meta">低效</span></div></div>
+<div class="scene-point"><div><h4>用例在需求变更后重新编写</h4><p>接口加了会话参数，测试用例整批作废重写；覆盖哪些正常/边界/异常组合，全凭当期记忆。</p><span class="scene-point-meta">返工成本</span></div></div>
+</div>
+<blockquote class="scene-quote"><p>&#34;研发会话里「理解 — 方案 — 实现 — 文档 — 用例」要形成闭环，接口文档不能是滞后产物。&#34;</p></blockquote>
+</div><div class="scene-sec" id="scene-value">
+<h2>WorkBuddy 的解决与价值</h2>
+<p class="scene-lead">差别不在快，在于接口文档被立成唯一事实源，实现与文档同步演进，用例随参数变化整批再生成。</p>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h4>传统做法</h4><p>读懂他人代码主要靠口头交接 → 接口文档与实现长期不同步，接手靠读代码反推 → 调用脚本按单条手工改写，缓存传值层层转换 → 需求变更后测试用例重新编写，覆盖组合凭记忆。</p></div>
+<div class="scene-grid-cell accent"><h4>WorkBuddy 做法</h4><p>直接在代码上下文里问清实现逻辑，先要方案、确认后再动代码 → 参照接口文档实现取市场可成交量等能力，改完代码顺带把 4 个接口的文档段落补全 → 缓存传值重设计为结构化载荷直传，减少中间类型转换 → 按既有脚本样式批量构造调用脚本；用例生成加入会话参数，9 接口 20 条用例整批再生成。</p></div>
+</div>
+<h3 class="scene-sub-title">三个核心价值</h3>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>让接口文档不再是滞后产物</h4><p>「待补全」接口在实现合入时同步补全参数、返回值、会话参数要求与错误码——本轮 4 个接口（取市场可成交量、损益排序汇总、缓存传值更新、用例批量导入）的说明随实现一起更新。</p></div>
+<div><h4><span class="scene-list-no">02</span>用例生成绑定会话参数</h4><p>10 种会话参数组合覆盖 20 条用例：必填的必带（marketSession / sessionToken / sessionProfile）、可选的标注、无会话参数的接口不臆造。接口参数一变，用例整批再生成，不逐条补丁。</p></div>
+<div><h4><span class="scene-list-no">03</span>把变更风险收在确认环节</h4><p>涉及代码与文档改动先给方案选项，确认后再执行；缓存传值重设计以减少中间类型转换为目标，改动以新增文件为主——业务与技术岗共用同一套推进语言。</p></div>
+</div>
+<div class="scene-callout"><span class="scene-callout-title">方案定位</span><p>不是替你做生产变更，而是把「9 个接口的定义 + 20 行参数矩阵」变成一张每条都能对回接口文档的用例与会话配置清单。方案取舍、代码评审、实现合入与发布审批仍然属于人——本场景输出不涉及任何生产环境变更执行。</p></div>
+</div><div class="scene-sec" id="scene-workflow">
+<h2>解决方案的工作流程</h2>
+<p class="scene-lead">从接口文档与参数矩阵到一张 20 行的用例清单，共 5 步，每步都有正式产出。</p>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>代码理解</h4><p>在代码上下文里问清实现逻辑、调用链路与会话状态流转。</p></div>
+<div><h4><span class="scene-list-no">02</span>方案比对</h4><p>多个改法先给方案选项，确认后再执行；改动以新增文件为主。</p></div>
+<div><h4><span class="scene-list-no">03</span>落地实现</h4><p>按接口文档实现能力；缓存传值结构化直传，减少中间类型转换。</p></div>
+<div><h4><span class="scene-list-no">04</span>用例生成</h4><p>按会话参数组合生成 20 条用例并输出会话配置，随参数批量再生成。</p></div>
+<div><h4><span class="scene-list-no">05</span>文档补全</h4><p>4 个待补全接口的说明随实现同步更新，接口文档保持唯一事实源。</p></div>
+</div>
+<div class="scene-flow">
+<div class="scene-flow-row"><span class="scene-flow-label">输入层</span><ul class="scene-flow-items"><li>接口文档</li><li>9 个接口定义</li><li>用例参数矩阵</li><li>20 行组合</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">规则层</span><ul class="scene-flow-items"><li>接口注册表校验</li><li>会话参数对齐</li><li>必填/可选/无</li><li>文档状态判定</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">分析层</span><ul class="scene-flow-items"><li>矩阵关联接口</li><li>预期输入组装</li><li>预期返回组装</li><li>同步状态标注</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">输出层</span><ul class="scene-flow-items"><li>用例与会话配置</li><li>清单 20 行</li><li>可转执行脚本</li><li>+ 文档同步状态</li></ul></div>
+</div></div><div class="scene-sec" id="scene-case">
+<h2>案例基本介绍</h2>
+<p class="scene-lead">案例主体某投资银行交易系统研发岗的一轮做市服务改造：数字链条全部可按接口文档复算。</p>
+<div class="scene-callout"><span class="scene-callout-title">脱敏案例：某投资银行 · 做市服务接口改造与用例再生成</span><p>研发岗参照内部接口文档（9 个接口：取市场可成交量、交易指令提交/撤销、持仓查询、损益计算与排序汇总、确认书生成、缓存传值更新、用例批量导入）实施本轮改造：实现取市场可成交量能力并同步补全接口说明；缓存传值重设计为结构化载荷直传，减少中间类型转换与冗余类型定义；债券损益按清盘顺序排序汇总。随后按 20 行用例参数矩阵批量生成用例：正常 9 / 边界 5 / 异常 6 三类场景，10 种会话参数组合逐条对齐各接口的会话参数要求；4 个「待补全」接口的 9 条用例全部标注本次同步补全。接口参数后续再变化时，先更新接口文档，再整批再生成用例。</p></div>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="案例基本信息表"><thead><tr><th>维度</th><th>案例设定</th><th>业务解读</th></tr></thead><tbody><tr><td>企业与角色</td><td>某投资银行 · 交易系统研发岗</td><td>研究、销售交易与投行条线并行，业务依赖系统稳定性</td></tr><tr><td>接口范围</td><td>9 个交易/做市接口全覆盖</td><td>取市场可成交量与指令提交各 3 条用例，其余各 2 条</td></tr><tr><td>用例规模</td><td>20 条用例，编号 TC-FIN13-001 至 020</td><td>正常 9 / 边界 5 / 异常 6，10 种会话参数组合</td></tr><tr><td>文档同步</td><td>4 个接口文档同步补全</td><td>取量、损益汇总、缓存传值、用例导入，涉及 9 条用例</td></tr><tr><td>传值重设计</td><td>缓存服务结构化载荷直传</td><td>减少中间类型转换与冗余类型定义，边界用例覆盖载荷超限</td></tr><tr><td>人工边界</td><td>方案取舍与合入发布由人决定</td><td>AI 出用例清单与文档草稿，不涉及生产变更执行</td></tr></tbody></table></div>
+</div><div class="scene-sec" id="scene-assets">
+<h2>具体案例的解决方案</h2>
+<p class="scene-lead">完整的 Skill 定义、原始素材、提示词与预期交付物，均可下载复用。</p>
+<h3 class="scene-sub-title">Skill 包</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">SKILL</span><h4>交易与做市系统研发协同 · SKILL.md</h4><p>定义接口文档唯一事实源、实现与文档同步演进、用例随参数批量再生成等规则。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/df3b6a4c5a/skill.md" href="../media/attachments/df3b6a4c5a/skill.md">打开 Skill 定义</a></div>
+<div class="scene-file"><div><span class="scene-file-label">Skill包</span><h4>交易系统研发岗-交易与做市系统研发协同.zip</h4><p>仅含 SKILL.md 的技能定义，解压后可直接导入 WorkBuddy 启用；素材与交付物在本目录单独下载。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/60ba84e29a/jiao-yi-xi-tong-yan-fa-gang-jiao-yi-yu-zuo-shi-xi-tong-yan-fa-xie-tong.zip" href="../media/attachments/60ba84e29a/jiao-yi-xi-tong-yan-fa-gang-jiao-yi-yu-zuo-shi-xi-tong-yan-fa-xie-tong.zip">下载完整 Skill 包</a></div>
+</div>
+<h3 class="scene-sub-title">原始数据源</h3>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="原始数据源清单"><thead><tr><th>文件</th><th>角色</th><th>在场景中的作用</th></tr></thead><tbody><tr><td><a data-act="asset" data-href="../media/attachments/fb5a97357c/jie-kou-wen-dang.md" href="../media/attachments/fb5a97357c/jie-kou-wen-dang.md">接口文档.md</a></td><td>原始输入</td><td>9 个交易/做市接口定义：名称、参数、返回值、会话参数要求、文档状态（4 个待补全）</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/0b219af9e5/yong-li-can-shu-ju-zhen.csv" href="../media/attachments/0b219af9e5/yong-li-can-shu-ju-zhen.csv">用例参数矩阵.csv</a></td><td>原始输入</td><td>20 行：接口 × 场景类型 × 会话参数组合 × 输入要点 × 预期行为要点</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/03aaeb49e4/readme.md" href="../media/attachments/03aaeb49e4/readme.md">README.md</a></td><td>场景说明</td><td>文件清单、使用步骤、交付物验证记录与关键数字对齐表</td></tr></tbody></table></div>
+<h3 class="scene-sub-title">提示词</h3>
+<div class="scene-prompt"><span class="scene-prompt-label">Prompt · 复制即用</span><pre class="scene-prompt-text">请基于我上传的两份素材，为交易与做市系统本轮改造生成用例与会话配置清单，输出一张与接口文档逐条对齐的可复核清单。
+
+【输入 1 · 接口文档】接口文档.md（9 个接口）
+- 总览表：接口编号、接口名称、功能说明、输入参数、返回值、会话参数要求、文档状态（完整 / 待补全）
+- 明细段落：待补全接口含本轮需补全的说明项（参数 / 返回值 / 会话参数要求 / 错误码）
+【输入 2 · 用例参数矩阵】用例参数矩阵.csv（20 行）
+- 含序号、接口名称、场景类型（正常 / 边界 / 异常）、会话参数组合、输入要点、预期行为要点
+
+【输出】用例生成与会话配置清单.csv——列名与格式按技能输出定义执行。
+
+执行步骤、判定规则、硬性约束与生成后自检，一律按已启用的「交易与做市系统研发协同」技能执行（技能附录含本案例完整执行细则）。</pre><div class="scene-prompt-actions"><button class="btn btn-primary" type="button" data-act="copy">复制提示词</button><a class="btn btn-secondary" data-act="asset" data-href="../media/attachments/70deee5d77/zhu-ti-shi-ci.md" href="../media/attachments/70deee5d77/zhu-ti-shi-ci.md">查看完整提示词说明</a></div></div>
+<h3 class="scene-sub-title">怎么用</h3>
+<div class="scene-list">
+<div><p><span class="scene-list-no">01</span>在 WorkBuddy 左侧「专家·技能·连接器」入口点击「添加技能 → 上传技能」，导入本场景 Skill 包（zip 解压后的 交易与做市系统研发协同/ 文件夹或上方 Skill 包），并在「已安装」列表中启用该技能</p></div>
+<div><p><span class="scene-list-no">02</span>整理 接口文档.md：把 9 个接口的参数、返回值、会话参数要求与文档状态写清——接口文档是唯一事实源，矩阵中出现未定义接口会直接报错停止</p></div>
+<div><p><span class="scene-list-no">03</span>整理 用例参数矩阵.csv：按接口 × 场景类型 × 会话参数组合列 20 行；会话参数组合要区分必填（marketSession / sessionToken / sessionProfile）与无会话参数接口的「无」</p></div>
+<div><p><span class="scene-list-no">04</span>复制上方提示词，上传两份素材后发送；拿到结果后按 主提示词.md 文末五条关键追问逐一质询（尤其「缺会话参数为什么要判异常」）</p></div>
+<div><p><span class="scene-list-no">05</span>核对用例与会话参数对齐：20 条用例、9 个接口全覆盖、10 种会话参数组合；4 个待补全接口的 9 条用例标注「本次同步补全」</p></div>
+<div><p><span class="scene-list-no">06</span>接口参数后续变化时：先更新 接口文档.md 再整批再生成用例，不逐条手工补丁；用例转测试执行前由研发岗确认通过标准</p></div>
+</div>
+<h3 class="scene-sub-title">预期交付物</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">CSV</span><h4>用例生成与会话配置清单.csv</h4><p>20 行用例清单，8 列：用例编号、接口、场景类型、会话参数、预期输入、预期返回、文档同步状态，可直接转成可执行调用脚本。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/901857421b/yong-li-sheng-cheng-yu-hui-hua-pei-zhi-qing-dan.csv" href="../media/attachments/901857421b/yong-li-sheng-cheng-yu-hui-hua-pei-zhi-qing-dan.csv">下载交付物</a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+</div>
+        </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="../index.html">首页</a>
+      <a href="../solutions.html">解决方案库</a>
+      <a href="../analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
+          const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
+          const content=code.cloneNode(true);
+          content.querySelectorAll('button').forEach(b=>b.remove());
+          const text=content.textContent.trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=window.WorkshopChinese?.toSimplified(copyBtn.textContent) ?? copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  
+</body>
+</html>

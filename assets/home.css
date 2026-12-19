@@ -1,0 +1,207 @@
+/* Hallmark · WorkBuddy工作坊 · theme: custom (by request) · genre: editorial · shape: learning index · hero: stage · posture: restrained · signature: laptop and glass paper plane · nav: section links · footer: source and contact */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, shorten the catalogue and keep the first lesson within reach. */
+:root {
+  --dialog-shade: #06192e99;
+  --search-shadow: 0 8px 24px var(--shade);
+}
+html, body { overflow-x: clip }
+.home [hidden] { display: none !important }
+.home button { color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+.home button:disabled { color: var(--muted); cursor: default }
+.home button:active:not(:disabled) { transform: translateY(1px) }
+.home :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px }
+.home :is(h1,h2,h3) { min-width: 0; overflow-wrap: break-word }
+.home .skip-link { position: fixed; z-index: 50; inset: 10px auto auto 12px; padding: 10px; background: var(--white); transform: translateY(-150%) }
+.home .skip-link:focus { transform: none }
+.home .site-header .header-cta::after { content: none }
+.home .site-header .nav a.active { color: var(--mint-ink) }
+.home:has(#resources:target) .site-header .nav a.active:not(:hover)::after { transform: scaleX(1) }
+.home:has(#resources:target) .site-header .nav a[href="#resources"]:not(.active,:hover,:focus-visible)::after { transform: scaleX(0) }
+
+/* Preserve the transparency and highlights of the workshop artwork. */
+.home .journey { --steps: url("workshop-steps.webp") }
+.home .hero .hero-inner::before,
+.home .journey .journey-card:nth-child(n)::before { mix-blend-mode: normal }
+.home .hero .hero-inner {
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+  grid-template-rows: auto auto;
+}
+.home .hero .hero-inner::before { grid-area: 1 / 2; margin-block: clamp(26px, 3.4vw, 50px) }
+.intro { grid-area: 1 / 1; align-self: center; min-width: 0; padding-block: clamp(42px, 4.8vw, 72px) }
+.home .hero .intro h1 { margin: 0 0 30px; font-size: clamp(30px, 3.95vw, 54px); line-height: 1.3 }
+.intro h1 span { background: linear-gradient(transparent 73%, var(--mint) 73% 96%, transparent 96%) }
+#find {
+  display: flex; align-items: center; width: min(96%, 528px); min-height: 60px;
+  padding: 5px 5px 5px 19px; gap: 12px; background: var(--white);
+  border: 1px solid var(--field-edge); border-radius: 16px; box-shadow: var(--search-shadow);
+}
+#find svg { flex: none; color: var(--muted) }
+#query { min-width: 0; min-height: 44px; width: 100%; padding: 6px 0; font-size: 16px; color: var(--ink); background: none; border: 0 }
+#query:focus { outline: none }
+#find:has(input:focus) { outline: 3px solid var(--ring); outline-offset: 2px }
+.home input::placeholder { color: var(--muted); opacity: 1 }
+#find button {
+  min-height: 48px; flex: none; padding: 0 28px; border-radius: 11px;
+  font-size: 16px; font-weight: 650; background: var(--ocean); color: var(--white);
+}
+#find button:hover { background: var(--ocean-action) }
+.quick { display: flex; align-items: center; flex-wrap: wrap; margin-top: 9px; gap: 0 22px }
+.quick a, .text-link { color: var(--mint-ink); font-size: 14px; font-weight: 600; padding-block: 9px }
+.quick a:hover, .text-link:hover, .home .empty button:hover, #expand-all:hover { text-decoration: underline; text-underline-offset: 4px }
+.quick a:first-child { color: var(--ink); display: inline-flex; align-items: center; gap: 8px }
+.quick a:first-child::before {
+  content: ""; border: 6px solid transparent; border-left: 9px solid var(--mint-ink); border-right: 0;
+}
+.home .hero .hero-stats { grid-area: 2 / 1 / 3 / -1; padding-block: 20px }
+.home .hero .hero-stats::before { inset: 0 -50%; border: 0 }
+.home .hero .hero-stats .stat span { font-size: 14px }
+.home main .section { padding-block: clamp(42px, 4.3vw, 66px) }
+.home main .section-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 23px }
+.home main .section-title { margin: 0; font-size: clamp(27px, 2.55vw, 36px) }
+.home main .journey-card { grid-template-columns: minmax(0, 1fr) 31% }
+.home main .journey-card h3 { font-size: clamp(19px, 1.68vw, 23px); margin: 0 0 6px; line-height: 1.45 }
+#route .journey-card p { display: block; color: var(--ocean-copy); font-size: 14px; line-height: 1.6; margin: 0 0 18px }
+.home main .journey-card a { color: var(--ocean-action); font-weight: 600; font-size: 14px }
+.home main .journey-card a::before, .text-link::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; transform: rotate(45deg);
+  border-top: 1.5px solid; border-right: 1.5px solid; vertical-align: .12em;
+}
+.home main .journey-card a::before { margin: 0 10px 0 1px }
+.text-link::after { margin: 0 3px 0 8px }
+.syllabus { margin-top: 20px; background: var(--paper); border-radius: 14px }
+.syllabus summary {
+  display: flex; gap: 14px; cursor: pointer; padding: 18px 24px; align-items: center; font-weight: 650; list-style: none;
+}
+.syllabus summary::-webkit-details-marker { display: none }
+.syllabus summary small { color: var(--muted); font-weight: 400; font-size: 14px }
+.fold-label { margin-left: auto; color: var(--mint-ink); font-size: 14px }
+.fold-label::before { content: "展开" }
+html[lang="zh-Hant"] .syllabus:not([open]) .fold-label::before { content: "展開" }
+.syllabus[open] .fold-label::before { content: "收起" }
+.fold-label::after {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 10px;
+  border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-3px) rotate(45deg);
+}
+.syllabus[open] .fold-label::after { transform: rotate(225deg) }
+.home .syllabus .chapters { padding: 0 24px 18px }
+.home .syllabus:not([open]) .chapters { display: none }
+.home .syllabus .chapter b { font-family: inherit; font-weight: 650; color: var(--mint-ink) }
+
+/* Catalogue browsing */
+.home .toolbar { margin-bottom: 14px }
+.home .tab { padding: 10px 14px }
+.home .tabs .tab[aria-pressed="true"] { background: var(--ocean); color: var(--white) }
+.home .searchbox .clear-search { position: absolute; right: 6px; height: 36px; width: 36px; color: var(--muted); font-size: 22px }
+.home .result-line:empty { display: none }
+.home .empty button, #expand-all { color: var(--mint-ink); font-weight: 600 }
+.home main .resource-card .tag-row { color: var(--muted); font-size: 13px; gap: 4px 12px }
+.home main .resource-card .card-link { background: var(--paper); color: var(--ocean); padding: 0 }
+.home main .resource-card:is(:hover,:focus-visible) .card-link { background: var(--mint) }
+.home main .resource-card h3 { text-wrap: balance }
+#pager { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; font-size: 14px }
+#pager button { min-height: 44px; padding: 0 18px }
+#pager button:not(#expand-all) { background: var(--white); border: 1px solid var(--mist-edge); border-radius: 99px }
+#pager button:disabled { border-color: var(--line); background: var(--soft) }
+#pager button:not(#expand-all):enabled:hover { background: var(--mint-light); border-color: var(--mint-edge) }
+#page-number { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums }
+.home main .solution-grid { gap: 0 32px }
+.home #solutions .solution-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  padding: 18px 6px; gap: 14px; border: none; border-top: 1px solid var(--line);
+  border-radius: 0; transform: none; box-shadow: none; transition: none;
+}
+.home #solutions .solution-card:is(:hover,:focus-visible) { background: var(--tint) }
+.home #solutions .solution-card h3 { font-size: 17px; margin: 0 0 5px; gap: 10px }
+.home #solutions .solution-card p { margin: 0 0 0 32px; line-height: 1.65; font-size: 14px }
+.home #solutions .solution-card .count { font-size: 18px; color: var(--ocean-action); white-space: nowrap }
+.home #solutions .count small { display: inline; font-size: 13px; margin-left: 5px; color: var(--muted) }
+.home .solution-card { scroll-margin-top: var(--anchor) }
+#expand-categories {
+  display: block; margin: 24px auto 0; padding: 0 20px; min-height: 44px;
+  border-radius: 24px; border: 1px solid var(--mist-edge); font-size: 14px; font-weight: 600;
+}
+#expand-categories:hover { background: var(--mint-light) }
+.home .fde-contact .fde-inner { max-width: 900px; padding-block: 48px; gap: clamp(32px, 6vw, 80px) }
+.home .fde-copy h2 { margin-bottom: 16px; font-size: clamp(26px, 3vw, 38px) }
+.home .fde-copy p { text-align: start; text-wrap: balance; line-height: 1.8; margin-block: 10px }
+.home .fde-copy .profile-link { margin-top: 6px; font-size: 16px }
+.home .fde-code { padding: 8px 12px 14px }
+.home .fde-code img { width: 184px }
+.home .fde-code figcaption { letter-spacing: normal }
+.home .fallback { line-height: 2; padding-inline-start: 18px }
+.home .fallback a { color: var(--mint-ink); text-decoration: underline }
+
+/* Native modal keeps tab focus within search and restores it on close. */
+html:has(#search-panel[open]) { overflow-y: hidden }
+#search-panel {
+  width: min(680px, 94%); padding: 24px; max-height: 86vh; max-height: 86dvh;
+  background: var(--white); color: var(--ink); border: 0; border-radius: 20px;
+}
+#search-panel[open] { display: flex; flex-direction: column }
+#search-panel::backdrop { background: var(--dialog-shade) }
+.search-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px }
+.search-head h2 { font-size: 23px; margin: 0 }
+.search-head button, .search-types button { min-height: 40px; padding: 5px 14px; border-radius: 22px; font-size: 14px }
+.search-head button, .search-types button:hover { background: var(--soft) }
+.search-types { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px }
+.search-types button[aria-pressed=true] { background: var(--ocean); color: var(--white) }
+#refine { padding: 10px 14px; flex: none; width: 100%; background: var(--white); color: var(--ink); border: 1px solid var(--field-edge); border-radius: 10px; font-size: 16px }
+#match-count { margin: 12px 0; color: var(--muted); font-size: 14px }
+#matches { overflow-y: auto; overscroll-behavior: contain; max-height: 48vh; min-height: 0 }
+#matches a { display: grid; grid-template-columns: 60px minmax(0,1fr) auto; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding: 14px 8px; outline-offset: -3px }
+#matches small { color: var(--mint-ink) }
+#matches a:is(:hover,:focus-visible) { background: var(--tint) }
+
+@media (max-width: 1040px) {
+  .home .toolbar .searchbox { width: 100% }
+  .home .intro .quick { gap: 0 15px }
+}
+@media (max-width: 760px) {
+  .home .intro { width: min(100%, 480px); padding: 34px 0 0 }
+  .home .hero .intro h1 { font-size: clamp(25px, 7.7vw, 38px); margin: 0 auto 21px; text-align: center }
+  .home .hero .hero-inner::before { width: min(66%, 280px); margin: 8px auto 21px }
+  #find { width: 100%; gap: 8px; padding: 4px 4px 4px 12px; min-height: 52px; border-radius: 14px }
+  #find button { padding: 0 18px; min-height: 42px; font-size: 15px }
+  .home .intro .quick { margin: 6px 0 0; justify-content: space-between; gap: 0 5px }
+  .quick a { font-size: 13px }
+  .home .hero .hero-stats { grid-template-columns: repeat(4,minmax(0,1fr)); padding-block: 17px }
+  .home .hero .hero-stats .stat { padding: 0; gap: 4px }
+  .home .hero .hero-stats .stat:nth-child(3) { border-inline-start: 1px solid var(--line) }
+  .home .hero .hero-stats .stat strong { font-size: 22px }
+  .home .hero .hero-stats .stat span { font-size: 12px }
+  .home main .section { padding-block: 32px }
+  .home main .section-head { margin-bottom: 16px }
+  .home main .section-title { font-size: 24px }
+  .home main .journey-card { padding: 17px 20px; grid-template-columns: minmax(0,1fr) 26% }
+  .home main .journey-card h3 { font-size: 20px }
+  #route .journey-card p { margin-bottom: 10px }
+  .home main .journey { grid-template-columns: minmax(0,1fr) }
+  .home .syllabus .chapters, .home main .solution-grid { grid-template-columns: minmax(0,1fr) }
+  .syllabus summary { gap: 6px; padding: 16px; font-size: 15px; flex-wrap: wrap }
+  .syllabus summary small, .fold-label, .text-link { font-size: 13px }
+  .home .syllabus .chapters { padding: 0 16px 12px }
+  .home .toolbar { flex-direction: column-reverse; align-items: stretch; gap: 10px }
+  .home .searchbox input { font-size: 16px }
+  .home .toolbar .tabs { gap: 4px }
+  .home .toolbar .tab { padding: 8px 11px; font-size: 14px }
+  .home .toolbar .tabs:has([data-kind]) { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .home .tabs [data-kind] { grid-column: span 2; background: var(--soft); padding-inline: 4px }
+  .home .tabs :is([data-kind="article"],[data-kind="video"]) { grid-column: span 3 }
+  #pager { gap: 6px; font-size: 13px }
+  #pager button { padding-inline: 12px }
+  #search-panel { padding: 16px }
+  .search-types button { font-size: 13px; padding-inline: 9px }
+  #matches a { font-size: 15px; padding: 12px 4px; gap: 8px; grid-template-columns: 50px minmax(0,1fr) auto }
+  .home .fde-contact .fde-inner { grid-template-columns: minmax(0,1fr) }
+}
+@media (max-width: 380px) {
+  .quick a { font-size: 12px }
+  .home main .section-title { font-size: 21px }
+  .text-link { font-size: 12px }
+  .search-types button { padding-inline: 6px }
+  #find svg { display: none }
+  #find button { padding-inline: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home button:active:not(:disabled) { transform: none }
+}
