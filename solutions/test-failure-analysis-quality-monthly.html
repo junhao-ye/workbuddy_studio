@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测试方案故障分析与质量月报 · WorkBuddy工作坊</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script defer src="../assets/language.js"></script>
+  <link rel="stylesheet" href="../assets/official-content.css">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../index.html#route" class="">学习路线</a>
+      <a href="../index.html#resources" class="">课程与实践</a>
+      <a href="../solutions.html" class="active">解决方案库</a>
+      <a href="../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main>
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html">首页导航</a><span class="sep">/</span>
+            <a href="../solutions.html">解决方案库 (278)</a><span class="sep">/</span>
+            <span>测试方案故障分析与质量月报</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><a class="pill pill-solution" href="../solutions.html?dim=industry&cat=2117902785401479168">教育培训</a> <a class="pill pill-solution" href="../solutions.html?dim=role&cat=2127663732476928000">开发者</a> <a class="pill pill-solution" href="../solutions.html?dim=scene&cat=2127664233406869504">数据分析</a> <a class="pill pill-solution" href="../solutions.html?dim=function&cat=2127667134485815296">技能</a></div>
+        </div>
+        <div class="academy-scene-page">
+<section class="scene-hero"><div class="container"><div class="scene-hero-inner"><h1 class="scene-title">测试方案故障分析与质量月报</h1><span class="scene-ind">教育培训场景解决方案</span><p class="scene-standfirst"><span>25 起现网故障躺在工单里，质量月报靠人工数格子。</span><strong>现象-根因-责任域三级归类</strong><span>不跳级：软件缺陷 8 起占 32% 居首、平均解决 42.6 小时最长，</span><strong>3 起超长故障（≥48h）全部指向软件缺陷</strong><span>——根因直接映射到下期测试方案的回归范围。</span></p></div></div></section>
+<section class="scene-body">
+<div class="container scene-layout">
+<aside class="scene-side"><nav class="article-toc article-toc-rail" aria-label="本章导航"><div class="article-toc-label">本章导航</div><div class="article-toc-list"><a class="article-toc-item active" href="#scene-overview">场景概览</a><a class="article-toc-item" href="#scene-pain">现状与痛点</a><a class="article-toc-item" href="#scene-value">WorkBuddy 的解决与价值</a><a class="article-toc-item" href="#scene-workflow">解决方案的工作流程</a><a class="article-toc-item" href="#scene-case">案例基本介绍</a><a class="article-toc-item" href="#scene-assets">具体案例的解决方案</a></div></nav></aside>
+<div id="wb-scene-content">
+<div class="scene-sec" id="scene-overview">
+<h2>场景概览</h2>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h3>现状痛点</h3><ul><li>故障散在工单系统</li><li>现象当根因跳级归类</li><li>月报靠人工数格子</li><li>改进项与测试脱节</li></ul></div>
+<div class="scene-grid-cell"><h3>WorkBuddy价值</h3><ul><li>三级归类不跳级</li><li>月报指标算式可复算</li><li>根因映射改进指向</li><li>测试方案骨架联动</li></ul></div>
+<div class="scene-grid-cell"><h3>工作流程</h3><ul><li>先定三级归类口径</li><li>台账完备性检查</li><li>分布汇总与指标计算</li><li>改进映射与方案约束</li></ul></div>
+<div class="scene-grid-cell"><h3>案例落地</h3><ul><li>某教育信息化企业</li><li>25故障22行月报</li><li>软件缺陷8起占32%</li><li>平均解决28.0小时</li></ul></div>
+</div></div><div class="scene-sec" id="scene-pain">
+<h2>现状与痛点</h2>
+<p class="scene-lead">8 月现网报障 25 起，从高校教学楼 AP 掉线到宿舍区批量掉线。质量月报还停留在人工数格子，故障分析靠个人记忆。</p>
+<div class="scene-points">
+<div class="scene-point"><div><h4>故障散在工单系统，无法透视</h4><p>25 起故障各有现象描述、根因与责任域，但没有统一归集口径，谁也说不清本月第一位根因是什么。</p><span class="scene-point-meta">高频</span></div></div>
+<div class="scene-point"><div><h4>现象当根因，归类跳级</h4><p>「无线掉线」是现象，「软件缺陷」才是根因——跳级归类让月报的根因分布失真，改进方向跟着跑偏。</p><span class="scene-point-meta">高风险</span></div></div>
+<div class="scene-point"><div><h4>月报靠人工数格子</h4><p>占比、平均解决时长逐格手算，每次月报要花半天核对数字，还常被质疑口径。</p><span class="scene-point-meta">耗时</span></div></div>
+<div class="scene-point"><div><h4>改进项与测试方案脱节</h4><p>月报写了「软件缺陷最多」，下期测试方案却没有对应的回归范围——改进停留在纸面。</p><span class="scene-point-meta">无闭环</span></div></div>
+</div>
+<blockquote class="scene-quote"><p>&#34;现象不等于根因，三级归类不可跳级——月报的每个数字都要能从台账复算。&#34;</p></blockquote>
+</div><div class="scene-sec" id="scene-value">
+<h2>WorkBuddy 的解决与价值</h2>
+<p class="scene-lead">差别不在汇总速度，在于归类口径先行、指标算式入表、改进指向直接落到下期测试方案的约束清单。</p>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h4>传统做法</h4><p>工程师逐条翻工单，凭印象归类 → Excel 手动数格子出月报 → 改进建议写成「加强测试」 → 下期测试方案与月报各写各的，同类故障下月继续出现。</p></div>
+<div class="scene-grid-cell accent"><h4>WorkBuddy 做法</h4><p>先定三级归类口径（现象 5 类 → 根因 6 类 → 责任域 5 类，不可跳级）→ 25 条台账完备性检查 → 分布汇总 + 6 项月报指标（算式写进表内）→ 根因按映射表输出改进指向：软件缺陷 8 起标注「纳入下一期测试方案回归范围」。</p></div>
+</div>
+<h3 class="scene-sub-title">三个核心价值</h3>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>三级归类让根因分布可信</h4><p>现象 5 类、根因 6 类、责任域 5 类逐条判定，「无线掉线 8 起」不再被误当根因——真正的根因是软件缺陷 8 起（32.0%），平均解决 42.6 小时为六类最长。</p></div>
+<div><h4><span class="scene-list-no">02</span>指标算式入表可复算</h4><p>平均解决时长写明 700÷25=28.0 小时；超长故障（≥48h）3 起逐一列出编号与时长；快速解决（≤24h）13 起占 52.0%——每个数字都能从台账逐行验算。</p></div>
+<div><h4><span class="scene-list-no">03</span>改进指向直达测试方案</h4><p>根因映射固定：软件缺陷→版本回归、配置错误→配置模板化、硬件质量→来料加严——上期软件缺陷改进项直接纳入下期测试方案通过标准，形成闭环。</p></div>
+</div>
+<div class="scene-callout"><span class="scene-callout-title">方案定位</span><p>月报只做归类统计与改进指向，不构成考核依据——不出现「考核/追责/绩效」表述，改进排期与责任划分由质量例会人工裁决；测试方案的用例设计细节由测试工程师完成。</p></div>
+</div><div class="scene-sec" id="scene-workflow">
+<h2>解决方案的工作流程</h2>
+<p class="scene-lead">从 25 行故障台账到 22 行质量月报，共 5 步，每步都有正式产出。</p>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>先定三级归类口径</h4><p>现象 5 类 → 根因 6 类 → 责任域 5 类，先写显式判定表再看数据。</p></div>
+<div><h4><span class="scene-list-no">02</span>台账完备性检查</h4><p>25 条记录逐条核对：分类在口径内、时长可计时、编号唯一。</p></div>
+<div><h4><span class="scene-list-no">03</span>三级分布汇总</h4><p>现象 5 行 + 根因 6 行 + 责任域 5 行，各带数量、占比、平均解决时长与关联结论。</p></div>
+<div><h4><span class="scene-list-no">04</span>月报指标计算</h4><p>总数、平均时长（Σ÷N）、根因首位占比、超长故障、快速解决、责任域首位，算式入表。</p></div>
+<div><h4><span class="scene-list-no">05</span>改进映射与方案约束</h4><p>根因按映射表输出改进指向，软件缺陷项纳入下期测试方案回归范围。</p></div>
+</div>
+<div class="scene-flow">
+<div class="scene-flow-row"><span class="scene-flow-label">输入层</span><ul class="scene-flow-items"><li>现网故障记录 25 行</li><li>测试与质量框架.md</li><li>（现象/根因/时长）</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">规则层</span><ul class="scene-flow-items"><li>三级归类口径</li><li>指标公式定义</li><li>改进指向映射表</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">分析层</span><ul class="scene-flow-items"><li>台账完备性检查</li><li>三级分布汇总</li><li>月报指标计算</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">输出层</span><ul class="scene-flow-items"><li>质量月报数据表</li><li>22 行含算式</li><li>+ 测试方案约束</li></ul></div>
+</div></div><div class="scene-sec" id="scene-case">
+<h2>案例基本介绍</h2>
+<p class="scene-lead">某教育信息化企业 2026 年 8 月教育行业现网故障月度分析，输入 25 行台账，输出 22 行月报，全部数字可从台账复算。</p>
+<div class="scene-callout"><span class="scene-callout-title">脱敏案例：某教育信息化企业 · 2026 年 8 月质量月报</span><p>25 起现网故障按三级口径归类：现象层「无线掉线」8 起（32.0%）最多，但根因层真正的第一位是软件缺陷 8 起（32.0%），且平均解决 42.6 小时为六类根因中最长，3 起超长故障（≥48h，含教学楼 AP 掉线 96 小时）全部为软件缺陷。责任域中无线产品域 9 起（36.0%）居首。整体平均解决时长 28.0 小时（700÷25），快速解决（≤24h）13 起占 52.0%。改进指向：软件缺陷项全部标注「纳入下一期测试方案回归范围」，配置错误对应配置模板化与交付前基线检查。</p></div>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="案例基本信息表"><thead><tr><th>维度</th><th>案例设定</th><th>业务解读</th></tr></thead><tbody><tr><td>企业与角色</td><td>某教育信息化企业 · 质量与测试岗</td><td>ICT 网络设备与教育信息化解决方案</td></tr><tr><td>输入规模</td><td>25 起现网故障（2026-08）</td><td>含现象、根因、责任域、解决时长</td></tr><tr><td>归类口径</td><td>现象 5 类 / 根因 6 类 / 责任域 5 类</td><td>三级不跳级，现象≠根因</td></tr><tr><td>核心结论</td><td>软件缺陷 8 起占 32.0% 居首</td><td>平均解决 42.6h 最长，3 起超长故障全为此类</td></tr><tr><td>月报指标</td><td>平均解决 28.0h（700÷25）</td><td>快速解决 13 起占 52.0%，算式入表可复算</td></tr><tr><td>人工边界</td><td>改进排期由质量例会裁决</td><td>月报不构成考核依据，方案细节测试工程师完成</td></tr></tbody></table></div>
+</div><div class="scene-sec" id="scene-assets">
+<h2>具体案例的解决方案</h2>
+<p class="scene-lead">完整的 Skill 定义、原始素材、提示词与预期交付物，均可下载复用。</p>
+<h3 class="scene-sub-title">Skill 包</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">SKILL</span><h4>测试方案故障分析与质量月报 · SKILL.md</h4><p>定义三级归类口径、月报指标公式、改进指向映射与测试方案骨架约束。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/b2de476681/skill.md" href="../media/attachments/b2de476681/skill.md">打开 Skill 定义</a></div>
+<div class="scene-file"><div><span class="scene-file-label">Skill包</span><h4>质量与测试岗-测试方案故障分析与质量月报.zip</h4><p>仅含 SKILL.md 的技能定义，解压后可直接导入 WorkBuddy 启用；素材与交付物在本目录单独下载。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/87295bea79/zhi-liang-yu-ce-shi-gang-ce-shi-fang-an-gu-zhang-fen-xi-yu-zhi-liang-yue-bao.zip" href="../media/attachments/87295bea79/zhi-liang-yu-ce-shi-gang-ce-shi-fang-an-gu-zhang-fen-xi-yu-zhi-liang-yue-bao.zip">下载完整 Skill 包</a></div>
+</div>
+<h3 class="scene-sub-title">原始数据源</h3>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="原始数据源清单"><thead><tr><th>文件</th><th>角色</th><th>在场景中的作用</th></tr></thead><tbody><tr><td><a data-act="asset" data-href="../media/attachments/f05a8e2d07/xian-wang-gu-zhang-ji-lu.csv" href="../media/attachments/f05a8e2d07/xian-wang-gu-zhang-ji-lu.csv">现网故障记录.csv</a></td><td>原始输入</td><td>25 行故障台账：编号、月份、现象类别与描述、根因分类、责任域、解决时长</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/9577b2f839/ce-shi-yu-zhi-liang-kuang-jia.md" href="../media/attachments/9577b2f839/ce-shi-yu-zhi-liang-kuang-jia.md">测试与质量框架.md</a></td><td>原始输入</td><td>三级归类口径、月报指标定义、改进指向映射表</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/78c812bccf/readme.md" href="../media/attachments/78c812bccf/readme.md">README.md</a></td><td>场景说明</td><td>文件清单、使用步骤、交付物验证记录</td></tr></tbody></table></div>
+<h3 class="scene-sub-title">提示词</h3>
+<div class="scene-prompt"><span class="scene-prompt-label">Prompt · 复制即用</span><pre class="scene-prompt-text">请基于我上传的两份素材，为「某教育信息化企业 · 教育行业」做 2026 年 8 月现网故障归类分析与质量月报，输出一张可复算的月报数据表。
+
+【输入 1 · 故障台账】现网故障记录.csv（25 行）
+- 每行含：故障编号、报告月份、现象类别、现象描述、根因分类、责任域、解决时长小时
+【输入 2 · 质量框架】测试与质量框架.md
+- 三级归类口径：现象（5 类）→ 根因（6 类）→ 责任域（5 类），不可跳级
+- 月报指标定义：故障总数 / 平均解决时长 = Σ时长÷起数 / 占比 = 类起数÷总数（保留 1 位小数）/ 超长故障 ≥48h / 快速解决 ≤24h
+- 改进指向映射：软件缺陷→版本回归；配置错误→配置模板化；硬件质量→来料加严；环境干扰→工勘前移；版本兼容→兼容矩阵扩充；第三方对接→联调前置
+
+【输出】故障分析与质量月报数据表.csv——列名与格式按技能输出定义执行。
+
+执行步骤、判定规则、硬性约束与生成后自检，一律按已启用的「测试方案故障分析与质量月报」技能执行（技能附录含本案例完整执行细则）。</pre><div class="scene-prompt-actions"><button class="btn btn-primary" type="button" data-act="copy">复制提示词</button><a class="btn btn-secondary" data-act="asset" data-href="../media/attachments/e9980018f3/zhu-ti-shi-ci.md" href="../media/attachments/e9980018f3/zhu-ti-shi-ci.md">查看完整提示词说明</a></div></div>
+<h3 class="scene-sub-title">怎么用</h3>
+<div class="scene-list">
+<div><p><span class="scene-list-no">01</span>在 WorkBuddy 左侧「专家·技能·连接器」入口点击「添加技能 → 上传技能」，导入本场景 Skill 包（zip 解压后的 测试方案故障分析与质量月报/ 文件夹或上方 Skill 包），并在「已安装」列表中启用该技能</p></div>
+<div><p><span class="scene-list-no">02</span>从工单系统导出本月故障为 现网故障记录.csv：编号、月份、现象类别与描述、根因分类、责任域、解决时长——现象与根因分两列，不要混写</p></div>
+<div><p><span class="scene-list-no">03</span>确定三级归类口径与指标公式，写入 测试与质量框架.md——先定口径再看数据</p></div>
+<div><p><span class="scene-list-no">04</span>复制上方提示词，上传两份素材后发送；拿到月报表后按 主提示词.md 文末验收清单核对（三级行数、平均时长算式、超长故障清单）</p></div>
+<div><p><span class="scene-list-no">05</span>按根因映射把软件缺陷项纳入下期测试方案回归范围：用例编号追溯到故障编号，环境用版本基线，通过标准零严重缺陷</p></div>
+<div><p><span class="scene-list-no">06</span>月报提交质量例会，改进排期与责任划分由例会人工裁决——月报不构成考核依据</p></div>
+</div>
+<h3 class="scene-sub-title">预期交付物</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">CSV</span><h4>故障分析与质量月报数据表.csv</h4><p>22 行月报：5 现象 + 6 根因 + 5 责任域汇总 + 6 指标行，含数量、占比、平均解决时长、关联结论与改进指向，全部算式可从 25 行台账复算。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/7fd5aaf87b/gu-zhang-fen-xi-yu-zhi-liang-yue-bao-shu-ju-biao.csv" href="../media/attachments/7fd5aaf87b/gu-zhang-fen-xi-yu-zhi-liang-yue-bao-shu-ju-biao.csv">下载交付物</a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+</div>
+        </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="../index.html">首页</a>
+      <a href="../solutions.html">解决方案库</a>
+      <a href="../analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
+          const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
+          const content=code.cloneNode(true);
+          content.querySelectorAll('button').forEach(b=>b.remove());
+          const text=content.textContent.trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=window.WorkshopChinese?.toSimplified(copyBtn.textContent) ?? copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  
+</body>
+</html>

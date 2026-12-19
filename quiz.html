@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FDE 备考练习 · WorkBuddy工作坊</title>
+  <meta name="description" content="按腾讯云人工智能前沿部署工程师（FDE）课程的 12 章、76 节练习。152 道原创单选题，选完即看答案和解析，可重练错题。">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/opencc/full.js"></script>
+  <script defer src="assets/language.js"></script>
+  <style>.fq {
+  --good: #19623e; --bad: #a43d26;
+  --good-bg:#eff8f1; --bad-bg:#fff4ee;
+  padding-block: clamp(25px,3vw,46px) 76px;
+  min-height: calc(100vh - var(--header));
+}
+.fq [hidden] { display: none !important }
+.fq :is(h1,h2,p) { margin: 0; color: var(--ink) }
+.fq button, .fq summary {
+  border: 0; padding: 0; background: none; cursor: pointer; color: inherit;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.fq button:disabled { cursor: default }
+.fq :is(button,summary,a) { scroll-margin-top: var(--anchor) }
+.fq :is(#question,#result):focus { outline: 0 }
+.fq svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.fq-head,.fq-row,.fq-notes { display: flex; align-items: center; justify-content: space-between; gap: 14px }
+.fq-head { margin-bottom: 26px; align-items: end }
+.fq .section-kicker { width: fit-content; letter-spacing: .035em; font-size: 13px; line-height: 1.4; font-family: inherit; font-weight: 500 }
+.fq .section-kicker:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px }
+.fq h1 { margin-top: 10px; font-size: clamp(34px,3.3vw,46px); line-height: 1.25; letter-spacing: -.045em; font-weight: 800 }
+.fq h1 span { background: linear-gradient(transparent 69%,var(--yellow) 69% 92%, transparent 92%) }
+.fq-modes { display: flex; padding: 4px; border: 1px solid var(--line); background: #fff; border-radius: 32px; gap: 2px }
+.fq-modes button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 14px; font-weight: 600; padding: 0 19px; border-radius: 30px; min-height: 42px; white-space: nowrap }
+.fq-modes [aria-pressed=true] { background: var(--ink); color: #fff }
+.fq-modes [aria-pressed=true] :is(span,svg) { color: var(--yellow) }
+#wrong-count { font: 650 14px var(--mono); color: var(--muted) }
+.fq-layout { display: grid; grid-template-columns: minmax(0,1fr) clamp(295px,26vw,342px); gap: clamp(20px,2.4vw,35px); align-items: start }
+.fq-panel { border-radius: 20px; border: 1px solid var(--line); background: #fff; min-width: 0 }
+.fq-work { grid-area: 1/1; min-width: 0 }
+#practice { padding: clamp(26px,2.6vw,38px); scroll-margin-top: calc(var(--header) + 94px) }
+.fq-meta { font-size: 14px; font-weight: 550 }
+#topic, #sheet-btn { display: flex; align-items: center; gap: 12px; line-height: 1.55 }
+#topic b { font-weight: 700; border-radius: 6px; padding: 4px 10px; white-space: nowrap; background: var(--yellow); font-size: 13px }
+#topic span { color: var(--muted) }
+#sheet-btn { gap: 8px; padding: 6px 0 6px 6px; font: 600 14px var(--mono); white-space: nowrap }
+#strips { display: flex; gap: 5px; margin: 18px 0 clamp(22px,2vw,32px) }
+#strips i { background: #ecece6; height: 4px; border-radius: 4px; flex: 1 }
+#strips .now { background: var(--yellow) }
+#strips .ok { background: #409063 }
+#strips .miss { background: #d46b50 }
+#question { font-size: clamp(20px,1.6vw,24px); font-weight: 690; line-height: 1.6; letter-spacing: -.016em; overflow-wrap: anywhere }
+#question span { display: inline-block; font-size: 12px; vertical-align: .2em; padding: 2px 8px; margin-right: 10px; color: #565753; background: #f2f2ed; border-radius: 5px; font-weight: 600; letter-spacing: .03em }
+#choices { display: grid; gap: 12px; margin-top: 23px }
+#choices button {
+  display: flex; align-items: center; text-align: left; line-height: 1.6; padding: 13px 18px;
+  min-height: 60px; gap: 15px; border: 1px solid var(--line); border-radius: 13px;
+  background: #fff; overflow-wrap: anywhere; -webkit-text-fill-color: currentColor; opacity: 1;
+}
+#choices span:first-child {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; background: #f3f3ee; border-radius: 50%;
+  font: 650 15px/1 var(--mono);
+}
+#choices b { margin-left: auto; font-size: 22px; line-height: 1 }
+#choices .ok,#numbers .ok { border-color: #76af8f; color: var(--good); background: var(--good-bg) }
+#choices .miss,#numbers .miss { border-color: #dc9079; color: var(--bad); background: var(--bad-bg) }
+#choices .ok span:first-child { background: var(--good); color: white }
+#choices .miss span:first-child { background: var(--bad); color: white }
+#answer { scroll-margin-block-start: var(--header) }
+#answer > div { margin-top: 22px; padding: 18px 21px; background: var(--paper); border-radius: 12px; line-height: 1.8; font-size: 15px; overflow-wrap: anywhere }
+#answer .ok strong { color: var(--good) }
+#answer .miss strong { color: var(--bad) }
+#answer p { margin: 6px 0 8px }
+#answer a { font-weight: 600; font-size: 14px; text-underline-offset: 4px; text-decoration: underline 2px var(--yellow) }
+.fq-bottom { border-top: 1px solid #ebebe5; margin-top: 26px; padding-top: 22px }
+.fq-bottom button, .fq button.fq-action { min-height: 46px; font-weight: 650; font-size: 15px }
+#previous:disabled { color: #8b8c86 }
+.fq button.fq-action { display: inline-flex; gap: 18px; padding-inline: 24px; align-items: center; justify-content: center; border-radius: 28px; background: var(--ink); color: #fff }
+.fq-action span { color: var(--yellow); font-size: 19px; font-weight: 400 }
+#next:disabled { background: #efefea; color: #797a73 }
+#next:disabled span { color: inherit }
+.fq-notes { font-size: 13px; margin: 16px 2px 0; gap: 4px 14px; flex-wrap: wrap; color: var(--muted) }
+.fq-side { grid-area: 1/2; padding: 23px 24px 18px }
+.fq-stat { padding-bottom: 18px; border-bottom: 1px solid var(--line) }
+.fq-stat b,#chapters summary { font-size: 16px; font-weight: 700 }
+#total, #accuracy, #chapter-list small,#active-chapter { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 450; font-size: 13px }
+#total strong { color: var(--ink); font-size: 22px; line-height: 1; font-weight: 750 }
+#meter { display: block; appearance: none; width: 100%; height: 7px; background: #eeeee8; border: 0; border-radius: 6px; overflow: hidden; margin: 12px 0 8px }
+#meter::-webkit-progress-bar { background: #eeeee8 }
+#meter::-webkit-progress-value { background: var(--yellow) }
+#meter::-moz-progress-bar { background: var(--yellow) }
+#chapters summary { display: flex; align-items: center; gap: 12px; padding-top: 16px; list-style: none; line-height: 1.6 }
+#chapters summary::-webkit-details-marker { display: none }
+#chapters summary::after { content:""; width: 7px; height: 7px; margin-block-end: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+#chapters[open] summary::after { transform: rotate(225deg); margin: 4px 0 0 }
+#active-chapter { margin-left: auto }
+#chapter-list { display: grid; gap: 2px; margin: 12px -10px -4px }
+#chapter-list button { display: grid; grid-template-columns: 20px auto 1fr; gap: 8px; text-align: left; font-size: 14px; line-height: 1.42; align-items: center; min-height: 39px; padding: 7px 10px; border-radius: 9px }
+#chapter-list span:first-child { font: 500 13px var(--mono); color: var(--muted) }
+#chapter-list small { justify-self: end; font: 12px var(--mono) }
+#chapter-list [aria-current] { background: var(--yellow); font-weight: 700 }
+#chapter-list [aria-current] :is(span,small) { color: var(--ink) }
+#result { text-align: center; padding: 68px 0 96px }
+#result h2 { font-size: 30px; margin-bottom: 8px }
+#result p { color: var(--muted) }
+.fq-actions { margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center }
+.fq-actions button.fq-action:not(:first-child) { color: var(--ink); border: 1px solid var(--line); background: #fff }
+#sheet { padding: 24px; color: var(--ink); width: min(460px,92vw); border: 0; border-radius: 18px; max-height: 80vh }
+#sheet::backdrop { background: #17191475 }
+#sheet-title { font-size: 21px }
+#close-sheet { width: 36px; height: 36px; border-radius: 50%; background: var(--paper); font-size: 22px; line-height: 1 }
+#numbers { display: grid; grid-template-columns: repeat(5,1fr); gap: 9px; margin: 20px 0 }
+#numbers button { display: flex; gap: 3px; align-items: center; justify-content: center; padding: 10px 0; min-height: 44px; font: 600 15px var(--mono); border-radius: 8px; border: 1px solid var(--line) }
+#numbers [aria-current] { box-shadow: 0 0 0 2px var(--ink) }
+.fq-legend { font-size: 13px; color: var(--muted) }
+@media (hover:hover) {
+  #choices button:enabled:hover { background: #fffbeb; border-color: #bba751 }
+  #choices button:enabled:hover span:first-child,
+  .fq button.fq-action:enabled:hover, .fq-actions button.fq-action:not(:first-child):hover, #numbers button:hover { color: var(--ink); background: var(--yellow) }
+  .fq-action:enabled:hover span { color: var(--ink) }
+  #sheet-btn:hover, #previous:enabled:hover, #answer a:hover { text-decoration: underline 2px var(--yellow); text-underline-offset: 4px }
+  #chapter-list button:not([aria-current]):hover,.fq-modes button[aria-pressed=false]:hover { background: #f4f3ee }
+}
+@media (max-width: 900px) {
+  #practice { scroll-margin-top: calc(var(--header) + 12px) }
+  .fq-layout { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .fq-side, .fq-work { grid-area: auto }
+  .fq-side { padding: 14px 20px }
+  .fq-stat { display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 8px 24px; border: 0; padding-bottom: 0 }
+  .fq-stat .fq-row { justify-content: flex-start }
+  #meter { grid-area: 2/1/3/-1; margin: 0; height: 5px }
+  #total strong { font-size: 16px }
+  #chapters summary { font-size: 14px; padding-top: 10px }
+  #chapter-list { grid-template-columns: 1fr 1fr; gap: 4px 12px }
+  #chapter-list button { min-height: 44px }
+  .fq-modes button { padding: 0 14px }
+}
+@media (max-width: 740px) {
+  .fq { padding: 22px 0 48px }
+  .fq-head { align-items: stretch; flex-direction: column; gap: 17px; margin-bottom: 14px }
+  .fq h1 { font-size: 32px; margin-top: 6px }
+  .fq-modes button { flex: auto; min-height: 38px; padding: 0 8px; gap: 5px; font-size: 13px }
+  .fq-panel { border-radius: 16px }
+  .fq-layout { gap: 14px }
+  .fq-side { padding: 12px 16px }
+  .fq-stat b { font-size: 14px }
+  .fq-stat,.fq-stat .fq-row { gap: 7px }
+  #chapter-list { grid-template-columns: 1fr }
+  #practice { padding: 19px 16px 17px; scroll-margin-top: calc(var(--header) + 8px) }
+  .fq-meta { align-items: start; font-size: 13px; gap: 6px; flex-wrap: wrap }
+  #topic { gap: 7px; flex-wrap: wrap }
+  #topic b { font-size: 12px; padding: 3px 7px }
+  #sheet-btn { margin-left: auto; gap: 5px; font-size: 12px; padding: 4px 0 }
+  #strips { margin: 12px 0 16px; gap: 3px }
+  #question { font-size: 18px }
+  #question span { padding: 1px 6px; margin-right: 6px; vertical-align: .14em }
+  #choices { gap: 10px; margin-top: 16px }
+  #choices button { gap: 10px; padding: 12px 11px; font-size: 15px; min-height: 53px; border-radius: 11px }
+  #choices span:first-child { width: 28px; height: 28px; font-size: 14px }
+  #answer > div { padding: 14px; font-size: 14px; margin-top: 16px }
+  #answer a { font-size: 13px }
+  .fq-bottom { margin-top: 18px; padding-top: 16px }
+  .fq-bottom button,.fq button.fq-action { min-height: 44px; font-size: 14px }
+  .fq-notes { font-size: 12px }
+  #sheet { padding: 18px }
+  #numbers { gap: 8px }
+}
+@media (max-width: 370px) {
+  .fq-modes button { padding: 0 4px; font-size: 12px }
+  .fq-modes svg { display: none }
+  #accuracy, #total { font-size: 12px }
+  .fq-side { padding-inline: 12px }
+  #numbers { grid-template-columns: repeat(4,1fr) }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.fq) { scroll-behavior: auto }
+  .fq button { transition: none }
+}
+/* Keep the answer feedback independent from the current question and progress. */
+#strips i, #meter, #choices span:first-child { background: var(--soft) }
+#strips .now { background: var(--ocean-action) }
+#meter::-webkit-progress-bar { background: var(--soft) }
+#meter::-webkit-progress-value { background: var(--mint-ink) }
+#meter::-moz-progress-bar { background: var(--mint-ink) }
+#question span { background: var(--soft); color: var(--ocean-copy) }
+.fq-bottom { border-color: var(--line) }
+#previous:disabled, #next:disabled { color: var(--muted) }
+#next:disabled { background: var(--soft) }
+#sheet::backdrop { background: color-mix(in srgb, var(--ocean) 48%, transparent) }
+@media (hover: hover) {
+  #choices button:enabled:hover { background: var(--tint); border-color: var(--mint-ink) }
+  #chapter-list button:not([aria-current]):hover, .fq-modes button[aria-pressed=false]:hover { background: var(--tint) }
+}
+</style>
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="index.html#route" class="">学习路线</a>
+      <a href="index.html#resources" class="">课程与实践</a>
+      <a href="solutions.html" class="">解决方案库</a>
+      <a href="quiz.html" class="active">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main class="container fq">
+    <div class="fq-head">
+      <div>
+        <a class="section-kicker" href="courses/2128099713723207680.html">人工智能前沿部署工程师 · 课程原文 ↗</a>
+        <h1>FDE <span>备考练习</span></h1>
+      </div>
+      <div class="fq-modes" role="group" aria-label="练习方式">
+        <button data-mode="chapter">章节练习</button>
+        <button data-mode="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3-1 4-2.5M15 7a6 6 0 0 1 4-1h2m-4-4 4 4-4 4"/></svg>随机 20 题</button>
+        <button data-mode="wrong">错题本 <span id="wrong-count">0</span></button>
+      </div>
+    </div>
+    <div class="fq-layout">
+      <aside class="fq-panel fq-side" aria-label="练习进度与章节">
+        <div class="fq-stat">
+          <div class="fq-row"><b>练习进度</b><span id="total"></span></div>
+          <progress id="meter" max="152" value="0" aria-label="全课程已答题数"></progress>
+          <div id="accuracy"></div>
+        </div>
+        <details id="chapters" open>
+          <summary>章节目录 <span id="active-chapter"></span></summary>
+          <div id="chapter-list"></div>
+        </details>
+      </aside>
+      <div class="fq-work">
+        <noscript>请开启 JavaScript 后答题。也可以先阅读<a href="courses/2128099713723207680.html">课程原文</a>。</noscript>
+        <section class="fq-panel" id="practice" aria-label="单选题">
+          <div class="fq-row fq-meta">
+            <span id="topic"></span>
+            <button id="sheet-btn" aria-haspopup="dialog" aria-label="打开答题卡" title="答题卡 · 跳转到任意题">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span id="position"></span>
+            </button>
+          </div>
+          <div id="strips" aria-hidden="true"></div>
+          <div id="problem">
+            <h2 id="question" tabindex="-1"></h2>
+            <div id="choices" role="group" aria-labelledby="question"></div>
+            <div id="answer" role="status" aria-atomic="true"></div>
+            <div class="fq-row fq-bottom">
+              <button id="previous">←　上一题</button>
+              <button class="fq-action" id="next" disabled>下一题 <span>→</span></button>
+            </div>
+          </div>
+          <div id="result" hidden tabindex="-1"></div>
+        </section>
+        <div class="fq-notes">
+          <span>根据 12 章 76 节课程编写 · 非官方真题</span>
+          <span id="save-status">进度仅保存在当前浏览器</span>
+        </div>
+      </div>
+    </div>
+    <dialog id="sheet" aria-labelledby="sheet-title">
+      <div class="fq-row"><h2 id="sheet-title">答题卡</h2><button aria-label="关闭答题卡" id="close-sheet">×</button></div>
+      <div id="numbers"></div>
+      <div class="fq-legend">✓ 答对　 × 答错　 ○ 未答</div>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="solutions.html">解决方案库</a>
+      <a href="analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <script type="application/json" id="fde-data">{"chapters":["概览与方法论","腾讯云 AI 产品","人工智能工程","WorkBuddy 上手实操","企业后台与 WMA 配置","进场与需求挖掘","交付与验收","经验沉淀与复用","12 周 FDE 养成计划","安全治理与护栏","CFO 财务结算审核","常见问题 FAQ"],"sections":{"1.1":"FDE 的本质定义","1.2":"真假 FDE 的试金石","1.3":"Echo 与 Delta：两种能力侧","1.4":"三个陷阱","1.5":"组织归属：FDE 团队该放哪个部门","2.1":"WorkBuddy：知识工作者的 AI 协作平台","2.2":"CodeBuddy：开发者的 AI 编程助手","2.3":"ADP：企业 AI 应用开发平台","2.4":"Miora：AI 创意智能体工作室","2.5":"Ardot：AI 设计智能体协作平台","2.6":"客户落地的四层门槛","2.7":"三层赋能体系：平台层 · 工具层 · 生态层","3.1":"Prompt 工程——把要求写成模型能执行的规格","3.2":"上下文管理——选而不是全塞","3.3":"Harness 构建——把模型包成可运行的系统","3.4":"Loop 循环——Agent 怎么转圈、什么时候停","3.5":"MCP 认证——连外部工具时怎么证明\"我是我\"","4.1":"界面结构与第一个任务","4.2":"技能（Skill）：装现成的，也会自己建","4.3":"造一个专属专家","4.4":"连接器与 MCP：让 AI 碰到真实数据","4.5":"自动化任务与企业侧治理","4.6":"实操演练：4 小时跑通一个完整闭环","5.1":"三个端与产品家族","5.2":"部署形态选择","5.3":"成员管理","5.4":"能力下发策略","5.5":"企业级连接器：把客户系统接进来","5.6":"WMA 与积分口径","5.7":"算得清、管得住：度量与审计","6.1":"进场访谈——别急着接需求，先挖三层","6.2":"隐性流程——客户自己都说不清的那部分","6.3":"Demo 沟通语言——业务方唯一听得懂的话","6.4":"一线抵触——技术问题都有解法，人的问题没有","6.5":"场景优先级——先定场景，再动手","6.6":"场景案例：教育行业陪跑","7.1":"PEV 交付闭环","7.2":"验收标准","7.3":"L0–L4 成熟度框架","7.4":"范围控制四纪律","7.5":"Land and Expand","8.1":"双向蒸馏——从「项目总结」到「可复用资产」","8.2":"Skill 沉淀的正确姿势","8.3":"三态溯源与四条红线——沉淀的东西怎么让人信","8.4":"成本曲线——沉淀的商业价值到底在哪","8.5":"冷启动四条铁律与定价陷阱——沉淀机制怎么起步","8.6":"信任四问——一线员工交出经验前要回答的问题","8.7":"沉淀载体——资产放在哪里、长什么样","9.1":"总原则——WorkBuddy 是放大器，不是替代者","9.2":"12 周四阶段工作流","9.3":"四道 Gate 与教练闭环","9.4":"工具边界清单","9.5":"收尾行动清单：回到岗位的上手清单","10.1":"约束三层模型","10.2":"数据边界：先划清「进出」，再谈功能","10.3":"权限模型","10.4":"日志审计","10.5":"评测门槛","10.6":"三类护栏（Guardrails）","10.7":"人工兜底：WorkBuddy 是放大器，不是替代者","10.8":"上线自检清单","11.1":"案例总原则：先证明，再放权","11.2":"业务现场：先照顾情绪，再证明价值","11.3":"第一阶段 · 立项期：确认这是一个值得做的审核场景","11.4":"第二阶段 · 方案设计期：让业务材料变成可运行方案","11.5":"第三阶段 · 开发推进期：把 POC 跑成可回放的评测系统","11.6":"第四阶段 · 项目管理期：把一次交付变成下一次复用","11.7":"审核领域范式 SOP：从一个结算场景到下一类审核场景","11.8":"方法论全景：项目方法 × 案例落地 × 能力沉淀","11.9":"结果与沉淀","12.1":"A 角色认知（4 问）","12.2":"B 项目推进（4 问）","12.3":"C 能力沉淀（4 问）","12.4":"D 产品操作（5 问）","12.5":"E 管理端与 WMA（4 问）","12.6":"F 结课：回到岗位的上手清单"},"questions":[{"sec":"1.1","q":"在 FDE 的三步工作闭环中，哪一组动作最符合「验证交付」阶段的双重目标？","opts":["用需求访谈校准方向，整理领域术语映射","用典型样例演示效果，归档客户验收签字单","用平台组件搭出原型，提取通用技能模板","用冻结样本评测，保留可复用的失败案例"],"why":"验证交付要为验收提供可比较的评测证据，还要让后续项目能复用评测材料。整理术语和提取模板分别侧重读懂现场与组装方案。","key":3,"id":"1.1.c","kind":"概念题"},{"sec":"1.1","q":"两家物流公司的异常签收处置步骤相似，复核金额和通知对象不同。第一家交付时，怎样处理这段流程最利于复用？","opts":["把首家公司的审批结果保存为示例，交由模型推断流程","把首家公司的审批链和金额写入模板，复制到下个项目","把两家公司的处置规定汇编成文档，交给实施人员查阅","把处置步骤做成模板，将金额和通知对象设为参数"],"why":"处置步骤是两家公司的共性，金额和通知对象是客户差异。把差异留作配置，下个项目就能沿用流程，直接复制首家的审批链会带入错误规则。","key":3,"id":"1.1.s","kind":"场景题"},{"sec":"1.2","q":"连续交付了一批同类项目后，哪项趋势最能证明 FDE 团队已经具备规模化交付能力？","opts":["交付同等业务价值所需的现场人月逐步减少","每个项目结束后登记入库的技能数量持续增加","项目组每季度可以同时服务的客户总数上升","客户从签约到完成首次演示的平均天数下降"],"why":"比较同等业务价值所需的现场投入，才能看出复用有没有节省人力。并行客户数增加可能来自扩招，技能入库数量也无法说明后续使用效果。","key":0,"id":"1.2.c","kind":"概念题"},{"sec":"1.2","q":"一名工程师连续做了三家门店的盘点项目，越来越快。他调岗后，新人只有验收记录可看，仍要重新摸索。该如何评价团队的积累？","opts":["验收记录可以回溯，说明知识已具备跨项目复用性","新人缺少现场经验，应以原工程师的效率衡量平台","后续工期已经缩短，说明平台复用机制得到验证","个人积累了经验，平台尚未获得可交接的能力"],"why":"同一人越做越快，可能靠的是个人熟练度。换人后仍要从头摸索，说明经验还留在个人手中，验收记录也没有承载可直接复用的流程。","key":3,"id":"1.2.s","kind":"场景题"},{"sec":"1.3","q":"团队要分别考核 Echo 与 Delta 的贡献，下面哪组指标与两者的核心职责最匹配？","opts":["Echo 看接口缺陷率，Delta 看方案命中率","Echo 看部署耗时，Delta 看验收标准合理性","Echo 看需求返工率，Delta 看系统可用性","Echo 看系统可用性，Delta 看需求返工率"],"why":"Echo 负责识别需求和判断方向，因需求判断偏差造成的返工能反映判断质量。Delta 负责工程落地，系统可用性更能反映执行成效。","key":2,"id":"1.3.c","kind":"概念题"},{"sec":"1.3","q":"采购部门想做合同问答。访谈发现，真正拖慢审批的是不同部门对违约条款的判定不一致。哪项工作最依赖 Echo 能力？","opts":["与业务方确定判定口径，重定任务和验收指标","用历史合同批量运行回归测试，统计各类误判","将各部门的合同样本接入检索库，配置索引参数","把已确认的违约条款规则写进提示词并调试"],"why":"访谈暴露了初始诉求与真实瓶颈的差别，需要先判断做什么才有价值，再约定成功标准。接入样本、编写提示词和执行测试主要依靠工程能力。","key":0,"id":"1.3.s","kind":"场景题"},{"sec":"1.4","q":"在现场 FDE 与后方研发协作时，判断团队是否落入「传话式 FDE」陷阱的关键是什么？","opts":["后方研发是否参与客户系统的集成与测试","现场人员是否亲自完成核心接口的编码工作","现场人员能否直接判断真实需求并形成方案","双方是否通过统一的文档模板传递需求信息"],"why":"传话式协作把现场判断交给了缺少业务情境的后方，容易丢失关键信息。只要现场能直接判断和验证方向，后方仍然可以承担复杂集成。","key":2,"id":"1.4.c","kind":"概念题"},{"sec":"1.4","q":"某团队按交付周期、满意度和缺陷率发奖金，成员常为赶工删掉模板整理环节。哪项调整最直接针对这一原因？","opts":["增加驻场人员比例，用现场处理的需求数量衡量贡献","将客户验收通过率和上线后的问题响应时间纳入考核","将模板复用节省的工时和新人接手耗时纳入考核","安排每周汇报交付进度，用按期完成的里程碑计算奖金"],"why":"成员放弃整理模板，源于这项投入在考核中没有回报。复用节省的工时和接手耗时能体现沉淀价值，增设传统交付指标仍会挤压整理时间。","key":2,"id":"1.4.s","kind":"场景题"},{"sec":"1.5","q":"FDE 采用矩阵式组织时，怎样的协作与考核安排更有利于兼顾现场需求和产品积累？","opts":["由产品部门统一规划行业模板，销售提供案例，按入库量考核","由销售统一安排现场工作，与产品定期同步，按签约额考核","与产品保持常态联系，与客户成功协作，兼看交付与复用","由实施部门统筹排期，产品人员参与验收，按交付周期考核"],"why":"产品团队承接一线经验，客户成功团队帮助贴近实际需求，两条协作线还需要相应的考核支持。仅以签约、工期或模板数量为目标都会偏向一方。","key":2,"id":"1.5.c","kind":"概念题"},{"sec":"1.5","q":"独立 FDE 团队同时向交付和产品负责人汇报。每逢上线和模板评审撞期，两边都要求优先处理。应先补哪项机制？","opts":["让两位负责人各排一份计划，由工程师自行协调","约定冲突时的优先级和决策人，保留两类目标","把模板评审统一推迟到当季交付项目验收结束后","按任务到达的先后排期，分别向两位负责人报备"],"why":"双线汇报增加了优先级冲突的可能。团队需要事先约定如何权衡和由谁决策，单靠两份排期或把冲突交给执行人员，仍会反复陷入两难。","key":1,"id":"1.5.s","kind":"场景题"},{"sec":"2.1","q":"在 WorkBuddy 的四类能力资产中，哪一项准确说明了技能、连接器、资料库和专家的分工？","opts":["技能规定做法，资料库接入系统，连接器维护知识，专家负责调度","专家规定做法，连接器接入系统，资料库提供内容，技能封装岗位","资料库规定做法，技能管理身份，专家提供接口，连接器封装岗位","技能规定做法，连接器接入系统，资料库提供内容，专家整合为角色"],"why":"技能描述执行规则，连接器让任务访问业务系统，资料库提供所需知识。专家把岗位所需的这些能力组合起来，调用一个技能还不等于获得完整岗位能力。","key":3,"id":"2.1.c","kind":"概念题"},{"sec":"2.1","q":"运营团队已经能让云端助理持续整理素材。现在要让策划、编辑和多个助理共享项目背景，并行处理任务。应优先做什么？","opts":["扩充助理层，为每个岗位分别安排独立的常驻任务","扩充资料库，将各岗位以往的工作成果按月归档","加强专家层，将不同岗位的写作要求合为一个技能","进入团队层，把人员和助理组织到同一项目空间"],"why":"常驻助理已经解决任务持续运行的问题。新的瓶颈是多人共享上下文和协调进度，团队项目空间能承接这类协作，增加独立任务仍会让信息分散。","key":3,"id":"2.1.s","kind":"场景题"},{"sec":"2.2","q":"业务人员和工程师都可能要求 AI「生成文档」。哪种需求更符合 CodeBuddy 的主要使用方式？","opts":["在开发环境中结合函数实现生成接口说明","从项目周会纪要提取风险，形成管理层简报","把多份产品手册整理成面向客户的常见问答","根据客服知识库为新员工编写操作手册"],"why":"选型时要看文档依赖什么上下文。围绕代码实现编写接口说明属于研发工作流，依靠业务材料完成摘要和问答则更适合办公助手。","key":0,"id":"2.2.c","kind":"概念题"},{"sec":"2.2","q":"某银行准备将 CodeBuddy 生成的代码合入主分支。按照课程给出的高安全要求流程，生成后应怎样安排？","opts":["执行单元测试，覆盖率达标后合入，再做人工抽查","执行静态扫描和回归测试，合入后再由开发者复核","开发者审查代码，执行静态扫描，通过后合入","开发者审查代码，合入后由夜间任务做静态扫描"],"why":"人工审查用于判断代码逻辑和业务边界，静态扫描补充检查潜在问题。两项检查都应在合入前完成，测试覆盖率无法说明业务逻辑一定正确。","key":2,"id":"2.2.s","kind":"场景题"},{"sec":"2.3","q":"企业在 WorkBuddy 和 ADP 之间选型时，哪项交付要求最能体现 ADP 的核心定位？","opts":["由岗位专家把常用话术、操作流程和参考材料组合成角色","由部门管理员配置面向员工的知识问答和文档访问权限","由企业技术团队掌握定制应用的编排、发布与版本迭代","由业务人员通过对话读取本地文件，批量生成经营分析表"],"why":"ADP 面向有技术能力的团队，重点在于构建并持续管理企业自有应用。员工通过对话处理文件或使用预置角色，通常可以走配置式交付。","key":2,"id":"2.3.c","kind":"概念题"},{"sec":"2.3","q":"售后部门要用 ADP 核验保修资格。系统需查订单、调用保修规则接口，资料不齐时转人工。哪种设计更合适？","opts":["用专用账号查询订单，由模型按历史结果补齐缺件，再提交校验","将订单摘要写入知识库，用相似案例推断保修资格，缺件再转人工","由管理员账号统一调用接口，工作流按校验结果决定是否转人工","工作流编排查询和校验，使用最小权限专用账号，缺件转人工"],"why":"订单和保修规则需要通过真实接口核验，资料不齐应保留人工分支。专用账号限制访问范围，使用管理员账号即使能跑通流程也会带来过度授权。","key":3,"id":"2.3.s","kind":"场景题"},{"sec":"2.4","q":"在 Miora 中，若要让下一次营销活动沿用品牌风格和制作流程，哪两种能力最适合配合使用？","opts":["用创作记忆保存品牌偏好，用技能固化制作流程","用画布保留成品尺寸，用局部编辑记录审批规则","用设计变量定义品牌配色，用前端代码保存创作步骤","用提示词增强整理品牌资料，用扩图维护物料版本"],"why":"创作记忆负责延续审美偏好和品牌规范，技能负责复用制作步骤。保留单次画布可以回看成品，却没有把跨活动可用的风格和流程分别提炼出来。","key":0,"id":"2.4.c","kind":"概念题"},{"sec":"2.4","q":"一家烘焙店要用同一套风格制作海报、短视频和包装展示图，后续每月更新。首批物料产出后，怎样安排更稳妥？","opts":["先将首轮生成稿写入 Miora 创作记忆，等月末再统一校准品牌","把首批素材导入 Ardot 组件库，按组件评审结果确定商用范围","让各类素材分别沿用首稿提示词，发布后再根据反馈确认授权","确认商用授权范围，经品牌方审核后再将风格保存到 Miora"],"why":"成套物料适合由 Miora 协作完成，商用前要核对授权范围，品牌规范也要先审核。把未经确认的初稿写入记忆，会让初稿偏差延续到后续批次。","key":3,"id":"2.4.s","kind":"场景题"},{"sec":"2.5","q":"同样能生成界面原型，哪组能力更能体现 Ardot 在设计与研发协作中的优势？","opts":["组件和设计变量统一界面，借助 MCP 衔接前端代码生成","用可视化流程串联接口校验和人工审批，将应用按版本发布","用创作记忆保持海报和短片风格，在画布中框选修改标题","用知识库汇总设计规范，在对话中回答各部门的界面设计问题"],"why":"Ardot 的优势是把可编辑、可复用的界面设计资产交给研发，并衔接代码生成。创作记忆和跨媒体物料更适合品牌创意场景，交付目标不同。","key":0,"id":"2.5.c","kind":"概念题"},{"sec":"2.5","q":"团队已将旧版界面导入 Ardot，新页面正常状态符合规范，却没有加载中、无数据和报错时的设计。转成代码前应先做什么？","opts":["由设计师核对组件和信息层级，补齐缺失的交互状态","把正常页的配色和间距写入设计变量，再直接生成各状态代码","先生成正常页面代码，待联调时由前端自行决定异常布局","先冻结当前组件库版本，把空态和报错态留到上线反馈阶段"],"why":"组件复用能统一样式，却不能保证生成稿覆盖每个交互状态。转码前应先补齐这些设计并核对规范，否则前端还原得再准确也会遗漏必要状态。","key":0,"id":"2.5.s","kind":"场景题"},{"sec":"2.6","q":"在客户落地的四层门槛中，区分「理解需求」和「翻译需求」的关键产出分别是什么？","opts":["列出待用工具与接口，再确认用户真正遇到的业务问题","列出任务步骤与指标，再用评测集优化输出稳定性","明确业务瓶颈与价值，再接入平台并搭出可运行原型","明确业务瓶颈与价值，再拆成可执行任务并定义指标"],"why":"理解需求先弄清业务问题是否值得解决，翻译需求再把它拆成可执行步骤并定义指标。直接接入平台做原型已经进入搭建阶段，跳过了任务定义。","key":3,"id":"2.6.c","kind":"概念题"},{"sec":"2.6","q":"财务人员已确认最耗时的是核对报销单与发票，但还说不清哪些字段要比对、差异如何处理。FDE 下一步应做什么？","opts":["将报销流程整理成行业模板，交给其他部门试用","补充多种版式的票据样本，启动批量回归评测","选定工作流平台，先用几张票据搭出识别原型","与财务逐项确定比对规则、异常分支和成功指标"],"why":"财务已经指出耗时环节，尚缺的是能让系统执行和验收的规则。先明确字段、例外和指标，才能判断后面的识别原型是否真正解决核对问题。","key":3,"id":"2.6.s","kind":"场景题"},{"sec":"2.7","q":"按腾讯云 AI 的三层赋能体系划分，哪组能力与所属层级对应正确？","opts":["平台层提供模型和权限治理，工具层提供评测体系和行业模板","工具层提供伙伴交付规范，生态层提供工作流编排和评测体系","平台层负责伙伴培训认证，工具层提供连接器和基础模型","生态层提供知识库和权限治理，平台层提供伙伴培训和认证"],"why":"平台层封装模型、知识库、连接器和权限等基础能力，工具层帮助一线更快完成编排与评测。伙伴培训、认证和交付规范属于生态层。","key":0,"id":"2.7.c","kind":"概念题"},{"sec":"2.7","q":"总部已有成熟的行业模板和稳定的模型服务，各地集成商却因交付方法不一，难以复制试点成果。应优先补强哪项能力？","opts":["在平台层扩充模型与连接器，增加更多系统接入选项","在生态层为区域伙伴提供统一交付规范和培训认证","在平台层统一知识库权限，合并各地项目的文档目录","在工具层补充行业模板，为每个区域单独制作一套原型"],"why":"现有模型和模板已经可用，复制受阻的原因是区域伙伴交付方法不一致。统一方法、培训和认证能直接补上这一环，继续扩充模型无法解决执行差异。","key":1,"id":"2.7.s","kind":"场景题"},{"sec":"3.1","q":"一份工单分类提示词既写了「证据不足时归入待核实」，也写了「返回类别和理由两个字段」。两条要求分别属于什么要素？","opts":["前者是示例，后者是输出格式","前者是约束，后者是输出格式","前者是约束，后者是任务指令","前者是指令，后者是判断示例"],"why":"证据不足时怎么处理规定了模型的决策边界，属于约束。返回哪些字段规定了结果结构，属于输出格式。示例则需要展示具体输入及对应结果。","key":1,"id":"3.1.c","kind":"概念题"},{"sec":"3.1","q":"客服分类器按要求返回了 JSON，却在投诉信息不足时自行编造原因和新类别。优先补充哪条提示词最有针对性？","opts":["限定可选类别，缺少依据时选待核实，并注明缺失信息","增加几条资料完整的成功案例，强化常见投诉类别的识别","要求扮演资深投诉专员，结合行业经验分析客户真实诉求","将原因字段拆成事实和推断两栏，继续沿用原有分类要求"],"why":"结构正确只能说明格式要求被执行。自创新类别和补造原因暴露出判断边界与兜底路径缺失，需要限定可选范围，并明确证据不足时如何回答。","key":0,"id":"3.1.s","kind":"场景题"},{"sec":"3.2","q":"在上下文窗口有限时，以下哪种做法最符合按当前任务筛选信息的原则？","opts":["优先保留检索到的整篇资料，再用剩余空间放置当前任务","按文档入库时间选择片段，用历史对话中的结论代替当前输入","保留系统规则和当前输入，按相关性选取文档与工具字段","保留最近对话和完整工具结果，将系统约束压缩为角色名称"],"why":"系统规则和当前输入决定行为边界与本轮目标，需要持续保留。检索片段和工具字段应按当前决策需要选择，入库时间和文档完整度都不能替代相关性。","key":2,"id":"3.2.c","kind":"概念题"},{"sec":"3.2","q":"用户追问上一轮日志中某条错误码的含义。窗口接近上限，工具又返回了包含大量元数据的结果。怎样压缩更合适？","opts":["保留完整工具返回值，用先前的故障分类结果代替日志原文","把最近的日志压成故障概述，保留较早对话中的处理建议","保留错误码所在原文，摘要较早对话，裁掉无关元数据","将旧对话和最新日志合成摘要，再补入近期其他故障的记录"],"why":"错误码及其相邻日志是本轮判断的直接证据，概述容易丢失关键细节。应从较远的历史对话和无关元数据中节省空间，保留需要查证的原文。","key":2,"id":"3.2.s","kind":"场景题"},{"sec":"3.3","q":"在 Harness 中，「校验输出字段类型」与「字段校验失败后重试，仍失败则返回兜底模板」分别由哪两项能力负责？","opts":["输入输出契约、错误处理","输入输出契约、护栏门禁","护栏门禁、可观测性","工具接入、错误处理"],"why":"契约定义并校验结果结构，错误处理决定异常发生后如何恢复或退出。护栏主要处理安全与合规边界，可观测性帮助定位问题，两者都不能代替失败兜底。","key":0,"id":"3.3.c","kind":"概念题"},{"sec":"3.3","q":"诊断助手的平均延迟正常，但个别请求耗时很长。团队想分清这次慢在检索、模型生成还是接口调用，应首先查看什么？","opts":["该次请求最终返回的诊断文本与置信度","该次请求的调用链追踪及各步骤耗时","同一版本在回归评测中的输入和输出样本","同一时段各工具的平均成功率和调用总量"],"why":"定位单次慢请求需要沿调用链查看每一步耗时。平均值容易掩盖个别异常，最终诊断文本和置信度可以帮助检查内容质量，却无法说明时间花在哪一步。","key":1,"id":"3.3.s","kind":"场景题"},{"sec":"3.4","q":"在 Agent Loop 中，读取工具刚返回的数据，以及判断这一步是否更接近任务目标，分别属于哪两个环节？","opts":["感知与反思","感知与行动","规划与反思","行动与规划"],"why":"感知负责读取当前状态，反思负责评估已有行动的效果。决定下一步调用什么工具属于规划，真正发起调用才属于行动，不能把读取结果和执行调用混为一谈。","key":0,"id":"3.4.c","kind":"概念题"},{"sec":"3.4","q":"运维助手发现生产服务异常，准备修改配置。该动作要求人工确认，值班人员在等待期限内没有回复。循环应如何处理？","opts":["先修改配置，再等待值班人员决定是否恢复原值","将修改请求加入下一轮循环，由模型重新评估后执行","暂停在写入前，超时按拒绝处理并报告未执行","若诊断置信度达到阈值，超时后继续执行本次修改"],"why":"人工关卡要在产生实际影响之前生效。超时没有获得批准，应保留原配置并说明未执行。高置信度代表模型的判断，不能替代人员授权。","key":2,"id":"3.4.s","kind":"场景题"},{"sec":"3.5","q":"在 MCP 接入选型时，怎样理解访问身份、获取凭据的流程与 OAuth 协议版本之间的关系？","opts":["先确定协议版本，再由版本决定使用用户身份还是服务身份","先区分用户与服务身份，再选凭据获取流程和兼容的协议版本","使用预生成令牌相当于完成授权码流程，可以省去浏览器回调","采用授权码就代表服务身份，使用客户端凭证则代表员工身份"],"why":"访问身份决定代表谁操作，授权码和客户端凭证描述如何取到令牌。协议版本是另一项选择，不能单凭版本推断现场有没有人或使用哪种身份。","key":1,"id":"3.5.c","kind":"概念题"},{"sec":"3.5","q":"夜间同步任务需以服务身份访问内部资料库。授权服务器支持客户端凭证，企业禁止预生成长期令牌。该选哪种方案？","opts":["借用值班员工交互登录后签发的令牌，在夜间代为调用","预生成个人访问令牌并放入密钥服务，定期人工轮换","以服务客户端凭证获取访问令牌，由任务按需调用","通过员工授权码获取令牌，每次同步前弹出确认页"],"why":"任务需要服务身份且无人值守，客户端凭证适用于这种机器间调用。妥善保管个人令牌仍无法满足禁用长期令牌的要求，员工授权也改变了访问身份。","key":2,"id":"3.5.s","kind":"场景题"},{"sec":"4.1","q":"在 WorkBuddy 桌面客户端中，要分别追踪本次任务调用了哪些技能、实时预览生成的文件，应查看哪两个区域？","opts":["任务执行区和产物面板","任务区和任务执行区","功能区和产物面板","对话区域和任务区"],"why":"任务执行区展示技能调用与执行结果，产物面板便于直接预览文件。功能区提供技能等入口，任务区管理历史任务和工作空间，无法代替本次调用记录。","key":0,"id":"4.1.c","kind":"概念题"},{"sec":"4.1","q":"客户已授权读取本地售后记录，希望先估算数据清理工作量，再决定是否出分析报告。第一条任务指令应怎样写？","opts":["读取售后记录，按问题类型生成月报，附上各类问题的处理建议","读取售后记录，先自动补齐缺失字段，再按清理后的数据出图","读取最近十条记录，沿用其中的字段设计一套月报模板","读取售后记录，列出字段、异常条数与占比，暂缓生成报告"],"why":"客户当前要判断清理成本，第一步应保留原始状况，查明字段和数据问题的规模。先补值会掩盖缺失程度，直接制作月报也无法回答工作量问题。","key":3,"id":"4.1.s","kind":"场景题"},{"sec":"4.2","q":"自建 WorkBuddy 技能时，SKILL.md 头部的 description 与 agent_created 两个字段分别影响什么？","opts":["助手能否自行修改技能，以及任务能否准确匹配技能","技能在市场中的显示分类，以及哪些部门获准使用技能","技能工作流的执行顺序，以及脚本资源能否自动安装","任务能否准确匹配技能，以及助手能否自行修改技能"],"why":"描述写清典型场景词能提高自动匹配的准确性。按课程中的自建技能配置，未将 agent_created 设为 true，WorkBuddy 后续就无法自行修改该技能。","key":3,"id":"4.2.c","kind":"概念题"},{"sec":"4.2","q":"客户内网不允许从公网拉取仓库，现场还要反复执行一套特有的工单归类规则。怎样把已有做法保存为可复用技能？","opts":["用内置创建工具在本地建技能，写入规则、流程和验证清单","把规则整理成资料库里的说明文档，按文件名匹配本地技能","用技能搜索工具查找相近技能，加全局安装参数后重新拉取","把归类规则写进当前任务的首条消息，每次从历史任务继续处理"],"why":"内置创建工具可以在本地把特有做法写成技能，既避免依赖公网仓库，也方便后续验证。全局安装参数只改变安装范围，无法解决网络受限的问题。","key":0,"id":"4.2.s","kind":"场景题"},{"sec":"4.3","q":"在 WorkBuddy 专家包中，若要分别调整推荐提问、回答时的溯源规则和随附领域资料，应依次修改哪里？","opts":["plugin.json、专家提示词文件、技能参考目录","plugin.json、技能参考目录、专家提示词文件","技能参考目录、专家提示词文件、plugin.json","专家提示词文件、plugin.json、技能参考目录"],"why":"推荐提问属于专家展示信息，溯源要求应写进专家提示词的输出规范，供查阅的领域材料则放在技能参考目录。只修改展示信息无法约束每次回答。","key":0,"id":"4.3.c","kind":"概念题"},{"sec":"4.3","q":"某企业自建专家已启用，员工所属部门在白名单中，员工本人也在黑名单中。管理员应该如何判断并核实其使用权？","opts":["按两项策略的创建时间判定，再查看最近一次下发记录","按专家已启用判定可用，再核对专家包是否完整","按黑名单判定不可用，再用后台权限查询核实","按部门白名单判定可用，再检查专家的启用状态"],"why":"企业自建专家的启用状态与成员下发策略分别生效。成员同时命中两类名单时黑名单优先，可用后台权限查询核实最终结果，不能按创建时间推断。","key":2,"id":"4.3.s","kind":"场景题"},{"sec":"4.4","q":"在同一用户的 WorkBuddy 中，用户级 MCP 配置和项目级 MCP 配置的主要区别是什么？","opts":["前者需手工编辑文件，后者只能通过界面配置","前者仅供个人读取，后者允许项目成员写入数据","前者用于官方连接器，后者用于企业自建连接器","前者可跨项目使用，后者仅在当前项目生效"],"why":"两种配置的区别在于生效范围。用户级适合跨项目共用的系统，项目级适合特定工作空间。能否读写业务数据还要看实际授权，不能从配置级别推断。","key":3,"id":"4.4.c","kind":"概念题"},{"sec":"4.4","q":"客户问自研工单系统能否接入 WorkBuddy，目前只有接口说明，试点仅需查单。FDE 在承诺交付前应先做什么？","opts":["接通企业微信机器人并验证发消息，据此确认工单系统也可用","用最小只读权限接通自定义 MCP 服务，验证一笔真实查询","用样例数据跑通工单分类，按接口说明估算真实查询的成功率","把接口说明存入资料库，验证助手能否准确解释查询参数"],"why":"接口说明只能说明存在接入路径。实际跑通一笔查询，才能核实现场网络、权限和返回字段是否可用。其他连接器成功也无法证明自研系统已经接通。","key":1,"id":"4.4.s","kind":"场景题"},{"sec":"4.5","q":"在 WorkBuddy 中区分一次性自动化、周期性自动化与跨端遥控时，应主要依据什么？","opts":["结果交付为单份报告、连续报表还是即时消息","任务由指定时点、重复计划还是远程指令触发","执行任务的是预置专家、自建专家还是独立技能","任务处理的是本地文件、资料库还是外部接口"],"why":"一次性与周期性自动化按时间计划触发，跨端遥控则允许人在其他设备发起或调整任务。相同的报告可以由不同方式触发，文件类型无法决定任务方式。","key":1,"id":"4.5.c","kind":"概念题"},{"sec":"4.5","q":"试点连续两周每天统计两组处理量。负责人在会议室偶尔还要临时追加统计维度。怎样安排能同时满足两种需要？","opts":["设期末一次性任务汇总两组总量，会议中用手机查看任务状态","每日由负责人远程发送相同指令，期末再建立周期性统计任务","按周汇总两组处理量并定时推送，临时需求等下次周报时调整","设每日周期任务统计两组数据，临时需求通过企业微信追加"],"why":"每日固定统计适合周期任务，既能连续积累对照数据，又无需每天手动发起。会议中的临时要求没有固定时点，可以通过跨端遥控及时追加。","key":3,"id":"4.5.s","kind":"场景题"},{"sec":"4.6","q":"按四小时实操演练的阶段目标，怎样区分第二小时的「可运行原型」与第三小时的「自建技能」？","opts":["前者能自动匹配任务规则，后者能定时运行并分享专家包","前者能重复执行并产出文件，后者能按场景自动匹配规则","前者能说清场景和数据问题，后者能产出第一份具体文件","前者能展示一次成功结果，后者能在原对话里重复同一指令"],"why":"第二小时要让任务可重复执行并产生具体文件，第三小时才把反复交代的规则写成能自动触发的技能。原对话里再次成功还不足以证明技能可复用。","key":1,"id":"4.6.c","kind":"概念题"},{"sec":"4.6","q":"团队已完成周报原型，技能也能在新任务中自动匹配。按四小时演练要求，最后一小时还需交付和验证什么？","opts":["导出技能目录与周报模板，验证同事点名技能后能生成文件","补齐场景说明与数据问题清单，验证本周报表能再次生成","封装含溯源规则的专家包，验证调用和每周自动运行","分享周报样例和任务历史，验证其他同事能找到原对话"],"why":"最后一小时要把岗位角色、技能和输出规范封装成可分享的专家，并验证自动化任务能运行。仅交给同事一个可手动调用的技能，仍缺少持续执行环节。","key":2,"id":"4.6.s","kind":"场景题"},{"sec":"5.1","q":"WorkBuddy Enterprise 旗下产品可独立使用，统一底座主要体现在哪些方面？","opts":["成员身份、权限、积分度量和审计链","会话上下文、产出文件和用户操作历史","专家人设、工作流触发条件和检索范围","客户端交互入口、运行环境和任务调度"],"why":"统一底座让企业能跨产品管理同一批成员，统一分配权限、度量消耗和追溯操作。共用治理机制并不意味着不同会话能互相读取文件。","key":0,"id":"5.1.c","kind":"概念题"},{"sec":"5.1","q":"仓库员工白天手动查库存，夜间要在员工电脑关机后自动盘点。若复用同一个 Agent，应如何分工？","opts":["员工在管理后台查询，客户端定时触发盘点","员工在客户端查询，WMA 定时触发盘点","员工通过 WMA 查询，客户端接收定时任务","员工在客户端查询，后台下发策略触发盘点"],"why":"区分运行方式要看谁发起任务。白天由员工主动操作，夜间由云端按时调度。后台负责配置可用范围，下发权限不会触发盘点任务。","key":1,"id":"5.1.s","kind":"场景题"},{"sec":"5.2","q":"为企业选择 WorkBuddy 部署形态时，哪一项最能区分数据隔离和内网运行两种要求？","opts":["数据能否离开内网，出网后能否共用存储","企业是否自有算力，运维是否需要外包","数据是图片还是文本，是否需要批量导入","员工能否远程登录，是否接入统一身份"],"why":"允许数据出网但要求存储隔离，与要求数据留在内网，给部署方案划定了不同边界。算力和运维条件用于进一步判断方案能否落地。","key":0,"id":"5.2.c","kind":"概念题"},{"sec":"5.2","q":"客户明确要求业务数据留在内网，已备好 GPU 和运维团队。哪一项适合写入部署建议？","opts":["选专享版，以独立存储满足内网运行要求","选旗舰版，通过成员访问策略限定数据位置","选私有化企业版，按旗舰版的席位条件报价","选私有化企业版，明确客户的日常运维职责"],"why":"内网边界明确，客户也有维护算力和系统的能力，适合私有化部署。还需讲清模型更新等分工，具体起购条件和价格须向售前确认。","key":3,"id":"5.2.s","kind":"场景题"},{"sec":"5.3","q":"成员通过邀请链接或二维码申请加入企业，提交姓名后还需完成哪项开通操作？","opts":["管理员审核申请并授权插件","管理员同步组织架构并新建部门","成员绑定统一身份并申请应用管理权","成员加入目标专家的下发白名单"],"why":"邀请路径中，提交姓名只是发起申请，管理员审核通过并授权插件才完成加入。统一身份同步是另一条开通路径，能力下发在成员加入之后。","key":0,"id":"5.3.c","kind":"概念题"},{"sec":"5.3","q":"一家企业已有腾讯统一身份，准备让多个部门长期使用，人员每月都有调动。哪种开通方式能减少名单维护？","opts":["按岗位建立白名单，调岗时更新下发策略","接入统一身份，让成员变动随组织同步","按部门发邀请链接，月底集中核对变动","统一发放二维码，交由部门逐人审核"],"why":"长期使用时，统一身份同步能减少人员变动带来的手工维护。邀请链接适合小范围试用，岗位白名单控制能力可用范围，无法替代成员管理。","key":1,"id":"5.3.s","kind":"场景题"},{"sec":"5.4","q":"企业下发 Skill 时保留默认允许策略，同一成员同时命中黑名单和白名单，系统如何判定？","opts":["两条名单互相抵消，回到默认允许","白名单属于明确授权，应优先放行","命中黑名单即拒绝，停止后续判断","以最后保存的名单为准，覆盖早期策略"],"why":"黑名单先于白名单判断，命中后直接拒绝。默认允许只在两份名单都未命中时生效，保存时间的先后不改变这套优先级。","key":2,"id":"5.4.c","kind":"概念题"},{"sec":"5.4","q":"某知识库已启用，索引已完成，员工有权访问，但普通对话未使用库中内容。应先指导员工怎样操作？","opts":["请管理员重新上传文档并调整文件编码","把员工从部门授权改为个人白名单授权","把知识库分类置顶后重新发起普通对话","在对话中用 @ 引用目标知识库再提问"],"why":"可见和启用解决的是能否访问，提问时还需明确引用目标库，内容才会进入本次对话的上下文。索引已完成时，优先转码重传缺少依据。","key":3,"id":"5.4.s","kind":"场景题"},{"sec":"5.5","q":"企业连接器使用管理员配置的第三方账号凭据读取业务数据，读取范围的上限取决于什么？","opts":["创建连接器的管理员在企业后台的操作权限","挂载连接器的专家所关联知识库的可见范围","该凭据对应账号在第三方系统的已有权限","发起对话的成员在企业内所属的最高角色"],"why":"请求以配置凭据对应的第三方账号身份执行。企业内谁可以使用连接器和连接器在外部能读到什么，是两个需要分别核对的权限问题。","key":2,"id":"5.5.c","kind":"概念题"},{"sec":"5.5","q":"团队已在个人电脑上跑通 CRM 查询，下一步要让获授权同事免配使用，试点仅需实时查客户资料。应怎样接入？","opts":["将 CRM 导出为知识库，用定期更新代替实时查询","后台建企业连接器，核实认证并配只读凭据","后台配置读写账号，用专家提示词限制写入","分发个人 MCP 配置，要求成员各自导入"],"why":"企业连接器由后台统一配置，成员无需逐机导入。查询试点只需只读凭据，用提示词限制行为仍会保留第三方账号原有的写入权限。","key":1,"id":"5.5.s","kind":"场景题"},{"sec":"5.6","q":"在 WMA 中，哪一项准确描述了 Agent、Runtime 与 Session 的关系？","opts":["Agent 调度运行，Runtime 保存提示词，Session 定义工具","Agent 保存对话，Runtime 定义能力，Session 调度运行","Agent 定义能力，同一 Runtime 下的 Session 共用对话","Agent 定义能力，Runtime 承载运行，Session 隔离上下文"],"why":"Agent 描述提示词、工具等能力，Runtime 提供运行环境，Session 对应独立会话。即使复用同一套定义，各会话的上下文也彼此隔离。","key":3,"id":"5.6.c","kind":"概念题"},{"sec":"5.6","q":"试点团队刚上传 Skill、配置连接器并启动一批 Agent 评测，随后发现积分消耗增加。应先核对哪项？","opts":["评测批次执行的用例及其实际消耗","创建 Agent 时保存的配置版本数量","连接器保存认证方式时的配置次数","上传的 Skill 包体积和重复上传次数"],"why":"启动评测会消耗积分，上传技能和保存连接器配置属于管理动作。估算月度预算时，应结合试运行用量，并根据部署方式和合同确认扣费规则。","key":0,"id":"5.6.s","kind":"场景题"},{"sec":"5.7","q":"企业想了解员工是否在使用专家和知识库，度量看板上哪组指标最能直接回答？","opts":["对话使用智能体次数和使用知识库次数","企业总对话次数和人均对话的轮数","企业成员的对话次数和团队积分的消耗量","操作日志记录数和知识库维护操作次数"],"why":"员工使用通用对话也会带来活跃和消耗。查看对话中实际使用智能体和知识库的次数，可以判断这两类能力是否被调用。","key":0,"id":"5.7.c","kind":"概念题"},{"sec":"5.7","q":"合规人员要核查一名已从企业删除的员工上周做过哪些操作，并留存带统计时间的明细。应怎样取证？","opts":["按日期筛选操作日志，核对操作人并导出 Excel","导出成员度量趋势，按活跃峰值还原具体操作","导出企业积分统计，按任务消耗倒推操作时间","在现有成员列表中汇总上周各岗位的操作统计"],"why":"操作日志的操作人包含已删除成员，可按日期筛选并导出带企业名称和统计时间的文件。度量趋势能反映用量，无法还原逐条操作。","key":0,"id":"5.7.s","kind":"场景题"},{"sec":"6.1","q":"客户带着一个 AI 方案来访，按三层下挖法，哪组信息最能把方案还原为可验证的业务需求？","opts":["现有系统的接口、技术对接人和可用预算","高频任务的分类、部门负责人和推广人数","最受关注的功能、项目发起人和交付日期","出问题的流程节点、实际操作者和成功指标"],"why":"从流程节点定位问题，找到每天实际执行的人，才能核实痛点并商定成效如何衡量。发起人和上线日期有助于排期，不能据此判断问题是否解决。","key":3,"id":"6.1.c","kind":"概念题"},{"sec":"6.1","q":"已确认夜班订单查询由值班员处理。主管提出“希望六成查询能自动处理”，哪句追问最有助于明确验收口径？","opts":["六成是指夜班查询中无需人工就解决的占比吗？","夜班进线高峰通常会持续到第二天几点？","订单系统目前能提供哪些字段供助手查询？","值班员愿意把哪几类查询先交给助手处理？"],"why":"流程节点和实际用户已经明确，接下来要把目标变成可计算的指标。自动发过回复与无需人工解决是不同结果，必须先确认分子和分母。","key":0,"id":"6.1.s","kind":"场景题"},{"sec":"6.2","q":"核对书面流程时，哪一条线索最值得进一步追问，以发现一线依靠经验传递的隐性做法？","opts":["同一异常单，新人照手册转交，老员工先找班长核实","同一异常单，系统记录了两次按规定执行的复核","不同岗位按现行权限分别查看异常单的不同字段","新员工使用新版表单，旧版手册尚未更新界面截图"],"why":"对同一个任务，新老员工的处理差异可能指向未写进手册的判断条件。应追问最近的真实案例，弄清多做一步的原因，不能直接把差异认定为违规。","key":0,"id":"6.2.c","kind":"概念题"},{"sec":"6.2","q":"现场跟单发现，维修派单常要靠老师傅临时权衡，书面规则无法覆盖。首轮试点怎样设计更合适？","opts":["将老师傅上次的调整设为同类工单的默认规则","按历史派单频次决定人选，发生投诉时再转人工","助手推荐人选和紧急度，由老师傅确认或调整","按书面规则自动派单，月底集中补录人工例外"],"why":"尚未摸清例外条件时，应保留熟悉现场的人参与判断，记录建议被修改的原因。照搬一单的处理方式，容易把临时做法固化成普遍规则。","key":2,"id":"6.2.s","kind":"场景题"},{"sec":"6.3","q":"进场沟通中的 L1、L2、L3 三级 Demo 各有侧重，哪一项按阶段排列正确？","opts":["快速呈现方向、扩大模拟样本、演示真实数据","引入对照组、展示关键功能、补充客户真实数据","快速呈现方向、引入客户真实数据、展示对照结果","确认验收结论、接入真实样本、展示对照结果"],"why":"初步演示要尽快让业务方看见方向，随后用真实数据检验场景适配性，再用对照说明变化。模拟样本数量的增加无法替代真实数据。","key":2,"id":"6.3.c","kind":"概念题"},{"sec":"6.3","q":"门店巡检 Demo 用几张实拍图演示后，店长指出促销区被误报为缺货，并提出按演示效果验收。怎样回应？","opts":["把促销区照片移出评测集，按余下照片核算效果","将这次误判交技术组修复，以店长复看满意为准","用本次实拍图的识别结果锁定正式验收基线","确认促销区规则并补样例，另定量化验收指标"],"why":"现场误判帮助双方发现缺货定义的差异，应请业务方补充规则和样例。少量演示图片无法代表真实分布，正式验收还要约定可测量的标准。","key":3,"id":"6.3.s","kind":"场景题"},{"sec":"6.4","q":"用小范围对照试点化解一线抵触时，哪项设计最能让员工看清 AI 对自己工作的影响？","opts":["两组同时上线，比较各自参加培训前后的登录量","由各组主管试用，比较主管对部门提效的预测","熟手先试用，新人维持原流程，比较人均产量","两组经验相近，同期比较工时、质量与使用体验"],"why":"要让员工相信同事的变化来自工具，应尽量让两组起点相近，并保留原流程作对照。熟手与新人的能力差距可能被误计为工具带来的收益。","key":3,"id":"6.4.c","kind":"概念题"},{"sec":"6.4","q":"理赔员担心辅助系统增加责任，最耗时的却是抄录单据和查条款。哪种改法能同时回应这两个顾虑？","opts":["自动预填和检索，标注风险交理赔员判断","由系统判定是否拒赔，理赔员核实录入字段","保留人工抄录和查条款，增加系统操作确认单","自动拟定并执行赔付结论，由主管事后抽检"],"why":"预填和检索直接减少重复劳动，风险提示帮助理赔员聚焦需要判断的部分。事后抽检不能替代清晰的事前分工和人工审核关卡。","key":0,"id":"6.4.s","kind":"场景题"},{"sec":"6.5","q":"进场访谈结束后，如何使用场景优先级的六个维度，才能降低做完却无人推动的风险？","opts":["先看技术与数据条件，再按开发周期和预期推广人数排序","先看关注度、痛点、数据和可量化程度，再按技术与流程条件排序","先按痛点和技术难度排序，再让业务方补充入选场景的指标","先看关注度和流程阻力，再把可量化程度留到试点结束评估"],"why":"先确认业务负责人是否重视、问题是否突出、数据能否支撑和结果能否衡量，再评估技术可行性与流程阻力。开发容易的场景也可能缺少业务支持。","key":1,"id":"6.5.c","kind":"概念题"},{"sec":"6.5","q":"客服和巡检都在业务负责人的季度重点中。客服投诉最多，但数据打通需两个月，巡检四周可出结果。如何安排？","opts":["集中做客服，等数据打通后再考虑巡检试点","与负责人确认先试巡检，同步推进客服数据整合","把客服移出候选清单，待系统合并后重新访谈","先演示模拟客服工单，据此验收后转向巡检"],"why":"客服痛点突出，但数据准备周期较长。先验证另一个有业务价值且能较快衡量的场景，同时消除客服的前置障碍，可以兼顾近期成果与后续需求。","key":1,"id":"6.5.s","kind":"场景题"},{"sec":"6.6","q":"学校采用工作营陪跑方式引入 AI，哪组结果最能说明教师已经把工具融入日常教学？","opts":["教师持续在课堂复用已验证的应用和技能","教研组汇总场景清单，按学科排好培训日程","教师完成统一课程，能在测试中辨认主要功能","技术团队交付应用原型，教师看过操作演示"],"why":"工作营从真实任务出发，既要有能在课堂或教研中运行的应用，也要留下可复用的能力和使用习惯。完成培训只能说明教师接触过工具。","key":0,"id":"6.6.c","kind":"概念题"},{"sec":"6.6","q":"多位教师每周都要整理作业错题，校方已有 WorkBuddy，但培训后使用率低。下一轮工作营应怎样开展？","opts":["和教师拆解错题整理流程，试用初版后提炼共用步骤","先安排统一操作演示，以参训率筛选后续开发需求","由技术组整理功能手册，按教师课后测验成绩分组","先收齐各学科教案，按学科目录逐一开发完整工具"],"why":"教师反复遇到的具体任务适合做陪跑起点。共同做出初版，再放进真实作业流程检验，才能判断哪些步骤值得封装成教育专属 Skill。","key":0,"id":"6.6.s","kind":"场景题"},{"sec":"7.1","q":"PEV 闭环中的实证和验证都要看数据，两者最关键的区别是什么？","opts":["实证对照阈值签字，验证排查真实数据质量问题","实证由开发者自测，验证再请真实用户参与试用","实证找真实使用边界，验证对照预设标准判定","实证确认核心场景方向，验证收集一线使用意见"],"why":"实证要让真实用户带着业务数据试用，结合指标与反馈找出问题。验证使用进场时约定的标准逐项判断，核心方向则应在原型阶段确认。","key":2,"id":"7.1.c","kind":"概念题"},{"sec":"7.1","q":"验证时发现退款问答准确率未达标，错例集中在两份规定互相冲突的条款上。下一步应怎样处理？","opts":["在验证阶段调整提示词，优先采用较短的规定","退回实证，请业务方澄清条款，更新后复测","按本轮实际准确率修改目标值，再提交验收报告","把有争议的问题转为拒答，沿用原准确率结论"],"why":"矛盾来自业务规则，模型没有依据自行决定哪份有效。应先在实证环节修正知识来源，再按既定标准验证，不能根据本轮成绩倒推通过线。","key":1,"id":"7.1.s","kind":"场景题"},{"sec":"7.2","q":"验收企业知识助手时，哪组指标按效果、效率、采纳、合规四个维度依次排列正确？","opts":["平均响应时间、回答相关性、周活跃率、人工可接管性","回答准确率、四周留存率、人工介入率、来源可追溯性","回答准确率、平均响应时间、周活跃率、来源可追溯性","回答相关性、平均响应时间、人工可接管性、四周留存率"],"why":"效果看回答质量，效率看耗时和人工投入，采纳看用户是否持续使用，合规看关键保障。人工介入率衡量工作量，能否人工接管则关系到风险控制。","key":2,"id":"7.2.c","kind":"概念题"},{"sec":"7.2","q":"知识助手的准确率、响应时间和四周留存均达标，但抽查发现无依据时仍会编造回答。应如何判定？","opts":["用来源标注和人工接管两项的得分抵扣该缺陷","按四个维度的达标比例验收，另列后续修复项","将编造样本计入错答，若总准确率达标则通过","合规项未通过，修正无依据时的处理再验"],"why":"无依据时应拒答或转人工，这与可溯源、人可接管同属合规底线。综合准确率可能掩盖少量高风险回答，其他维度达标不能抵消这一缺陷。","key":3,"id":"7.2.s","kind":"场景题"},{"sec":"7.3","q":"用 L0 至 L4 成熟度框架汇报项目时，哪项证据最能说明项目已从 L1 进入 L2？","opts":["验收方已逐项签字并批准正式投入生产","业务方看过能运行的原型并认可核心方向","项目组已确认业务痛点和首批试点的范围","一线成员已在真实权限下用业务数据试点"],"why":"从原型到试点的关键是经受真实数据、权限和用户的检验。方向获得认可只说明原型成立，正式验收投产则属于更后面的成熟度阶段。","key":3,"id":"7.3.c","kind":"概念题"},{"sec":"7.3","q":"报表原型已获认可，但真实数据的访问权限还未打通，也没有一线人员试用。下一周哪项安排最能推进成熟度？","opts":["扩充模拟报表种类，请业务负责人再次评审演示","优先打通权限，接少量真实数据并邀请种子用户","先用开发账号跑模拟样本，据此确定生产部署时间","优先完成剩余功能，待原型定版后统一申请权限"],"why":"眼下阻碍试点的是权限、数据和使用者。尽早让愿意试用的一线人员接触真实样本，能暴露演示阶段看不到的问题，继续加功能会推迟发现这些问题。","key":1,"id":"7.3.s","kind":"场景题"},{"sec":"7.4","q":"范围控制要求“不确定性不向下游传递”，下列哪项行动最直接体现这条纪律？","opts":["选择单个可衡量的业务问题作为首轮试点目标","先验证关键数据能否取得，再承诺依赖该数据的功能","把新需求与原计划中的同等工作量需求做交换","在一个场景取得可靠对照数据后再扩展覆盖范围"],"why":"这条纪律关注前置条件是否已核实。数据来源未定就向下游承诺功能，会把风险带入后续环节。替换需求和聚焦场景分别解决其他范围问题。","key":1,"id":"7.4.c","kind":"概念题"},{"sec":"7.4","q":"退货问答试点已排满，客户想把同一场景的运费查询纳入本期，交期和人力均不变。应先怎样处理？","opts":["保留原计划，压缩每项功能的实证样本以腾出时间","评估新增工作量，与客户确认等量移出哪项原需求","保留现有清单，把运费查询放进原有的联调时间","先纳入本期，等验证发现进度落后再决定取舍"],"why":"资源固定时，新增工作需要明确取舍，并让客户确认相应的范围变化。占用联调或实证时间看似维持了清单，实际削弱了对交付质量的验证。","key":1,"id":"7.4.s","kind":"场景题"},{"sec":"7.5","q":"在 Land and Expand 策略中，首个场景验收后安排 Consolidate 阶段，主要要完成什么？","opts":["扩充首批用户规模，观察不同团队的使用差异","挑选首个高频痛点，明确能衡量成效的目标","为第二个场景搭建原型，快速走完一轮验收","持续收集反馈，补齐原场景缺口并复测"],"why":"首个场景通过验收后仍需观察运行情况，用真实反馈修正遗漏，形成稳定基础。新增场景和扩大团队分别是后续扩展与规模推广的任务。","key":3,"id":"7.5.c","kind":"概念题"},{"sec":"7.5","q":"团队为已稳定的客服助手增加请假问答，修改了两者共用的提示词。新场景已通过测试，发布前还应优先核实什么？","opts":["扩大请假问答样本，细分各部门的使用情况","统计两个场景的用户重合度，重新分配推广名额","用原客服样本复测，对比改动前后的核心指标","合并两个场景的得分，核对总体均值是否达标"],"why":"共享提示词的变化也可能影响旧场景。新增能力通过测试只能证明新场景可用，合并均值还可能掩盖旧场景退化，因此要单独复测原有指标。","key":2,"id":"7.5.s","kind":"场景题"},{"sec":"8.1","q":"将项目总结转成可复用资产后，哪项检查最能验证它已经摆脱对原项目背景的依赖？","opts":["原作者能按时间顺序讲清项目中的关键决策","项目全体成员都能复述最终方案的调整过程","客户负责人能从总结里找到自己的反馈记录","项目外的同事能在半小时内理解并上手"],"why":"复用要看陌生使用者能否凭资产本身采取行动。原团队成员知道许多未写明的前提，即使他们都看得懂，也可能漏掉关键参数或使用条件。","key":3,"id":"8.1.c","kind":"概念题"},{"sec":"8.1","q":"客户已能按操作手册自行更新问答库，但内部团队接到同类项目仍要重新设计自检流程。双向蒸馏还缺哪一步？","opts":["面向客户补充内部研发团队的人员分工","面向产品归档该客户的完整操作手册","面向产品提炼可跨项目复用的自检方法","面向客户增加问答库维护的实操培训"],"why":"客户能自行维护，说明面向客户的操作资产已经发挥作用。新项目仍要重做，缺的是抽离客户特例后的通用方法，归档原手册难以解决这个问题。","key":2,"id":"8.1.s","kind":"场景题"},{"sec":"8.2","q":"封装一个可跨客户使用的切片自检 Skill 时，通用方法和客户特化配置应如何划分？","opts":["客户阈值写入核心步骤，检测流程由各项目补齐","检测、调整和回归写成步骤，客户阈值作为参数","将首个客户的切片大小定为所有项目的判定条件","按客户复制整套步骤，分别维护相同的检测逻辑"],"why":"跨项目稳定的是发现切断、调整配置和复测的过程。不同客户的表格长度和信息密度有差异，把具体阈值做成参数才能保留方法的通用性。","key":1,"id":"8.2.c","kind":"概念题"},{"sec":"8.2","q":"自检 Skill 在第二个场景试用时，表格被切断的比例低于原阈值，但关键字段已丢失。怎样改进更利于复用？","opts":["维持原比例条件，按低于阈值记录为验证通过","补充关键信息受损的判定条件，再做回归验证","将第二个客户的名称加入强制调整配置的分支","以本次观察到的比例替代原值，固定为通用阈值"],"why":"第二个场景暴露了单看比例的盲区。关键字段受损是可推广的判断依据，补上这条并复测，既保留核心流程，也避免写入客户专属分支。","key":1,"id":"8.2.s","kind":"场景题"},{"sec":"8.3","q":"按三态溯源标注回答时，哪种证据最适合支持一条标为“接口实证”的结论？","opts":["客户正式发布且附有原文链接的操作制度","资料库中可打开原文的客户历史案例","模型依据行业经验推算并注明置信程度的结果","业务系统实时返回的数据及可复查的调用记录"],"why":"接口实证来自实际的业务系统调用，需要能复查记录，并留意时效和权限。客户文档属于知识库实证，模型自行估计的内容仍属于推断。","key":3,"id":"8.3.c","kind":"概念题"},{"sec":"8.3","q":"报销助手查到制度原文和系统返回的申请金额，又推测该员工可能符合例外条件。提交审批时应如何呈现和处理？","opts":["将例外判断归为接口实证，交审批人核对金额","分别标注三类来源，交审批人终审并留痕","单列推断并由助手批准，保留人工事后抽检记录","将例外判断随制度归为知识库实证，由主管签字"],"why":"制度和金额分别有文档与接口支持，能否适用例外仍是推断，必须单列。涉及款项的最终决定应由人作出并留痕，事后抽检无法代替终审。","key":1,"id":"8.3.s","kind":"场景题"},{"sec":"8.4","q":"在沉淀成本曲线中，为什么第二个同类项目的交付成本下降，仍可能没有收回最初的沉淀投入？","opts":["新增项目节省的成本尚未抵消首单额外投入","第二单的成本下降只影响报价，不影响累计成本","首单的沉淀投入要在每个新项目中重复支付","从第二单起应把首单交付费用移出累计成本"],"why":"后续单个项目变便宜，说明复用已开始产生收益。要判断累计是否节省，还要比较多次复用省下的总额与第一单为沉淀额外付出的成本。","key":0,"id":"8.4.c","kind":"概念题"},{"sec":"8.4","q":"按传统方式每单成本为 1 个单位。采用沉淀方案，前三单成本依次为 3、0.7、0.5 个单位。哪项判断正确？","opts":["累计节省 1.2 个单位，第三单节省 0.2 个单位","累计多用 1.2 个单位，第三单节省 0.5 个单位","累计节省 0.8 个单位，第三单节省 0.5 个单位","累计多用 2.2 个单位，第三单节省 0.3 个单位"],"why":"传统方式三单合计 3 个单位，沉淀方案合计 4.2 个单位。第三单相对传统方式节省 0.5 个单位，相对第二单少用的 0.2 个单位是另一种比较。","key":1,"id":"8.4.s","kind":"场景题"},{"sec":"8.5","q":"团队准备启动第一个共建项目，判断客户是否具备共建条件时，最应确认哪组三项承诺？","opts":["安排技术人员、提供系统接口、确认环境验收时间","安排采购人员、提供预算范围、确认签约日期","安排业务人员、提供演示样本、确认产品功能列表","安排业务人员、提供真实数据、共同定义成功标准"],"why":"共建需要业务方投入人力，用真实数据暴露问题，并共同约定如何衡量成效。技术接口和商务排期能推动执行，但不能替代业务方的参与。","key":3,"id":"8.5.c","kind":"概念题"},{"sec":"8.5","q":"首单已产出可复用模板，第二单用工减半，按实际人天结算使收入同步下降。哪项调整最能改善复用激励？","opts":["按实际工时收费，将模板维护排到项目结束后","按实际人天计费，增加内部模板产量考核","转向按交付价值定价或订阅收费","保留人天结算，依据投入工时分配项目奖励"],"why":"按人天结算会让工时缩短直接压低收入，团队越善于复用，能计费的时间越少。改按价值或订阅收费能改变这种激励，增加产量考核难以消除根因。","key":2,"id":"8.5.s","kind":"场景题"},{"sec":"8.6","q":"一线员工交出经验前关心贡献、收益、边界和安全感。哪项措施最直接回应其中的“边界”？","opts":["约定只提炼岗位方法，划清个人经验的保留范围","邀请原贡献者持续参与方法校验和结果复核","先让工具替贡献者处理日常重复性工作","为每个 Skill 保留作者署名和版本贡献记录"],"why":"边界回答的是哪些内容需要交给团队，哪些属于个人。署名解决贡献归属，节省劳动体现个人收益，持续参与校验则有助于缓解被替代的担忧。","key":0,"id":"8.6.c","kind":"概念题"},{"sec":"8.6","q":"团队按上传数量发放积分，库里新增大量无人调用的草稿。怎样改规则能更好地鼓励有效沉淀？","opts":["结合轻量评审和使用反馈，奖励有效复用","按提交后经过的审批层级，给复杂流程加分","按每月上传数量分档，给排名靠前者加分","根据每个 Skill 的步骤数和文档篇幅计分"],"why":"上传数量反映产出规模，却不能说明他人能否用起来。让评审及时指出缺口，再结合实际复用及反馈发放积分，能引导作者继续修正已有方法。","key":0,"id":"8.6.s","kind":"场景题"},{"sec":"8.7","q":"团队分别建立 Skill 库、客户资料库和踩坑库，哪项内容分配最符合复用与权限隔离要求？","opts":["通用方法按客户隔离，专属配置随 Skill 发布，故障单独归档","通用方法进 Skill 库，专属配置分客户存，故障经验做成卡片","通用方法写进故障卡，专属配置汇总共享，修正记录按客户存","通用方法随客户手册分发，专属配置写进公共卡片，故障存日志"],"why":"通用方法要便于跨项目调用，客户专属参数和敏感信息需要按客户隔离。可共享的故障经验另做卡片，便于按现象检索并找到对应解法。","key":1,"id":"8.7.c","kind":"概念题"},{"sec":"8.7","q":"一条踩坑记录目前只有“表格问答准确率下降”和发生时间。为方便其他项目定位并修复同类问题，最该补什么？","opts":["客户全量表格、项目联系人和原始会话的完整附件","场景标签、已核实的根因、修正步骤和关联 Skill","历次会议纪要、项目时间线、负责人和复盘日期","发生次数、监控告警等级、当班人员和处理时长"],"why":"踩坑卡片应帮助后来者从现象找到原因、修法和对应工具。标签有助于检索，关联 Skill 便于直接调用，客户原始表格仍应留在隔离的资料库。","key":1,"id":"8.7.s","kind":"场景题"},{"sec":"9.1","q":"把 WorkBuddy 作为团队能力的放大器时，主练习应该按什么标准选？","opts":["能在同一案例中覆盖本章涉及的工具","能在固定课时内完成并按统一答案评分","能产出下一里程碑用得上的交付物初稿","能让学员独立复现教练演示的全部步骤"],"why":"主练习要接入真实项目，让学员的成果能被下一步直接采用。完整复现演示虽然有助于熟悉操作，却不能说明练习对客户交付有用。","key":2,"id":"9.1.c","kind":"概念题"},{"sec":"9.1","q":"客户把方案评审提前到下周，立项已获通过。原课表本周还在练习生成立项卡，教练应如何调整？","opts":["保留立项练习，由教练单独准备本次评审材料","改练原型和需求文档，拿本项目的草稿参评","把两次练习合并，请工具据此签发评审结论","先完成原定练习，把客户评审调整到设计课后"],"why":"项目里程碑决定培训节奏。既然立项已通过，本周就应练习方案评审需要的技能并产出草稿，教练代做会让学员错过真实实践。","key":1,"id":"9.1.s","kind":"场景题"},{"sec":"9.2","q":"按课程的四阶段工作流，方案设计期结束时的交付物应达到哪种状态？","opts":["有项目复盘报告，专家和知识库已更新","有外部对标依据，需求文档可供开发执行","有流程现状图，立项卡中的价值已量化","有可运行的原型，核心假设已经实证验证"],"why":"方案设计期要明确最小范围并把需求写到开发人员能执行的程度。核心假设是否成立，要到开发推进期用可运行的原型检验。","key":1,"id":"9.2.c","kind":"概念题"},{"sec":"9.2","q":"客户把整体周期缩短为八周，立项、设计、开发和项目管理均需完成。哪种排期最符合课程建议？","opts":["立项一周、设计两周、开发三周、管理两周","立项两周、设计两周、开发三周、管理一周","立项两周、设计一周、开发四周、管理一周","四个阶段各排两周，每阶段保留验收节点"],"why":"基准周期可以缩短，四个阶段的时间占比应尽量保持一致，立项还要留足两周。把收尾时间挪给开发会挤压复盘和资产整理。","key":3,"id":"9.2.s","kind":"场景题"},{"sec":"9.3","q":"在教练闭环中，阶段末的 Gate 评审与每周课后评审的主要差别是什么？","opts":["审查本周练习，给出需要学员补做的具体修改项","汇总阶段成果，按放行条件决定能否进入下一阶段","核对上周成果，据此确定本周课前预习的内容","观察学员操作，判断是否需要当场中断并纠偏"],"why":"课后评审关注本周交付物，阶段末还要综合本阶段的多周成果，由人决定是否放行。单次作业通过不能代替这一判断。","key":1,"id":"9.3.c","kind":"概念题"},{"sec":"9.3","q":"第九周评审时，原型已可运行且验证了核心假设，迭代顺序来自工具打分，团队还没讨论。教练该怎么做？","opts":["暂缓定稿，由负责人确定优先级并归档评审纪要","允许定稿，把工具排序交给下阶段周会持续跟踪","补跑一次评审技能，若两次排序一致就批准定稿","请学员把评分依据补进纪要，沿用原排序后定稿"],"why":"第三道关口还要求迭代优先级由人决定，并留下评审记录。重复运行可以检查评分是否稳定，不能补上负责人对业务取舍的判断。","key":0,"id":"9.3.s","kind":"场景题"},{"sec":"9.4","q":"按工具边界清单，使用企业端的 Agent 评测能力时，哪项分工合理？","opts":["人指定目标专家，平台决定取样是否具备代表性","人整理每轮得分，平台根据总分决定放量范围","人提供测试问题，平台判断统计结论能否推广","人设计评测集和评分口径，平台按设定执行计分"],"why":"平台可以批量执行用例并计分。样本能否代表业务和分数能否支撑上线，仍需人运用评测方法判断，不能从自动计分能力推导出来。","key":3,"id":"9.4.c","kind":"概念题"},{"sec":"9.4","q":"项目组已用连接器跑通取数，业务部门却不愿按方案共享数据。评审人员应如何记录这个结果？","opts":["记录方案已验证，将部门异议转入上线培训处理","记录连接器不适用，改接另一接口后重做评审","记录链路已通，业务可行性待与业务负责人确认","记录权限校验通过，以接口成功作为共享许可"],"why":"能取到数据只说明链路具备技术可行性。是否愿意按该方式共享还取决于业务安排，换接口或补培训都无法代替业务方确认。","key":2,"id":"9.4.s","kind":"场景题"},{"sec":"9.5","q":"按十二周计划结束后的岗位上手清单，两周内的小场景练习与一个月内的 PEV 有何区别？","opts":["先对整个项目做实证和验证，再挑一个小场景重新练习立项评审","先练专家调用、填卡和评审，再独立跑完原型、实证和验证","先核对专家生成的业务答案，再把常用工具操作整理成标准课件","先用一个小场景完成结项验收，再补充客户需求访谈和原型设计"],"why":"小场景练习先把常用工具串起来。一个月内再独立走过原型、实证和验证，重点是完成项目流程，熟练调用工具只是准备工作。","key":1,"id":"9.5.c","kind":"概念题"},{"sec":"9.5","q":"学员已独立跑完一个小项目的 PEV，成果留在个人客户端。按岗位上手清单，结项时还应补什么？","opts":["请教练重跑本次原型，核对学员能否独立操作","导出本次会话记录，放进个人项目目录以便复查","提炼可复用做法，整理资产包存入团队知识库","将交付演示录屏，作为下次客户沟通的案例素材"],"why":"结项时要把项目做法转为组织可调用的资产。个人留档或演示录屏能说明本次做了什么，却很难让另一名同事直接沿用这套方法。","key":2,"id":"9.5.s","kind":"场景题"},{"sec":"10.1","q":"企业评审按数据层、能力层、过程层分别检查约束。哪组措施全部属于过程层？","opts":["出口泄露扫描、调用日志、子账号权限收敛","连接器鉴权、只读权限、工具调用范围限制","敏感字段打标、输入过滤、出站域名限制","请求链路留痕、上线评测、人工终审记录"],"why":"过程层关注操作能否追溯、效果能否达标和终审能否核实。出口扫描管数据去向，子账号权限管可执行动作，二者分别属于其他层。","key":3,"id":"10.1.c","kind":"概念题"},{"sec":"10.1","q":"某项目已限制敏感数据外发，也只允许查询指定合同。安全评审发现无法核实一次争议回复的依据，应先补哪项？","opts":["限制入口输入长度，重新设置敏感词过滤策略","细化合同字段分级，增加出口敏感内容检查","收窄合同查询范围，按项目拆分连接器账号","关联用户请求、工具调用及回复的审计记录"],"why":"争议回复缺少依据，直接暴露的是过程层的追溯缺口。收窄查询范围能减少未来访问的数据，却不能说明某次回答实际依据了什么。","key":3,"id":"10.1.s","kind":"场景题"},{"sec":"10.2","q":"进场时为什么要先确认数据可否离开企业内网，再选部署方式和功能范围？","opts":["数据流向主要决定评测集规模和业务验收阈值","部署环境应先由功能清单确定，再据此划定数据边界","系统接口只要能连通，就可据此确定数据使用范围","数据流向会约束部署环境、可接系统及实现成本"],"why":"数据边界会限制可选部署形态，并影响后续接入和报价。接口能连通只代表技术条件具备，不能据此推定客户允许数据流向何处。","key":3,"id":"10.2.c","kind":"概念题"},{"sec":"10.2","q":"客户明确代码与数据都必须留在自有机房，且要求离线运行。按课程介绍的形态，方案应以哪项为基础？","opts":["私有化企业版，在客户内网评估离线部署","旗舰版，在共享网络上加配数据出口扫描","专享版，通过专属网络访问客户的本地系统","专享版，在腾讯云专享网络中配置访问隔离"],"why":"要求同时涉及运行地点和离线能力。专享网络可以增强隔离，但运行环境仍在云端，不能据此证明代码和数据都留在客户机房。","key":0,"id":"10.2.s","kind":"场景题"},{"sec":"10.3","q":"企业连接器通过配置时绑定的第三方账号访问系统。要落实最小必要权限，优先检查哪项？","opts":["绑定账号对目标系统实际拥有的资源与操作范围","调用者在客户端最近使用的专家和技能列表","专家提示词中列出的允许查询对象与输出格式","成员自定义技能的上传名单和文件类型要求"],"why":"连接器以绑定账号的身份访问外部系统，授权应从该账号的资源和动作范围收紧。限制谁能上传技能并不会改变这个账号的权限。","key":0,"id":"10.3.c","kind":"概念题"},{"sec":"10.3","q":"合同团队希望自动拟好催办邮件，收件人已限定在白名单内。按动作分级，发送环节还应怎样配置？","opts":["首次发送前审批，同一收件人的后续邮件直接发送","生成草稿后暂停，由人核对并确认发送","匹配白名单后发送，由人按周复核发件日志","确认邮件模板后发送，正文差异留给事后审计"],"why":"收件人白名单控制发给谁，无法保证本次正文与附件恰当。邮件发出后难以撤回，发送动作前还需要人工确认，事后审计不能代替。","key":1,"id":"10.3.s","kind":"场景题"},{"sec":"10.4","q":"同一成员可能并行发起多次相似查询。三段式日志应主要靠什么把同一次请求的事件串起来？","opts":["按用户标识归组，再按各事件发生时间排序","让各日志段独立编号，按写入先后依次配对","给同一请求的输入、工具调用和输出分配同一标识","按会话标识归组，再按工具名称筛选调用"],"why":"并发请求的时间可能交错，同一个会话中也可能发生多次调用。贯穿三段的请求标识能把具体输入、实际调用与最终回复准确对应。","key":2,"id":"10.4.c","kind":"概念题"},{"sec":"10.4","q":"审计演练发现工具返回值含手机号，普通日志保存了明文。既要保留排查能力又要降低暴露风险，哪种调整合适？","opts":["只遮蔽最终回复，工具返回明文继续存入普通日志","敏感字段脱敏，保留调用入参、返回值和请求标识","删除工具调用段，用最终答复推测当时的返回值","将手机号改作日志关联键，再删去原有请求标识"],"why":"工具返回值也在审计范围内，应在普通日志中对敏感字段脱敏并保留必要关联。只处理最终回复会遗漏调用阶段已保存的明文。","key":1,"id":"10.4.s","kind":"场景题"},{"sec":"10.5","q":"已确定各项上线指标与阈值。要根据各项得分判定整个版本能否通过评审，还需明确什么？","opts":["每次执行评测时报告中的指标按什么顺序排列","每位标注人员在测试集中负责哪几类业务样本","哪些指标必须达标，其他指标允许多大偏差","每轮评测后由谁汇总结果并主持版本评审会议"],"why":"指标和阈值能判定单项表现，整版能否通过还取决于组合规则。尤其要先区分红线与可容差指标，避免看到分数后临时改口径。","key":2,"id":"10.5.c","kind":"概念题"},{"sec":"10.5","q":"团队反复用同一批评测题调提示词，分数持续上升，换成新业务单据却明显变差。怎样核实改动效果？","opts":["把原评测题打乱后反复运行，以多轮平均分评估","按原评测题的类别增加相似副本，扩大计分样本量","另留独立评测样本并定期更新，旧错例继续做回归","用原评测题继续调优，再按最新结果调整验收线"],"why":"评测题反复参与调优，得分可能高估对新材料的适应能力。独立样本用于检验真实效果，旧错例用于防止回归，打乱题序不能消除污染。","key":2,"id":"10.5.s","kind":"场景题"},{"sec":"10.6","q":"三类护栏按介入位置区分。工具护栏最适合在哪个时点检查本次调用参数？","opts":["连接器准备访问外部服务，核对目标域名时","模型已选定工具，工具尚未执行时","用户文本刚到达，尚未送进模型时","工具结果已写入日志，准备生成回复时"],"why":"模型选定工具后才有本次调用的具体参数，执行前检查才能阻止不合规动作。输入进入模型前的检查和外部目标校验分别有其他护栏负责。","key":1,"id":"10.6.c","kind":"概念题"},{"sec":"10.6","q":"输入已通过检查，查询参数也符合规范，但工具内部只能访问获准的外部服务。应在哪个位置核验目标域名？","opts":["在工具选择阶段比对可用技能的名称","在用户输入进入模型前检查域名关键词","在连接器发起外部访问时核对白名单","在输出生成后检索调用记录中的域名"],"why":"外部请求的实际目的地在连接器发起访问时可核实。用户可能根本没有输入域名，工具名称也不能证明它本次访问的是哪个服务。","key":2,"id":"10.6.s","kind":"场景题"},{"sec":"10.7","q":"入口、过程和出口都可以设置人工兜底。哪项属于过程中的兜底机制？","opts":["高风险结论对外提供前要求负责人签字","将证据不足的推断标明后交由业务方确认","发现输入缺少必要附件时提醒用户补齐","连续执行失败时终止循环，转交人工排查"],"why":"过程兜底针对任务执行中的失败和重复，目的是停止无效运行并交给人处理。材料缺失属于入口问题，高风险结论确认则发生在出口。","key":3,"id":"10.7.c","kind":"概念题"},{"sec":"10.7","q":"结算助手收到的材料缺少关键回单，现有证据无法判断是否付款。它在入口阶段应如何回应？","opts":["重复解析现有材料，按多次结果的一致程度判断","说明缺少哪份依据，请经办人补充后再判断","根据已有附件给出拒付建议，等待审批人修正","参照同类结算记录推定付款状态，附置信度"],"why":"缺少关键证据时应指出信息缺口，先让经办人提供材料。重复解析或参考相似交易不会补出该笔业务的付款证据，也不足以支持拒付。","key":1,"id":"10.7.s","kind":"场景题"},{"sec":"10.8","q":"同一份上线自检清单从进场到发布分别承担什么作用，才符合课程的使用方式？","opts":["访谈收集问题，设计形成答复，评审按总体得分放行","访谈识别约束，设计落实约束，评审逐项核验证据","访谈确认目标，设计列出风险，发布后再逐项补证","访谈敲定功能，设计完成报价，评审时首次核对边界"],"why":"自检问题应提前进入访谈和设计，让边界影响实际方案。到了上线评审，每项都要能回答并给出证据，整体高分不能抵消单项缺失。","key":1,"id":"10.8.c","kind":"概念题"},{"sec":"10.8","q":"上线前已配置高风险审批队列，演练只能看到“已通过”，查不到确认人和时间。其余检查项都有证据，评审该如何处理？","opts":["依据审批队列配置通过，首批运行后补查日志","用当班人员名册推定确认人，以排班记录作证","暂缓上线，补齐终审记录并重新演练","将此项合并到门禁检查，按审批状态判定通过"],"why":"启用审批和能够追溯终审是两个检查项。仅有通过状态无法核实谁在何时确认了什么，缺少这一证据应先补齐并验证再放行。","key":2,"id":"10.8.s","kind":"场景题"},{"sec":"11.1","q":"财务结算审核冷启动时，哪种评测安排既能观察真实分歧，又能维持原有责任边界？","opts":["同批材料独立审核，人工裁决，事后比对轨迹","先将人审结论交给助手解释，再比较双方的理由","人和助手分审两批相似单据，再比较各自的通过率","先按助手建议处理单据，再由人工抽查高风险结果"],"why":"平行评测要保持输入一致、判断独立，线上仍由人裁决。提前展示人审结论会影响助手判断，分开两批单据则难以定位逐单分歧。","key":0,"id":"11.1.c","kind":"概念题"},{"sec":"11.1","q":"审核助手把补充协议中的例外条款判错，团队修订了规则。按“先证明，再放权”的原则，下一步该做什么？","opts":["用下月新增单据替换旧样本，比较两个月的通过率","请专家审阅改写后的规则文字，签字后扩大使用范围","只重跑被指出的单据，结论一致后扩大处理范围","用冻结样本回放新旧版本，检查原错例与新增分歧"],"why":"用相同样本对照新旧版本，才能区分规则改动和材料变化的影响。单个错例修好并不能证明其他原本正确的场景没有退步。","key":3,"id":"11.1.s","kind":"场景题"},{"sec":"11.2","q":"财务团队担心系统改造又要增加沟通和试错成本。首轮概念验证的设计重点是什么？","opts":["先确认痛点和风险，用熟悉的单据独立试审","先测算整条流程节省的人力，再确定首批材料","先统一部门审批模板，再让业务整理全部例外","先定最终系统架构，用标准样例演示完整功能"],"why":"先听清业务团队此前的困难，再用真实单据展示能做什么、哪里会错，并保留原审批链。脱离实际材料的完整演示很难消除顾虑。","key":0,"id":"11.2.c","kind":"概念题"},{"sec":"11.2","q":"审核员对同类拒单反复发邮件解释，申请人仍不知道该补哪份材料。最直接的改进是什么？","opts":["将邮件模板按部门分类，统一称呼、语气和落款","建立拒单数量看板，按部门展示高频退回的业务","把拒单条件、证据和补件要求整理成字段与样例","把历次沟通按时间汇编，供申请人自行检索原文"],"why":"沟通反复的根源是业务口径和补件条件难以理解。把理由与材料要求对应起来，双方就能围绕具体证据确认，统一语气无法补足这些信息。","key":2,"id":"11.2.s","kind":"场景题"},{"sec":"11.3","q":"判断一类审核任务是否值得进入首轮评测时，哪组条件最能说明其结果可以验证？","opts":["有可追溯的输入、明确的结果、人工参照与兜底人","有完整的岗位说明、系统操作手册和历年汇总报表","有稳定的单量、集中的处理团队和明确的节省目标","有统一的表单、可调用的接口和固定的上线窗口"],"why":"审核评测要能从材料复核判断、与人工结论比较，并在出错时找到负责人。业务量和节省目标反映潜在价值，无法单独证明结果可验证。","key":0,"id":"11.3.c","kind":"概念题"},{"sec":"11.3","q":"某报销项目只有按月汇总的通过率和总金额，暂时不能把原附件对应到具体审批结论。立项前应优先补什么？","opts":["扩展汇总报表的统计周期，按部门再细分通过率","让专家按历史通过率设定目标，作为逐单对照标准","恢复逐单材料与人工结论的对应关系，明确复核人","整理平均审核时长，先计算每月可节约的总工时"],"why":"缺少逐单关联就无法确认某次判断所依据的材料，也难以解释人机差异。即使整体通过率相同，具体单据仍可能存在大量错判。","key":2,"id":"11.3.s","kind":"场景题"},{"sec":"11.4","q":"结算审核方案把业务采集记录与助手评测记录放在同一条 Trace 下，最主要的设计目的是什么？","opts":["让同一财务人员提交的单据采用统一的历史判断","让同一版本的任务合并计费并共用一份审批意见","把原始证据、双方结论和运行版本对应到同一次任务","把同类附件归为一组，免去逐单保存执行状态"],"why":"将同一次审核的输入、人工结论、助手结果与版本关联，分歧才有追查依据。按人员或版本合并会丢失单笔任务与证据的对应关系。","key":2,"id":"11.4.c","kind":"概念题"},{"sec":"11.4","q":"团队已收集历史单据、审批意见和培训材料，业务专家时间有限。怎样尽快形成可评测的首版审核规则？","opts":["将全部材料合成一段提示词，后续直接覆盖发生变化的段落","从材料提取规则候选和字段字典，请专家校正后分版管理","把历史通过记录转换成通行规则，优先覆盖高频审批结果","要求专家先独立写全场景规则，再用历史材料校验措辞"],"why":"历史材料可用于提取候选规则，专家负责识别例外和修正口径。保留结构和版本便于后续回放，直接沿用历史审批结果可能固化误判。","key":1,"id":"11.4.s","kind":"场景题"},{"sec":"11.5","q":"开发推进期要判断审核助手是否值得受控发布。哪组证据能同时覆盖运行、判断和投入产出？","opts":["执行成功率、决策准确率、响应稳定性及成本收益","样本覆盖率、规则条数、附件类型及人工批注数量","任务完成量、平均执行时长、回调成功率及并发量","接口接入数、重试次数、追踪完整率及版本更新频率"],"why":"执行成功只能说明流程跑完，决策准确率才反映判断质量。还要核对稳定性、模型消耗与人工节省等收益，才能判断是否值得扩大使用。","key":0,"id":"11.5.c","kind":"概念题"},{"sec":"11.5","q":"一次平行评测跑完，部分单据与人审一致，另一些单据的拒单理由有冲突。样本下一步应如何分流？","opts":["一致项直接移出样本库，分歧项沿用历史标签","一致项列为回归候选，分歧项交给专家复核","一致项交给专家逐条重写，分歧项按最新版本定标","一致项作为放权名单，分歧项按出现频率自动修正"],"why":"一致样本有助于检查后续版本是否退步，分歧样本则要先查明原因。历史审批和助手都可能出错，不能仅凭来源或频率决定正确答案。","key":1,"id":"11.5.s","kind":"场景题"},{"sec":"11.6","q":"长期维护审核系统时，评测回放空间与能力迭代引擎应如何分工？","opts":["回放空间改写业务规则，迭代引擎归档原始单据与回单","回放空间比较版本并暴露问题，迭代引擎据反馈生成候选","回放空间确定最终付款结论，迭代引擎整理异常说明","回放空间负责人员授权，迭代引擎核对各部门可见范围"],"why":"评测回放提供差异和回归证据，迭代引擎据此提出并验证改动。发现问题与生成修复方案是两个环节，二者都不能取代业务终审。","key":1,"id":"11.6.c","kind":"概念题"},{"sec":"11.6","q":"同类单据在不同月份出现相反的人审结论，审批备注又很短。准备建立评测基准时，项目组应怎么做？","opts":["按历史审批结果的多数意见定标，减少个人偏差","以最近月份的结论替换旧标签，使历史样本口径统一","列出矛盾样本，核对证据与规则版本后请专家确认","将全部冲突样本移出数据集，只用一致项评价效果"],"why":"分歧可能源于规则变化、历史误判或审批意见不完整。评测基准需要证据、对应版本和专家确认，简单取多数会掩盖标准变化。","key":2,"id":"11.6.s","kind":"场景题"},{"sec":"11.7","q":"将结算审核的工作方法迁移到另一类业务时，哪组条件构成课程所说的五项迁移判据？","opts":["有样本、能解析附件、能生成说明、有标准模板和定期归档","有材料、能按规则判断、能解释依据、有人工结论和持续反馈","有规则、能自动路由、能计算成本、有历史报表和稳定单量","有材料、能提取字段、能生成摘要、有业务看板和流程通知"],"why":"审核方法既要有材料和判断规则，也要能说明证据，并借助人工参照和持续反馈改进。提取字段或生成摘要有用，却无法单独支撑审核验证。","key":1,"id":"11.7.c","kind":"概念题"},{"sec":"11.7","q":"资质审核团队已看过真实附件，并提取字段、证据位置与置信度。按审核领域七步法，接下来应优先做什么？","opts":["从操作手册提取规则候选，请专家确认例外场景","为各审核节点制作业务人员能读懂的证据看板","把字段校验与风险解释封装为可运行的审核技能","结合历史结论、驳回理由和专家修正建立评测集"],"why":"材料和字段整理完成后，要先建立能比较结果的评测基准，再挖掘规则、搭建工作流。直接封装技能会缺少检验规则是否有效的参照。","key":3,"id":"11.7.s","kind":"场景题"},{"sec":"11.8","q":"实战全景图把项目方法、案例落地与能力沉淀逐项对应。阅读这三层关系时，最应关注什么？","opts":["通用方法如何指导现场动作，哪些成果可供后来项目调用","项目人员如何划分岗位，各岗位分别承担多少开发任务","每个阶段用了多少工具，各工具在演示中出现多少次","客户审批经过多少环节，各环节分别形成多少归档材料"],"why":"三层对应让人看清方法在具体业务中怎样执行，又从执行中提炼了哪些可复用能力。工具清单和归档数量都不足以说明这种转化。","key":0,"id":"11.8.c","kind":"概念题"},{"sec":"11.8","q":"复盘表里已有“用真实样本验证方案”和“逐单对比人审与助手结论”。在组织能力一栏填什么最贴切？","opts":["本次结算审核里各业务部门的单据通过率汇总表","本轮评审中对重点单据逐一讨论形成的签字纪要","支持冻结样本回放、分歧标记和报告生成的模块","本项目财务人员对几类补件问题的具体反馈原文"],"why":"组织能力要让下一组人也能执行相同的评测动作。回放模块保留可重复使用的机制，汇总表、纪要和反馈原文主要记录这一次的情况。","key":2,"id":"11.8.s","kind":"场景题"},{"sec":"11.9","q":"案例中财务结算审核准确率达到 85%，供应链采购处理通过率为 80%。应怎样解释这两项结果？","opts":["两者都表示判断准确率，可以相减评估迁移后的精度变化","两者都表示单据通过率，可以加权计算整体业务通过比例","前者衡量结算判断是否正确，后者观察采购处理通过情况","前者是结算单据通过比例，后者是采购审核判断准确率"],"why":"准确率关心判断是否正确，通过率关心业务处理的通过情况。两项数据来自不同场景，含义也不同，不能相减得出复用后的准确率变化。","key":2,"id":"11.9.c","kind":"概念题"},{"sec":"11.9","q":"采购项目已经能解析附件、比对结论并展示证据，但专家改正的错例迟迟进不了下一版。应该优先复用哪类资产？","opts":["统一采集材料、人工结论与任务轨迹的数据模块","提取字段并保存附件证据位置的通用解析模块","展示节点风险、双方结论和证据链的可视化模块","基于反馈生成候选并做回归验证的迭代模块"],"why":"现有流程已经能暴露错例，缺少的是把专家修正转成可验证的版本改动。迭代模块负责生成候选，再经专家确认和回归验证后受控发布。","key":3,"id":"11.9.s","kind":"场景题"},{"sec":"12.1","q":"驻场实施、售前顾问与 FDE 都可能参与方案设计和演示。哪项产出最能体现 FDE 的职责？","opts":["客户认可技术方案，销售团队获得签单所需的演示材料","客户完成需求确认，研发团队获得详细的功能排期表","客户系统按期投运，运维团队获得该系统的操作说明","客户获得可运行的结果，组织获得经复用验证的能力"],"why":"区分角色要看项目结束后成果归谁、能否继续产生价值。系统投运和操作说明可满足当次实施，组织还要留下能在其他场景复用的方法。","key":3,"id":"12.1.c","kind":"概念题"},{"sec":"12.1","q":"一位业务分析师擅长访谈与需求判断，但不会编程，想在小团队承担 Echo 职责。哪项实践最能补足课程要求？","opts":["先掌握完整开发技术栈，再开始参与客户需求判断","补齐项目汇报材料，重点练习向管理层解释技术路线","用平台把访谈结论搭成可操作的原型，请用户试用","细化访谈纪要并交给工程师，由工程师承担全部原型验证"],"why":"业务人员可以发挥判断真需求的优势，借助平台降低实现门槛。即使偏向客户沟通，也要亲手跑出原型，单纯转交需求难以验证自己的判断。","key":2,"id":"12.1.s","kind":"场景题"},{"sec":"12.2","q":"客户已经指定了要做的功能。按三层下挖法，哪组问题最能验证这个方案背后的真实需求？","opts":["准备买什么版本、需要多少账号、计划何时开通权限","哪一步有问题、谁每天遇到几次、谁按什么指标验收","希望接哪些系统、采用哪种接口、部署由哪个部门负责","竞品如何实现、原型要做几页、技术方案由谁评审"],"why":"先定位流程阻塞点，再弄清当事人的频次和负担，最后确定成功标准与判定人。围绕客户指定功能追问接口和版本，仍可能在解决错误的问题。","key":1,"id":"12.2.c","kind":"概念题"},{"sec":"12.2","q":"员工担心试点是为了缩减岗位，拒绝提供日常工作样本。哪种试点安排更有利于获得真实反馈？","opts":["先收齐各岗位经验作为知识素材，再安排员工体验成果","请管理层公布部门降本目标，再按岗位分配试用任务","请自愿者试用能省事的功能，用对照结果展示收益","由主管代替员工描述现场流程，待功能定型后统一培训"],"why":"一线在意的是自己的负担能否减轻。先让自愿者试用能省事的功能，用对照结果说明收益，才能缓解抵触，单讲部门成本目标容易加深顾虑。","key":2,"id":"12.2.s","kind":"场景题"},{"sec":"12.3","q":"团队已经在项目目标中列入技能沉淀。哪项证据最能说明某个技能已达到课程要求的复用标准？","opts":["同事无须重读原项目背景，便在第二个场景成功调用","原客户多名员工在同一业务流程里持续调用该技能","团队已把技能上传到企业后台，并验证成员可见范围","原作者已把操作步骤和异常处理写成详细的项目总结"],"why":"可复用性需要在第二个场景实际检验。同一流程里的高频调用说明技能可能有用，上传和可见则说明能分发，都不能证明能跨场景使用。","key":0,"id":"12.3.c","kind":"概念题"},{"sec":"12.3","q":"客户问供应商是否有资格享受折扣，知识库与接口都查不到依据，助手只根据类似交易推测。按三态溯源该怎么展示？","opts":["标为推断并说明缺少本单依据，请业务人员核实","标为接口实证，因为查询请求确实执行并返回结果","标为已确认结论，在详情页补充相似交易的参考资料","标为知识库实证，因为类似交易有可以引用的原文"],"why":"证据必须直接支撑所问结论。接口返回空结果只能证明没查到，类似交易也不能证明本单适用，因此要明确标注推断并引导人工确认。","key":0,"id":"12.3.s","kind":"场景题"},{"sec":"12.4","q":"多个岗位都要按相同规则检查合同，但岗位身份和沟通口径各不相同。在 WorkBuddy 中应怎样组织这两部分？","opts":["把检查流程做成共享技能，各岗位专家分别挂载","把各岗位提示词合成一份，按合同文件名区分检查规则","把检查流程放进连接器，依靠账号权限切换岗位语气","把岗位身份写成共享技能，为每类合同创建不同专家"],"why":"技能负责可重复执行的方法，专家负责岗位身份并可挂载技能。分开后，多位专家能共用检查流程，岗位口径也可以各自维护。","key":0,"id":"12.4.c","kind":"概念题"},{"sec":"12.4","q":"表格清洗技能被点名时能正确运行，但用户直接问“按渠道汇总招生转化”时不会触发。应优先改哪里？","opts":["在技能元信息中开启允许助手修改技能的标记","在技能描述中补上招生业务名词和适用提问场景","在企业后台扩大技能下发范围并核对部门白名单","在技能正文中细化每个清洗步骤和输出表格样式"],"why":"点名能运行说明当前用户可用且流程基本可执行。自动匹配主要依赖技能描述与提问的语义关联，编辑权限和下发范围不解决触发问题。","key":1,"id":"12.4.s","kind":"场景题"},{"sec":"12.5","q":"在课程介绍的 WMA 中，Agent、Runtime 和 Session 分别负责什么？","opts":["定义角色与工具配置、保存单次会话上下文、提供运行环境","保存单次会话上下文、定义角色与工具配置、提供运行环境","提供运行环境、保存单次会话上下文、定义角色与工具配置","定义角色与工具配置、提供运行环境、保存单次会话上下文"],"why":"Agent 定义模型、角色和工具等配置，Runtime 提供实际运行环境。一个运行环境能承载多个 Session，各会话分别维护自己的历史记录和上下文。","key":3,"id":"12.5.c","kind":"概念题"},{"sec":"12.5","q":"成员能使用公司统一下发的技能，却无法上传自己编写的技能。管理员已确认技能包格式无误，还应优先检查什么？","opts":["核对企业技能下发策略中该成员的可用技能范围","核对该成员是否已在会话中引用对应的企业知识库","核对关联专家是否已启用并向该成员所在部门发布","核对成员自定义技能策略及该成员的上传资格"],"why":"企业技能下发与个人上传由不同策略控制。能用公司发布的技能，只能证明下发权限生效，上传失败还要查看成员自定义技能策略。","key":3,"id":"12.5.s","kind":"场景题"},{"sec":"12.6","q":"回到岗位后，学员要用一句话描述一个达到 L0 标准的小场景。这句话应优先交代哪些信息？","opts":["谁负责开发、要接哪些系统、预计什么时候能交付","谁提出采购需求、倾向哪种产品、可用预算是多少","谁参与试点、使用哪些功能、准备如何组织培训","谁在流程的哪一步遇到什么困难，预期能省下什么"],"why":"小场景要从具体岗位上的重复工作入手，讲清发生在哪一步、卡在哪里和能节省什么。功能、预算和排期可以后续讨论，无法代替问题描述。","key":3,"id":"12.6.c","kind":"概念题"},{"sec":"12.6","q":"学员已经搭好周报原型，真实使用者也指出了汇总错误。若要在一个月内完成 PEV，还应怎样验证？","opts":["把错误归档为项目经验，先将现有流程发布成共享技能","按反馈修正，用演示范例向使用者展示新版界面变化","按反馈修正，用真实周报材料运行并对照预定指标验收","统计原型的试用次数，再根据使用最多的功能设定验收线"],"why":"使用者挑错能帮助修正原型，后续还要拿真实数据取得证据，并按事先约定的标准判断结果。演示顺利或试用频繁都不能直接证明收益。","key":2,"id":"12.6.s","kind":"场景题"}]}</script>
+  <script>(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const {chapters, sections, questions} = JSON.parse($('fde-data').textContent);
+  const ids = questions.map(q => q.id);
+  const byId = new Map(questions.map(q => [q.id, q]));
+  const chapterOf = id => Number(id.split('.')[0]) - 1;
+  const groups = chapters.map((_, c) => ids.filter(id => chapterOf(id) === c));
+  const letter = i => 'ABCD'[i];
+  const pad = n => String(n).padStart(2, '0');
+  const storageKey = 'workbuddy.fde.practice.v1';
+  const compact = matchMedia('(max-width: 900px)');
+  const modes = document.querySelectorAll('.fq-modes button');
+  const validPick = a => Number.isInteger(a) && a >= 0 && a < 4;
+  const done = (a,id) => validPick(a[id]);
+  const right = (a,id) => a[id] === byId.get(id).key;
+  const mark = (a,id) => !done(a,id) ? '' : right(a,id) ? 'ok' : 'miss';
+  const make = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const button = (text,fn,cls) => {
+    const el = make('button',text,cls);
+    el.onclick = fn;
+    return el;
+  };
+
+  // The latest attempt for each question drives course progress and the mistake list.
+  // A new set gets its own answer sheet so old answers stay hidden during a retry.
+  let history = {}, current, lastChapter = 0;
+  function unavailable() {
+    $('save-status').textContent = '浏览器未允许保存，进度仅本次有效';
+  }
+  function persist() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({history, current, lastChapter}));
+    } catch { unavailable(); }
+  }
+  function restore() {
+    let raw;
+    try { raw = localStorage.getItem(storageKey); } catch { unavailable(); }
+    if (!raw) return;
+    let data;
+    try { data = JSON.parse(raw); } catch { return; }
+    const clean = (list,obj) => Object.fromEntries(list.filter(id => validPick(obj?.[id])).map(id => [id,obj[id]]));
+    history = clean(ids,data?.history);
+    if (Number.isInteger(data?.lastChapter) && groups[data.lastChapter]) lastChapter = data.lastChapter;
+    const r = data?.current;
+    if (!r || !['chapter','random','wrong'].includes(r.mode) || !Array.isArray(r.list) ||
+        !r.list.length || !r.list.every(id => byId.has(id)) || new Set(r.list).size !== r.list.length ||
+        !Number.isInteger(r.index) || !r.list[r.index]) return;
+    if (r.mode === 'chapter' && r.list.join() !== groups[lastChapter].join()) return;
+    current = {mode:r.mode, list:r.list, index:r.index, picks:clean(r.list,r.picks)};
+    const complete = r.list.every(id => done(current.picks,id));
+    current.finished = !!r.finished && complete;
+    current.review = !!r.review && complete;
+  }
+  const mistakes = () => ids.filter(id => mark(history,id)==='miss');
+  function randomSet() {
+    const shuffled = ids.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [shuffled[i],shuffled[j]] = [shuffled[j],shuffled[i]];
+    }
+    return shuffled.slice(0,20);
+  }
+  function setRound(mode,list,resume=false) {
+    const picks = resume ? Object.fromEntries(list.filter(id => done(history,id)).map(id => [id,history[id]])) : {};
+    const index = Math.max(0,list.findIndex(id => !done(picks,id)));
+    current = {mode, list, index, picks, finished:resume && list.every(id => done(picks,id))};
+  }
+  function chooseChapter(c) {
+    lastChapter = c;
+    setRound('chapter',groups[c],true);
+    show(true);
+  }
+  function start(mode) {
+    if (mode==='chapter') return chooseChapter(lastChapter);
+    setRound(mode, mode==='random' ? randomSet() : mistakes());
+    show(true);
+  }
+  function go(index) {
+    current.index = index;
+    current.finished = false;
+    current.review = current.list.every(id => done(current.picks,id));
+    show(true);
+  }
+  function nextIndex() {
+    const {list,index,picks,review} = current;
+    if (!review && list.every(id => done(picks,id))) return -1;
+    if (index+1 < list.length) return index+1;
+    return list.findIndex(id => !done(picks,id));
+  }
+  function next() {
+    if (!done(current.picks,current.list[current.index])) return;
+    const i = nextIndex();
+    if (i >= 0) return go(i);
+    current.finished = true;
+    show(true);
+  }
+
+  function progress() {
+    const total = ids.filter(id => done(history,id)).length;
+    const errors = mistakes().length;
+    $('meter').value = total;
+    $('total').replaceChildren(make('strong',total), ' / ' + ids.length);
+    $('accuracy').textContent = '答对 ' + (total-errors) + ' 题　·　正确率 ' +
+      (total ? Math.round(100*(total-errors)/total)+'%' : '—');
+    $('wrong-count').textContent = errors;
+    modes.forEach(b => b.setAttribute('aria-pressed',String(current.mode===b.dataset.mode)));
+    const active = current.mode === 'chapter';
+    $('active-chapter').textContent = active ? '第 '+(lastChapter+1)+' 章' : '共 12 章';
+    $('chapter-list').replaceChildren(...groups.map((list,i) => {
+      const count = list.filter(id => done(history,id)).length;
+      const b = button('', () => chooseChapter(i));
+      b.append(make('span',pad(i+1)),make('span',chapters[i]),make('small',count+'/'+list.length));
+      b.setAttribute('aria-label','第 '+(i+1)+' 章 '+chapters[i]+'，已答 '+count+' / '+list.length);
+      if (active && i===lastChapter) b.setAttribute('aria-current','true');
+      return b;
+    }));
+    const {list,picks,index,finished} = current;
+    $('strips').replaceChildren(...list.map((id,i) => make('i','', i===index && !finished && !done(picks,id) ? 'now' : mark(picks,id))));
+    $('position').textContent = list.length ? pad(finished ? list.length : index+1)+' / '+pad(list.length) : '';
+    $('sheet-btn').hidden = !list.length;
+    $('strips').hidden = !list.length;
+  }
+
+  function reveal(q) {
+    const chosen = current.picks[q.id];
+    const ok = right(current.picks,q.id);
+    Array.from($('choices').children).forEach((b,i) => {
+      b.disabled = true;
+      const isKey = i === q.key;
+      if (isKey || i === chosen) {
+        b.className = isKey ? 'ok' : 'miss';
+        const label = isKey ? '正确答案' : '你的选择，回答错误';
+        const icon = make('b',isKey?'✓':'×');
+        icon.setAttribute('aria-label',label);
+        b.append(icon);
+      }
+    });
+    const panel = make('div','',ok ? 'ok' : 'miss');
+    const line = make('strong',(ok ? '回答正确' : '回答错误，你选了 '+letter(chosen))+'　·　正确答案 '+letter(q.key));
+    const link = make('a','回看原文　'+q.sec+' '+sections[q.sec]+' ↗');
+    link.href = 'courses/2128099713723207680.html#sec-'+q.sec.replace('.','-');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    panel.append(line,make('p',q.why),link);
+    $('answer').replaceChildren(panel);
+    $('next').disabled = false;
+    const next = nextIndex();
+    $('next').replaceChildren(next<0 ? '查看结果' : next<current.index ? '继续未答题' : '下一题',make('span','→'));
+  }
+  function pick(q,i) {
+    if (done(current.picks,q.id) || current.list[current.index]!==q.id || current.finished) return;
+    history[q.id] = current.picks[q.id] = i;
+    persist();
+    progress();
+    reveal(q);
+    $('next').focus({preventScroll:true});
+    const overflow = $('next').getBoundingClientRect().bottom + 28 - innerHeight;
+    if (overflow > 0) {
+      const top = $('answer').getBoundingClientRect().top - document.querySelector('.site-header').offsetHeight - 8;
+      window.scrollBy({top:Math.max(0,Math.min(top,overflow)),behavior:'instant'});
+    }
+  }
+  function problem(id) {
+    const q = byId.get(id);
+    $('question').replaceChildren(make('span','单选'),q.q);
+    $('choices').replaceChildren(...q.opts.map((text,i) => {
+      const b = button('',()=>pick(q,i));
+      b.append(make('span',letter(i)),make('span',text));
+      return b;
+    }));
+    $('answer').replaceChildren();
+    $('previous').disabled = !current.index;
+    $('next').disabled = true;
+    $('next').replaceChildren('下一题',make('span','→'));
+    if (done(current.picks,id)) reveal(q);
+  }
+
+  function result() {
+    const {list,picks,mode} = current;
+    const count = list.filter(id => right(picks,id)).length;
+    const heading = !list.length ? '暂时没有错题' : mode==='chapter' ? '本章已完成' : '本轮已完成';
+    const desc = !list.length ? '答错的题会自动收录在这里，重练答对后移出。' :
+      '共 '+list.length+' 题，答对 '+count+' 题，正确率 '+Math.round(100*count/list.length)+'%';
+    const bar = make('div','','fq-actions');
+    const add = (name,fn) => bar.append(button(name,fn,'fq-action'));
+    if (list.length && mode==='chapter' && groups[lastChapter+1]) add('下一章 →',()=>chooseChapter(lastChapter+1));
+    if (mistakes().length) add('重练错题',()=>start('wrong'));
+    if (mode!=='chapter') add('返回章节练习',()=>start('chapter'));
+    if (mode==='random' || (mode==='chapter' && lastChapter===chapters.length-1)) add('随机 20 题',()=>start('random'));
+    if (mode==='chapter') add('重练本章',()=>{ setRound('chapter',list);show(true); });
+    if (list.length) add('回顾答案',()=>go(0));
+    $('result').replaceChildren(make('h2',heading),make('p',desc),bar);
+  }
+  function show(move=false) {
+    if (compact.matches) $('chapters').open=false;
+    const {mode,index,list,finished} = current;
+    const id=list[index];
+    const chapter = mode==='chapter';
+    const title = chapter ? '第 '+pad(lastChapter+1)+' 章' : mode==='wrong' ? '错题本' : '随机练习';
+    const name = id ? chapters[chapterOf(id)] : '';
+    const extra = id && !finished ? ' · '+byId.get(id).kind : '';
+    $('topic').replaceChildren(make('b',title),make('span',(chapter || !finished ? name : '')+extra));
+    const end = !id || finished;
+    $('result').hidden = !end;
+    $('problem').hidden = end;
+    progress();
+    if (end) result(); else problem(id);
+    if (move) {
+      persist();
+      $(end?'result':'question').focus({preventScroll:true});
+      const offset=$('practice').getBoundingClientRect().top - parseFloat(getComputedStyle($('practice')).scrollMarginTop);
+      if (offset < -1 || offset > innerHeight/3) $('practice').scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  $('sheet-btn').onclick = () => {
+    const {list,picks,index} = current;
+    $('numbers').replaceChildren(...list.map((id,i) => {
+      const state = mark(picks,id);
+      const b = button(pad(i+1),()=>{ $('sheet').close();go(i); }, state);
+      const indicator = state==='ok' ? '✓' : state==='miss' ? '×' : '○';
+      b.append(make('small',indicator));
+      b.setAttribute('aria-label','第 '+(i+1)+' 题，'+(state==='ok'?'答对':state==='miss'?'答错':'未答'));
+      if (i===index) b.setAttribute('aria-current','true');
+      return b;
+    }));
+    $('sheet').showModal();
+    $('numbers').children[index].focus();
+  };
+  $('close-sheet').onclick = () => $('sheet').close();
+  $('previous').onclick = () => go(current.index-1);
+  $('next').onclick = next;
+  modes.forEach(b => b.onclick = () => {
+    if (current.mode===b.dataset.mode && !current.finished && current.list.length) {
+      $('practice').scrollIntoView({block:'start'});
+    } else start(b.dataset.mode);
+  });
+  $('chapters').open=!compact.matches;
+  compact.addEventListener('change',()=>{ $('chapters').open=!compact.matches; });
+  restore();
+  if (!current) setRound('chapter',groups[lastChapter],true);
+  show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>监管报送标准升级与批次改造 · WorkBuddy工作坊</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script defer src="../assets/language.js"></script>
+  <link rel="stylesheet" href="../assets/official-content.css">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../index.html#route" class="">学习路线</a>
+      <a href="../index.html#resources" class="">课程与实践</a>
+      <a href="../solutions.html" class="active">解决方案库</a>
+      <a href="../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main>
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html">首页导航</a><span class="sep">/</span>
+            <a href="../solutions.html">解决方案库 (278)</a><span class="sep">/</span>
+            <span>监管报送标准升级与批次改造</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><a class="pill pill-solution" href="../solutions.html?dim=industry&cat=2117902795236405248">金融业</a> <a class="pill pill-solution" href="../solutions.html?dim=role&cat=2127663732476928000">开发者</a> <a class="pill pill-solution" href="../solutions.html?dim=scene&cat=2127664175618957312">信息研究</a> <a class="pill pill-solution" href="../solutions.html?dim=scene&cat=2127664233406869504">数据分析</a> <a class="pill pill-solution" href="../solutions.html?dim=function&cat=2127667134485815296">技能</a></div>
+        </div>
+        <div class="academy-scene-page">
+<section class="scene-hero"><div class="container"><div class="scene-hero-inner"><h1 class="scene-title">监管报送标准升级与批次改造</h1><span class="scene-ind">金融业场景解决方案</span><p class="scene-standfirst"><span>监管口径更新，存量数据分散在 25 个历史批次里。新旧标准逐条对比出 </span><strong>9 条条款（轻度 5 / 重度 4）</strong><span>，按统一规则梳理出</span><strong>保留 14 / 重构 8 / 合并 3</strong><span>，重录补录时外部无匹配数据等边界情况在改码前写明——</span><strong>总工作量 61.5 人日、重构占 81.3%</strong><span>，方案确认之后才动代码。</span></p></div></div></section>
+<section class="scene-body">
+<div class="container scene-layout">
+<aside class="scene-side"><nav class="article-toc article-toc-rail" aria-label="本章导航"><div class="article-toc-label">本章导航</div><div class="article-toc-list"><a class="article-toc-item active" href="#scene-overview">场景概览</a><a class="article-toc-item" href="#scene-pain">现状与痛点</a><a class="article-toc-item" href="#scene-value">WorkBuddy 的解决与价值</a><a class="article-toc-item" href="#scene-workflow">解决方案的工作流程</a><a class="article-toc-item" href="#scene-case">案例基本介绍</a><a class="article-toc-item" href="#scene-assets">具体案例的解决方案</a></div></nav></aside>
+<div id="wb-scene-content">
+<div class="scene-sec" id="scene-overview">
+<h2>场景概览</h2>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h3>现状痛点</h3><ul><li>新标准解读各说各话</li><li>批次只能全留或全推翻</li><li>边界情况上线后才暴露</li><li>待办靠记忆口头交接</li></ul></div>
+<div class="scene-grid-cell"><h3>WorkBuddy价值</h3><ul><li>新旧口径逐条对比讲清</li><li>按批次分别决定去留</li><li>边界情形先于实现澄清</li><li>待办写入需求文档接续</li></ul></div>
+<div class="scene-grid-cell"><h3>工作流程</h3><ul><li>新旧口径对比</li><li>批次梳理保留重构</li><li>边界澄清无匹配数据</li><li>确认后再改码</li><li>留痕接续写入需求</li></ul></div>
+<div class="scene-grid-cell"><h3>案例落地</h3><ul><li>某保险集团</li><li>25批次保留14重构8</li><li>36100条记录61.5人日</li><li>重构占81.3%</li></ul></div>
+</div></div><div class="scene-sec" id="scene-pain">
+<h2>现状与痛点</h2>
+<p class="scene-lead">新报送标准下发的当天，报送系统研发岗面对的是 25 个历史批次、36,100 条存量记录。旧的批是全部沿用还是全部推翻？没人说得清；边界情况什么时候暴露？通常在上线后。</p>
+<div class="scene-points">
+<div class="scene-point"><div><h4>新标准解读分散在个人理解里</h4><p>同一条款不同人说法不一，改造范围靠会上争论确定，口径没有对齐就动工。</p><span class="scene-point-meta">高风险</span></div></div>
+<div class="scene-point"><div><h4>存量批次只能整体沿用或整体推翻</h4><p>没有按批次逐个判定的机制，要么带着旧口径包袱硬扛，要么全部推倒重来。</p><span class="scene-point-meta">成本失控</span></div></div>
+<div class="scene-point"><div><h4>边界情况在上线后才暴露</h4><p>重录补录时外部无匹配数据这类情形，总是在生产环境才被发现，返工代价最高。</p><span class="scene-point-meta">返工重灾区</span></div></div>
+<div class="scene-point"><div><h4>未完成事项靠记忆或口头交接</h4><p>讨论跨了三次会话，哪些已确认哪些待定没有留痕，换个接手人就断档。</p><span class="scene-point-meta">不可接续</span></div></div>
+</div>
+<blockquote class="scene-quote"><p>&#34;历史包袱重的系统改造，要把风险前移到方案讨论环节——确认最终更改方案之后，才动代码。&#34;</p></blockquote>
+</div><div class="scene-sec" id="scene-value">
+<h2>WorkBuddy 的解决与价值</h2>
+<p class="scene-lead">差别不在「改得快」，在于把改造从「凭印象拍板」变成「按规则判定、带条款依据、可跨会话接续」的方案先行流程。</p>
+<div class="scene-grid">
+<div class="scene-grid-cell"><h4>传统做法</h4><p>新标准各自解读，改造范围会上争 → 存量批次整体沿用或整体推翻 → 重录补录的边界问题上线后才暴露，边修边补 → 未完成事项靠记忆交接，接手的人从头再对一遍口径。</p></div>
+<div class="scene-grid-cell accent"><h4>WorkBuddy 做法</h4><p>在会话中把系统背景与新标准讲清，先输出 9 条条款的新旧口径对照 → 按 R1-R5 统一规则逐批次判定保留/重构/合并，每行决策带规则编号与条款号 → 重录补录时外部无匹配数据等边界情况在方案表写明处理口径 → 确认方案之后才改代码，待确认事项连同当日工作记录写入需求文档留痕接续。</p></div>
+</div>
+<h3 class="scene-sub-title">三个核心价值</h3>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>每个批次都能回答「为什么留/为什么改」</h4><p>25 个批次按统一规则判定：保留 14、重构 8、合并 3。每个决策都能指回规则编号与条款号，任何人按对照文档重跑，得到完全相同的 25 行——不再是「我觉得能保留」。</p></div>
+<div><h4><span class="scene-list-no">02</span>边界情况从上线后提前到方案期</h4><p>重录补录时外部系统无该期间匹配数据，按 N9 口径填 N/A 并人工确认——这类最容易返工的情形在改码之前就写进方案表的边界情况列，处理成本最低。</p></div>
+<div><h4><span class="scene-list-no">03</span>改造讨论可跨会话接续</h4><p>待确认与待完成事项连同当日工作记录写入需求文档，下次会话直接从断点继续。方案确认是改码的门禁——讨论过程与结论都留了痕。</p></div>
+</div>
+<div class="scene-callout"><span class="scene-callout-title">方案定位</span><p>不是替人决定改造范围，而是把「新标准解读 + 存量批次梳理 + 边界情况澄清」变成一张每行带规则编号的方案表。新标准条款的最终解释、方案表的评审确认、外部无匹配数据的人工补齐、改码实施与上线属于人——本场景全部输出中不出现效率百分比与工期承诺。</p></div>
+</div><div class="scene-sec" id="scene-workflow">
+<h2>解决方案的工作流程</h2>
+<p class="scene-lead">从一份新标准到一张 25 行的批次改造方案表，共 5 步，每步都有正式产出，确认之前不动代码。</p>
+<div class="scene-list">
+<div><h4><span class="scene-list-no">01</span>新旧口径对比</h4><p>把新下发标准逐条对照旧口径，输出 9 条条款对照（N1-N9），标注轻度或重度差异。</p></div>
+<div><h4><span class="scene-list-no">02</span>历史批次梳理</h4><p>盘点 25 个存量批次的数据期间、记录数、当前状态与命中的新标准影响项。</p></div>
+<div><h4><span class="scene-list-no">03</span>批次改造决策</h4><p>按 R5-R1-R2-R3-R4 顺序判定保留/重构/合并：归档批次不轻开、重度影响必重构、同期多批次待重报合并。</p></div>
+<div><h4><span class="scene-list-no">04</span>边界澄清后改码</h4><p>重录补录时外部无匹配数据按 N9 口径填 N/A 并人工确认；方案表评审确认之后才动代码。</p></div>
+<div><h4><span class="scene-list-no">05</span>留痕与接续</h4><p>待确认与待完成事项连同当日工作记录写入需求文档，跨会话从断点继续。</p></div>
+</div>
+<div class="scene-flow">
+<div class="scene-flow-row"><span class="scene-flow-label">输入层</span><ul class="scene-flow-items"><li>历史批次清单</li><li>25 行</li><li>36100 条记录</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">规则层</span><ul class="scene-flow-items"><li>新旧对照 9 条</li><li>决策规则 R5-R1</li><li>边界情况口径</li><li>工作量分档</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">分析层</span><ul class="scene-flow-items"><li>按批次判定去留</li><li>保留14/重构8/合并3</li><li>边界逐行标注</li><li>工作量分档计算</li></ul></div>
+<div class="scene-flow-row"><span class="scene-flow-label">输出层</span><ul class="scene-flow-items"><li>批次改造方案表</li><li>25 行决策</li><li>+ 待确认事项清单</li><li>写入需求文档</li></ul></div>
+</div></div><div class="scene-sec" id="scene-case">
+<h2>案例基本介绍</h2>
+<p class="scene-lead">25 个历史批次的改造决策全部由统一规则判定，任何人可复算。</p>
+<div class="scene-callout"><span class="scene-callout-title">脱敏案例：某保险集团 · 2026 年报送标准升级改造</span><p>新报送标准下发后，报送系统研发岗先输出 9 条条款的新旧口径对照（N1 字段重命名到 N9 空值口径，轻度 5 条 / 重度 4 条），再盘点 25 个历史批次（2024-01 至 2025-11，共 36,100 条记录）。按 R5-R1-R2-R3-R4 规则逐批判定：14 个保留（其中 7 个未命中任何条款、7 个轻度影响且已归档不重开）、8 个重构（6 个重度影响 + 2 个轻度影响但处于活跃状态）、3 个合并（2025-11 期间的三个待重报批次并入主批次 ZB-2025-11A）。重构批次涉及 13,945 条记录，按记录数分档共 50 人日，占总工作量 61.5 人日的 81.3%——改造资源应集中投在重度条款对应的 6 个批次。边界情况在方案期已写明：重录补录时外部系统无该期间匹配数据按 N9 口径填 N/A 并人工确认。方案表经评审确认后进入改码，待确认事项写入需求文档留痕接续。</p></div>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="案例基本信息表"><thead><tr><th>维度</th><th>案例设定</th><th>业务解读</th></tr></thead><tbody><tr><td>企业与角色</td><td>某保险集团 · 报送系统研发岗</td><td>存量系统历史包袱重，改造需在兼容与重构之间取舍</td></tr><tr><td>改造范围</td><td>25 个历史批次 / 36,100 条记录</td><td>2024-01 至 2025-11 的月度报送批次</td></tr><tr><td>决策分布</td><td>保留 14 / 重构 8 / 合并 3</td><td>按 R5-R1-R2-R3-R4 规则判定，逐行可复算</td></tr><tr><td>工作量</td><td>总 61.5 人日，重构占 81.3%</td><td>重构 50 / 保留 7.0 / 合并 4.5，按记录数 3-5-7 分档</td></tr><tr><td>边界情况</td><td>重录补录时外部无匹配数据</td><td>按 N9 口径填 N/A 并人工确认，方案期写明而非上线后暴露</td></tr><tr><td>人工边界</td><td>方案评审确认后才改码</td><td>条款解释、方案确认、数据补齐、上线决定一律人工</td></tr></tbody></table></div>
+</div><div class="scene-sec" id="scene-assets">
+<h2>具体案例的解决方案</h2>
+<p class="scene-lead">完整的 Skill 定义、原始素材、提示词与预期交付物，均可下载复用。</p>
+<h3 class="scene-sub-title">Skill 包</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">SKILL</span><h4>监管报送标准升级与批次改造 · SKILL.md</h4><p>定义「先讨论方案再落代码」门禁、R1-R5 批次决策规则、边界情况口径与留痕接续要求。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/bfab00ac51/skill.md" href="../media/attachments/bfab00ac51/skill.md">打开 Skill 定义</a></div>
+<div class="scene-file"><div><span class="scene-file-label">Skill包</span><h4>报送系统研发岗-监管报送标准升级与批次改造.zip</h4><p>仅含 SKILL.md 的技能定义，解压后可直接导入 WorkBuddy 启用；素材与交付物在本目录单独下载。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/a6297c379e/bao-song-xi-tong-yan-fa-gang-jian-guan-bao-song-biao-zhun-sheng-ji-yu-pi-ci-gai-zao.zip" href="../media/attachments/a6297c379e/bao-song-xi-tong-yan-fa-gang-jian-guan-bao-song-biao-zhun-sheng-ji-yu-pi-ci-gai-zao.zip">下载完整 Skill 包</a></div>
+</div>
+<h3 class="scene-sub-title">原始数据源</h3>
+<div class="scene-table-wrap"><table class="scene-table" aria-label="原始数据源清单"><thead><tr><th>文件</th><th>角色</th><th>在场景中的作用</th></tr></thead><tbody><tr><td><a data-act="asset" data-href="../media/attachments/b66d0ef8b9/li-shi-pi-ci-qing-dan.csv" href="../media/attachments/b66d0ef8b9/li-shi-pi-ci-qing-dan.csv">历史批次清单.csv</a></td><td>原始输入</td><td>25 个存量批次明细：批次号、数据期间、记录数、当前状态、新标准影响项</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/447929f370/bao-song-biao-zhun-xin-jiu-dui-zhao.md" href="../media/attachments/447929f370/bao-song-biao-zhun-xin-jiu-dui-zhao.md">报送标准新旧对照.md</a></td><td>原始输入</td><td>9 条新标准条款（新旧口径、轻重度）、决策规则 R1-R5、边界情况口径、工作量分档</td></tr><tr><td><a data-act="asset" data-href="../media/attachments/740eb756fd/readme.md" href="../media/attachments/740eb756fd/readme.md">README.md</a></td><td>场景说明</td><td>文件清单、使用步骤、交付物验证记录与页面数字对齐表</td></tr></tbody></table></div>
+<h3 class="scene-sub-title">提示词</h3>
+<div class="scene-prompt"><span class="scene-prompt-label">Prompt · 复制即用</span><pre class="scene-prompt-text">请基于我上传的两份素材，为「某保险集团 · 监管报送系统新标准落地」生成一张可复核的批次改造方案表。先讨论方案、确认之后才改代码——本次只出方案表，不产生任何代码变更。
+
+【输入 1 · 历史批次】历史批次清单.csv（25 行）
+- 列：批次号、数据期间、记录数、当前状态、新标准影响项
+- 当前状态 ∈ {已报送归档, 报送中, 待重报, 已报送待归档}
+【输入 2 · 新旧对照】报送标准新旧对照.md
+- 9 条新标准条款 N1-N9（新旧口径、轻度/重度差异类型）
+- 决策规则 R5-R1-R2-R3-R4（按顺序判定，先命中先生效）
+- 边界情况口径与工作量分档（保留 0.5 / 合并 1.5 / 重构按记录数 3-5-7 分档）
+
+【输出】批次改造方案表.csv——列名与格式按技能输出定义执行。
+
+执行步骤、判定规则、硬性约束与生成后自检，一律按已启用的「监管报送标准升级与批次改造」技能执行（技能附录含本案例完整执行细则）。</pre><div class="scene-prompt-actions"><button class="btn btn-primary" type="button" data-act="copy">复制提示词</button><a class="btn btn-secondary" data-act="asset" data-href="../media/attachments/65e06f0b2c/zhu-ti-shi-ci.md" href="../media/attachments/65e06f0b2c/zhu-ti-shi-ci.md">查看完整提示词说明</a></div></div>
+<h3 class="scene-sub-title">怎么用</h3>
+<div class="scene-list">
+<div><p><span class="scene-list-no">01</span>在 WorkBuddy 左侧「专家·技能·连接器」入口点击「添加技能 → 上传技能」，导入本场景 Skill 包（zip 解压后的 监管报送标准升级与批次改造/ 文件夹或上方 Skill 包），并在「已安装」列表中启用该技能</p></div>
+<div><p><span class="scene-list-no">02</span>整理 报送标准新旧对照.md：把新下发标准逐条对照旧口径写清（条款号、新旧口径、轻重度），并确认决策规则 R1-R5 与工作量分档——先讲清背景再讨论改造</p></div>
+<div><p><span class="scene-list-no">03</span>导出 历史批次清单.csv：从报送系统盘点存量批次的期间、记录数、当前状态与命中的影响项（注意「待重报」状态——同期多批次待重报会触发合并规则 R5）</p></div>
+<div><p><span class="scene-list-no">04</span>复制上方提示词，上传两份素材后发送；拿到结果后按 主提示词.md 文末五条关键追问逐一质询（尤其「归档批次为什么即使命中条款也保留」）</p></div>
+<div><p><span class="scene-list-no">05</span>组织方案评审：逐批次核对决策依据与边界情况，把「外部无匹配数据」等需人工确认的事项分派到人，评审结论记入需求文档</p></div>
+<div><p><span class="scene-list-no">06</span>核对验收清单：决策分布 = 保留 14 / 重构 8 / 合并 3、总工作量 61.5 人日、重构占 81.3%；方案确认后才进入改码，待确认事项留痕接续</p></div>
+</div>
+<h3 class="scene-sub-title">预期交付物</h3>
+<div class="scene-files">
+<div class="scene-file"><div><span class="scene-file-label">CSV</span><h4>批次改造方案表.csv</h4><p>25 行批次改造方案：改造决策（保留 14 / 重构 8 / 合并 3）、决策依据（规则编号 + 条款号）、边界情况、工作量预估人日。</p></div><a class="scene-file-link" data-act="asset" data-href="../media/attachments/3a06651ee4/pi-ci-gai-zao-fang-an-biao.csv" href="../media/attachments/3a06651ee4/pi-ci-gai-zao-fang-an-biao.csv">下载交付物</a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+</div>
+        </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="../index.html">首页</a>
+      <a href="../solutions.html">解决方案库</a>
+      <a href="../analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
+          const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
+          const content=code.cloneNode(true);
+          content.querySelectorAll('button').forEach(b=>b.remove());
+          const text=content.textContent.trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=window.WorkshopChinese?.toSimplified(copyBtn.textContent) ?? copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  
+</body>
+</html>

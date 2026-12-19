@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkBuddy 财务高频场景实战 · WorkBuddy工作坊</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script defer src="../assets/language.js"></script>
+  
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../index.html#route" class="">学习路线</a>
+      <a href="../index.html#resources" class="active">课程与实践</a>
+      <a href="../solutions.html" class="">解决方案库</a>
+      <a href="../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main>
+            <div class="detail-hero">
+              <div class="container">
+                <div class="breadcrumb"><a href="../index.html">首页导航</a><span class="sep">/</span><a href="../index.html#resources">实践</a><span class="sep">/</span><span>WorkBuddy 财务高频场景实战</span></div>
+                <h1>WorkBuddy 财务高频场景实战</h1>
+                <p class="detail-sub">把对账、账龄、纳税自查与经营周报做成技能包，产出带来源标注的结构化报表</p>
+                <div class="detail-meta">
+                  <span class="pill pill-practice">实战案例</span>
+                  <span class="pill pill-video">图文整理版（源自 49 分钟 视频 · 1 节）</span>
+                  <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">财务</span> <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">数据分析</span> <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">财务管理</span> <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">技能</span>
+                </div>
+              </div>
+            </div>
+            <div class="container editorial-layout">
+              <aside class="editorial-side">
+                
+                <h4>本章内容大纲</h4>
+                <div id="section-outline"></div>
+                <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
+                  <a id="dl-txt" class="dl-btn" href="#" download>下载完整 .txt 逐字稿</a>
+                </div>
+              </aside>
+              <div class="editorial-main">
+                <section class="summary-panel" id="ai-summary-panel"></section>
+                <article class="transcript-article">
+                  <div class="transcript-head">
+                    <div>
+                      <span class="section-kicker" style="margin-bottom:4px">ILLUSTRATED TRANSCRIPT</span>
+                      <h2 style="margin:0;font-size:22px" id="transcript-title">完整图文逐字稿</h2>
+                    </div>
+                    <div class="transcript-tools">
+                      <input id="seg-search" type="search" placeholder="搜索逐字稿关键词...">
+                      <span id="seg-count" style="font-size:12px;color:var(--muted)"></span>
+                    </div>
+                  </div>
+                  <div id="transcript-body"></div>
+                </article>
+                <section class="summary-panel intro-md"><h3>官方课程简介</h3><h3>课程简介</h3>
+<p>围绕财务四大高频场景（银行余额调节表、应收账款账龄与逾期预警、纳税申报前风险清单、经营周报自动拼表），先讲通吃的五步工作流与三条铁律（结论标注来源、不越边界、主动披露不能提交），再完整演示如何把方法论写进 SKILL.md 做成技能包、上传安装并自动／手动调用；四个场景各用三份原始数据跑出带来源标注的结构化交付物，让财务人员能批量完成勾兑、分档、风险扫描与拼表，并保留人工复核与最终决策权。</p>
+<h3>课程目标</h3>
+<p>学员能够讲清余额调节、账龄分档、申报前风险扫描与经营周报拼表共通的方法论，理解结论标注来源、不越边界、主动披露不能提交这三条铁律，把五步工作流写进 SKILL.md 封装成技能包，按场景自动或手动调用，用原始数据跑出余额调节表、账龄预警清单与经营周报拼表等带来源标注的结构化报表。差异勾兑、分档阈值与风险提示都需会计人工复核，AI 只给初稿与出处，不代替对外提交与最终判断。</p></section>
+              </div>
+            </div>
+            <script id="video-lessons-data" type="application/json">[{"lessonId": "2128074192134873088", "title": "WorkBuddy 财务高频场景实战", "durationSec": 2910.933, "txtSrc": "../media/transcripts/2128074190101225472_2128074192134873088.txt", "hasTranscript": true, "keyframeCount": 11, "sections": [{"index": 1, "title": "财务高频痛点与四大场景框架引入", "excerpt": "梳理手工对账、应收催收、报税焦虑与跨系统导出四大痛点，引出确定性规则场景下的通用五步工作流。", "startTs": "00:00", "endTs": "04:47", "blocks": [{"type": "para", "start": 0.0, "end": 75.34, "ts": "00:00", "text": "我们之前很多同学应该也接触过腾讯的 WorkBuddy 智能体。今天主要是带大家更深层次地了解一下，如何让 AI 从一个简单的聊天对象变成财务工作伙伴。这次的主题是财务高频场景实战。这次培训会引入四个场景，每个场景会有五个工作流，即通过定义 Skill 来规划这五个工作流，最终目标是有固定的交付物，这个交付物可以作为人工复核的产物。首先看一下财务这一块，一般企业的财务基本每个月底都会有很多类似编银行余额调节表的工作，会花费好几个小时，"}, {"type": "figure", "ts": "00:00", "ts_sec": 0.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_00000.jpg", "caption": "我们之前很多同学应该也接触过腾讯的 WorkBuddy 智能体。今天主要是带大家更深层次地了解一下，如何让 AI 从一个简单的聊天对象变成财务工作伙伴。这次的主题是财务高频场景实战…"}, {"type": "para", "start": 75.34, "end": 151.88, "ts": "01:15", "text": "甚至更长的时间。还有一些款项类的情况，很多人会被老板问：账上有几百万，有三百万应收，到底还能不能收回来？实际上这些就是财务常说的“三座大山”：账对不完，款催不回，税又导致睡不稳，就是这三个顺口溜。其实对账来说，很多银行的格式不同，摘要也模糊，手工逐笔勾兑可能要很久；催款也是类似的，300万趴在账上，逾期一年核销率高达80%；税务也是，有的人填税表时速度很快，但你确定能挡住金税四期查出来的风险吗？所以对于这些场景，它们都有一些共同点，就是规则是确定的、"}, {"type": "para", "start": 151.88, "end": 228.74, "ts": "02:31", "text": "重复耗时的，这些其实就是 AI 最擅长的活。现在大家可以看到这里面有四个场景。我们今天要讲的四个场景：第一个是银行余额调节表，这种工作每月一次，基本靠手工勾兑，要勾兑两三个小时甚至更久；第二个场景是应收账款的账龄分析与回款核销，基本现在都是靠 Excel，账龄没人登、没人盯；场景三是纳税申报前的风险自查，刚才也说过了，申报表填完了心里也没底，能不能让 AI 扮演一下税务稽查员的角色呢？场景四是经营周报，相当于把分散在不同系统里的数据拼接起来，形成一份有效的报表。后面大家可以看一下。"}, {"type": "para", "start": 228.74, "end": 287.92, "ts": "03:48", "text": "AI 接手之后，这是我们能够聚焦的一些能力。针对这些场景，我们可以在每个场景给它配置对应的 Skill 技能包，把这些能力打包在技能里面。说到打包在技能里面，我们在技能里如何去做格式上的规划，或者说切入点有哪些？这里要强调的是，这些场景都可以使用五步工作流，基本通吃这四个场景，大家可以理解为这是一个基本框架。只要大家掌握了这个基本框架，未来不光是这四个场景，遇到其他场景时，"}]}, {"index": 2, "title": "五步工作流拆解与财务 AI 三条铁律", "excerpt": "详解要素校验、逐笔处理、分层分级、自检回退与人工复核五步法，并着重强调可追溯、不替代决策与校验不通过不提交三条铁律。", "startTs": "04:47", "endTs": "10:51", "blocks": [{"type": "para", "start": 287.92, "end": 362.94, "ts": "04:47", "text": "其实也都能 hold 住。我们来看一下第一步是什么，是要素校验。要素校验是什么意思？就是检查日期、币种、账户能不能对得上，缺期的能不能通过特殊要求直接标红，方便人工复查时一眼看到。第二步是逐笔处理，就是需要勾兑、核销比对，允许正负一元的一些误差，处理摘要对不上、左右对齐等情况，这些都是人工经常要做的事情。我们可以把这些整理成 Skill 的能力，逐笔处理中要处理哪些东西，都可以整合到第二个工作流里面。第三个是分级分类，举个例子，账龄一般分为四档，风险又分等级。"}, {"type": "para", "start": 362.94, "end": 440.14, "ts": "06:02", "text": "如果出现异常，我们需要智能体帮忙打上标记，方便后期人工复核。第四步是自检回退，校验不过关时，首先 WorkBuddy 会帮我们自检，像有异常的、缺期标红的都会去自检，校验不通过就退回去重扫，硬性闭合，达到这样的目的。第五步是结构化输出，当每个场景跑完之后，都会有一定的输出。如果财务同学对输出有严格要求，可以让它输出这样一张表，打印出来直接签字——当然，这是在你复核之后确认没问题的前提下再去做的事情。为什么这里要讲五步工作流而且要放在前面？因为这是我们的核心，"}, {"type": "para", "start": 440.14, "end": 521.22, "ts": "07:20", "text": "也是底座和基本框架，对于今天这四个场景，或者未来你们在实际工作中遇到的更多场景，它就是基础，就是编写的技术。接下来我们来看一下，除了五个工作流，大家还要知道，这里面要强调我们还要遵守三条铁律。也就是说，WorkBuddy 做财务，或者你用它去做财务，有三条铁律必须遵守，这比刚才那五个工作流可能更重要。为什么这么说？大家可以看第一条：结论标注来源。什么意思？AI 给的每一个数字，或者反馈的每一个数字——财务最常打交道的就是数字和各种金额——对于它给出来的结果数字，输出结果都要绑定"}, {"type": "para", "start": 521.22, "end": 596.9, "ts": "08:41", "text": "来源文件和字段。也就是说，任何一个数你都能翻回去逐笔查。在它给出结果后，到了复核阶段，你可以根据它标明的来源去核对，它会标明这个数字所有的来源。所以结论标注来源是第一条铁律，很重要也很有用。第二条是不承诺边界。什么是不承诺边界？就是不做资金预测，不自动付款，不替你做最终决定，这一点很重要。你不需要它为你做资金预测，更不需要它自动付款，这些都是由人来做的，最后也是由你来决定的，财务上这些事情不需要它来做，这是第二条铁律。第三条是主动披露：数据缺失、校验不通过的时候，必须明确写出“现在还不能提交”，这非常重要。"}, {"type": "para", "start": 596.9, "end": 651.9, "ts": "09:56", "text": "不能说 WorkBuddy 把工作流和场景处理完了、给你输出预定的交付物，而这时你又对接了本地的财务系统，它一下就给你提交上去了。现在智能体一整套行为都是可以做的，所以财务这一块，你可以让它给结论，但不能提交；不能提交时，还要让它给出明确的原因。接下来我们来看一下比较重要的、刚才讲过的 Skill。"}]}, {"index": 3, "title": "财务 Skill 封装方法与 `SKILL.md` 结构解析", "excerpt": "说明用 Skill 固化提示词与统一团队口径的价值，拆解 `README.md`、`SKILL.md`、Frontmatter 自动触发与边界定义规范。", "startTs": "10:51", "endTs": "18:17", "blocks": [{"type": "para", "start": 651.9, "end": 727.16, "ts": "10:51", "text": "在讲 Skill 之前，首先大家要知道提示词，很多人对提示词再熟悉不过了。我们跟智能体打交道，肯定会输入对应的提示词，给它布置任务、做一些输入操作。但提示词有个天生的弱点，就是它是一次性的。每次开工你都要翻来覆去复制粘贴，存在电脑上，或者每次的提示词又不一样；举个例子，换个同事、换台机器，这个提示词就找不到了。最好的方法就是把你已经千锤百炼的提示词固化到一个固定的文档里，让 WorkBuddy 固定地去执行。"}, {"type": "para", "start": 727.16, "end": 797.46, "ts": "12:07", "text": "于是 Skill 就出现了。大家看到的这个 Skill 逻辑很简单，一次性导入，通过 WorkBuddy 一次性导入就能长期生效。等一会儿我会给大家演示具体怎么导，之前参加过培训的同学应该都很清楚了，如果是第一次来也没关系，等一会儿我会把整个流程完整展示一遍。下面这个地方大家可以关注一下，Skill 里面基本都有什么东西，或者需要包含什么东西。Skill 比较重要的是 SKILL.md，下面还有其他文件。我们从第一个开始说：第一个是 README.md，就是 .md 文件，这个文件实际上就是先读它，类似于一个使用说明，"}, {"type": "para", "start": 797.74, "end": 877.48, "ts": "13:17", "text": "相当于整个 Skill 包的说明书。第二个就是 SKILL.md，刚才说的完整提示词、规范、方法论本体，包括刚刚讲的那五个工作流，固化时就是写到 SKILL.md 这个文件上，然后再导入。后面我们会有 Skill 的解析，大家可以不用着急。当然，你也可以把提示词放到 Skill 包里面，放在这里边。提示词跟 Skill 可以这样简单理解：提示词是给人看、给人阅读的，而 Skill 是给智能体读、给智能体用的，这样简单理解就可以。最后，我们还可以放一些预定的输入和输出文档，"}, {"type": "para", "start": 877.48, "end": 952.28, "ts": "14:37", "text": "就是你希望的预期交付物原本是什么样子，可以放进去；当然不放也可以，这不是必须的。现在大家看到的就是我们的 SKILL.md，这个方法论的本体，也就是 Skill 的核心。左边是场景一调节表的一个真实剖析，以调节表作为举例，它的 Skill 结构是这样的。Skill 里面主要包含前面有个 name 和 description，这两个统称叫做 Frontmatter。Frontmatter 是干什么用的呢？可以这样理解：当你跟智能体做自然语言交互时，你说想做一个银行余额调节表，把简单的要求写进去，"}, {"type": "para", "start": 952.28, "end": 1028.28, "ts": "15:52", "text": "前面的 Frontmatter 就是让 AI 知道这个 Skill 是干什么的、什么时候该调用它。你在输入的时候，智能体就会通过这个 Frontmatter（即 name 跟 description）去找到这个 Skill。举个例子，这类似于你家的门牌，下面就是家里的家具，找到门牌就相当于进到家里了；进来以后，这里可以简单描述一下这个 Skill 有什么价值、使用场景有哪些。第二个就是输入，一般根据实际场景，需要输入哪些对应的账目表格数据，都可以通过“输入”给它说明，把这三个固定文件说明固化进来。输出也是一样的，把输出也固化下来。"}, {"type": "para", "start": 1028.28, "end": 1097.8, "ts": "17:08", "text": "下面就是刚才讲的五步工作流。注意，这五步工作流的参数是写死的，只要写在 Skill 里面，参数就固定了；觉得这些参数适用于当前场景，写死就可以了。当然，不一定非要完全按照我这个去实现，大家是可以做调整的。最后一个就是刚才说的边界：不自动生成凭证，不做资金挪用定性，红线前置，不让它代替人做最终决策。这就是在规划边界时，让智能体知道它不能越界，做到哪一步就可以了，点到为止。这就是我们的本体跟方法。"}]}, {"index": 4, "title": "场景一实战：银行余额调节表编制与来源追溯", "excerpt": "演示用三份账单跑通五步工作流，展示红黄标示问题项、校验不通过拦截提示以及精确到原始表行号的来源追溯列。", "startTs": "18:17", "endTs": "24:49", "blocks": [{"type": "para", "start": 1097.8, "end": 1174.36, "ts": "18:17", "text": "接下来到了第一个场景，也就是银行余额调节表的自动编制。月底结算时这是最常要赶的活，多家银行格式各异，摘要又模糊，导致做这件事比较耗时耗力。今天我们准备了三个输入：对账单、日记账以及历史未达台账。对于第一个场景，我也准备了五个工作流，每个场景都有适配的工作流。这个工作流大家可以看到：第一步是刚才讲的要素校验，然后逐笔勾兑、未达分类、历史追踪、左右闭合。AI 要做的事情就是这些，包括企业"}, {"type": "figure", "ts": "19:45", "ts_sec": 1185.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_01185.jpg", "caption": "接下来到了第一个场景，也就是银行余额调节表的自动编制。月底结算时这是最常要赶的活，多家银行格式各异，摘要又模糊，导致做这件事比较耗时耗力。今天我们准备了三个输入：对账单、日记账以及…"}, {"type": "para", "start": 1174.86, "end": 1250.22, "ts": "19:34", "text": "已收银未收等四列清单，以及它的一些硬性要求。这里我准备了一个环境，给大家演示一下编制银行调节表。因为时间原因，这个任务我已经跑完了，直接给大家看一下过程。首先大家会看到这里我有三个输入，可以把历史未达账项台账、现金银行日记账、银行对账单直接甩给 WorkBuddy，让它帮忙编制银行余额调节表。下面就是提示词，你可以给它输入一些提示词；一般即便你输入了提示词，它也会根据你要做的事情，直接找到对应的 Skill，"}, {"type": "para", "start": 1250.22, "end": 1327.26, "ts": "20:50", "text": "然后按照 Skill 去严格执行。我们来看一下过程，看看它有没有按实际的五步工作流去执行。第一步是要素校验，为了给大家看得更明显，我的这三个输入文件其实是有些问题的：第一个问题是这三个对账单都没有账户字段，第二个是日期区间均止于7月21号，缺了这10天，我是埋了一些坑点在这边。接着逐笔勾兑，三笔全对，全额均差零，这里大家可以看一下它做了哪些勾兑。然后是未达分类，银行侧四笔未达，包括银行已收企业未收、银行已收企业未付等。接着是历史追踪，有问题的、"}, {"type": "para", "start": 1327.26, "end": 1404.16, "ts": "22:07", "text": "超期的要标红，轻一点需要人工确认或有瑕疵的是黄色，下面需人工确认的是橙色。走完五步工作流以后，它会告诉你现在还不能提交的情形：三项必须解决，三项待确认。实际上这是我们边界规则做的，告诉它不能提交，并且把不能提交的原因写清楚。最后它会形成一个对应的输出，我们可以根据输出去查看里面具体的交付物。这里我简单点开一个给大家看一下，可以看到后面每一条缺失的数据都有标注，我想强调的是最后这个地方——不知道大家还有没有印象，这里面有个“来源”，标注数据要有来源，这就是"}, {"type": "para", "start": 1404.26, "end": 1480.32, "ts": "23:24", "text": "铁律第一条。要有来源的话，可以看到每个数据它都会给你展示，比如银行对账单等；未达账项清单也会展示来源于哪个表、哪一行。这其实就是我想给大家强调的重点。刚才的提示词其实就是在这里，这是我们的输入（三个源数据）和预期的交付。大家也可以看到，提示词里边有铁律之一标注来源，然后闭合回退自检（这是整个过程中的步骤），还有不能提交的说明，这是工作流的最后一步，也是我们边界的铁律："}, {"type": "figure", "ts": "24:00", "ts_sec": 1440.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_01440.jpg", "caption": "铁律第一条。要有来源的话，可以看到每个数据它都会给你展示，比如银行对账单等；未达账项清单也会展示来源于哪个表、哪一行。这其实就是我想给大家强调的重点。刚才的提示词其实就是在这里，这…"}, {"type": "para", "start": 1480.32, "end": 1489.7, "ts": "24:40", "text": "第三条铁律是不能提交时要给出明确的解释。"}]}, {"index": 5, "title": "场景二实战：应收账龄分析与 Skill Zip 导入演示", "excerpt": "补充演示通过「技能 -> 添加技能」上传 Zip 包并调用，展示三元数据核销、顺次分摊、ABCD 账龄划分与催款差异清单输出。", "startTs": "24:49", "endTs": "34:31", "blocks": [{"type": "para", "start": 1489.7, "end": 1565.96, "ts": "24:49", "text": "接下来我们看第二个场景。第二个场景是应收账款账龄分析与逾期预警。还记得开场那个问题吗？账上躺着300万，老板以为都是钱，其实逾期一年了，核销概率高达80%。这个场景我们可以用三元数据来核销，让那笔欠款现出原形。对于这个场景，我们同样有对应的五步工作流。这一次我们也是上传三份数据：一个是应收账款明细，还有销售开票记录、银行回款流水。根据这三个输入的数据源，第一步工作流是先口径对齐。销售的订单"}, {"type": "para", "start": 1565.96, "end": 1641.5, "ts": "26:05", "text": "订单量口径跟财务的收入确认口径其实是不一样的，有可能存在差异，需要把差异逐笔标注。你得先承认数据是否在打架，然后再去分析。第二个工作流是回款核销，逐笔匹配到发票，容差正负1元（1元的偏差已经很小了），部分回款顺次分摊，并标注分摊依据。接着是四档账龄，账龄可以分为四档；当然对于不同企业，坏账计提不一定非得按照这四档，你可以按照自身场景来定，像我这就是按这四档，坏账计提超一年全额计提。"}, {"type": "para", "start": 1641.5, "end": 1718.78, "ts": "27:21", "text": "落地时，你们可以按照自己公司的会计政策去定义这个 Skill。我们这个场景的三个交付物分别是：账龄分析表（包括四档和坏账计提）、逾期催款清单，以及核销差异清单——哪个客户的开票跟回款对不上，哪里少记了一笔回款，全部都会暴露出来。来看一下应收账龄的提示词，也给大家看一下环境。我这里其实也跑了一下应收账款账龄分析，可以看到我输入了应收账款明细账、销售开票记录，还有银行回款流水。"}, {"type": "figure", "ts": "28:15", "ts_sec": 1695.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_01695.jpg", "caption": "落地时，你们可以按照自己公司的会计政策去定义这个 Skill。我们这个场景的三个交付物分别是：账龄分析表（包括四档和坏账计提）、逾期催款清单，以及核销差异清单——哪个客户的开票跟回…"}, {"type": "para", "start": 1718.78, "end": 1794.1, "ts": "28:38", "text": "这里我已经定义了 Skill。非常抱歉，刚才演示时应该从 Skill 的环节先给大家演示一下。现在不管哪个场景，包括刚才的银行余额调节，还是现在讲的应收账款账龄分析，其实都可以把写好的 Skill，通过“专家、技能、连接器”，点击“技能”，然后点“添加技能”，再“上传技能”，把写好的技能包拖拽或上传进来（一般打包成 Zip），直接上传就可以了。因为我这里已经上传过了，上传之后可以通过“我的安装”"}, {"type": "figure", "ts": "29:30", "ts_sec": 1770.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_01770.jpg", "caption": "这里我已经定义了 Skill。非常抱歉，刚才演示时应该从 Skill 的环节先给大家演示一下。现在不管哪个场景，包括刚才的银行余额调节，还是现在讲的应收账款账龄分析，其实都可以把写…"}, {"type": "para", "start": 1794.6, "end": 1870.86, "ts": "29:54", "text": "去查看，可以看到我这四个场景的技能包已经全部安装好了。安装好技能以后，跟大家多说两句比较传统、基础的调用方式：当你想调用应收账款账龄这个 Skill 时，首先可以把输入复制或拖拽进来，再把提示词放进来；要调用的 Skill 可以手动点击加号，找到“技能”，在里面选择“应收账款账龄分析与逾期预警”。这时它的图标是一个类似锤子的图标，这个锤子在 WorkBuddy 里面就是技能标识。"}, {"type": "figure", "ts": "30:45", "ts_sec": 1845.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_01845.jpg", "caption": "去查看，可以看到我这四个场景的技能包已经全部安装好了。安装好技能以后，跟大家多说两句比较传统、基础的调用方式：当你想调用应收账款账龄这个 Skill 时，首先可以把输入复制或拖拽进…"}, {"type": "para", "start": 1870.86, "end": 1940.02, "ts": "31:10", "text": "再把刚刚这些内容一并拖拽进来，回车就可以了，这是最基础的一种方式。实际上由于现在的模型非常聪明、非常厉害，再加上刚才讲过在 Skill 里定义了 Frontmatter（即 name 和 description），只要定义好了 Frontmatter，它就会自动去找——即便你不手动加载 Skill，它也能找到。我们来看一下应收账款账龄的分析，把这些输入给到它以后，可以看到它也走了五步工作流：第一步口径对齐，就是把客户甲、客户乙、客户丙"}, {"type": "para", "start": 1940.02, "end": 2016.1, "ts": "32:20", "text": "对齐他们的开票数据、应收数据，看看相互之间是否一致、有没有差异。第二个是回款核销，容差正负1元（实际上这个容差已经非常小了，你可以根据实际场景自己调节，不一定要像我这样设正负1元）。这里我加了一个坑点：客户乙的回款金额是0，状态却为已核销，于是记录为异常。第三个是账龄分级，我分了 A、B、C、D 几级，每个等级的天数和坏账计提都有明确定义，比如大于100天就100%计提。第五个是逾期催款清单，排列优先级，最高的是客户甲。这里面"}, {"type": "para", "start": 2016.1, "end": 2071.56, "ts": "33:36", "text": "由于口径问题，如果它发现你口径里的数据有问题，也会做一些分析并给出提示，让你注意口径判断是否合理。最后就是铁律之三：现在不能提交，并把不能提交的1、2、3、4、5、6条原因全部展示出来。我随便点开一个给大家看一下，这是回款核销差异清单，大家可以看到下一笔这些有异常的数据。我们继续看第三个场景。"}]}, {"index": 6, "title": "场景三实战：金税四期风控自检与异常拦截", "excerpt": "演示融合进销项台账与税负率基准，执行未开票排查、三流比对与七类高危对照，并在税负率异常数据时触发拦截提醒。", "startTs": "34:32", "endTs": "42:03", "blocks": [{"type": "para", "start": 2072.46, "end": 2150.48, "ts": "34:32", "text": "第三个场景是纳税申报前的风险清单。刚开始我也强调过，很多同学在填申报表的时候填得确实挺快，但到时候能不能保证不被金税四期扫出来，心里其实没底。现在智能体就可以充当税务稽查的视角，在你申报之前帮你先过一遍。我们来看一下纳税申报前风险清单这个场景，要聚焦哪些关键环节或重要事项，也就是要走哪些工作流。"}, {"type": "figure", "ts": "34:30", "ts_sec": 2070.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_02070.jpg", "caption": "第三个场景是纳税申报前的风险清单。刚开始我也强调过，很多同学在填申报表的时候填得确实挺快，但到时候能不能保证不被金税四期扫出来，心里其实没底。现在智能体就可以充当税务稽查的视角，在…"}, {"type": "para", "start": 2150.48, "end": 2226.06, "ts": "35:50", "text": "在这个场景里，我们要输入的数据其实也比较多，比如销项开票记录、进项发票台账、未开票收入台账，再加一份账面收入和税负率的数据。有同学说为什么这么多份？这还不一定多，有时候可能要加入更多数据。如果没有税负率比，它作为基准缺失了，税负率异常提示就没有参照系。所以要记住一个原则：未来你们在提示词里边，每一个判断动作都要有一份输入数据做支撑，作为后端的能力支撑。喂养给智能体的数据越全面，它"}, {"type": "para", "start": 2226.5, "end": 2302.0, "ts": "37:06", "text": "中间工作流在处理过程中数据支撑的强度就越强，能力也就越强。这五步分别是：进销差异比对；税负率异常提示（税负率是系统第一道筛子）；未开票收入台账（检查账面收入和开票收入之间有没有缺口，未开票收入是否申报了，隐瞒收入是高危行为）；三流一致（资金流、发票流、货物流，对不上直接触发预警）；金税四期七类高危对照（要进行逐条自查）。这七类你可以固化到“纳税申报前风险清单”这个场景的"}, {"type": "para", "start": 2302.0, "end": 2377.76, "ts": "38:22", "text": "Skill 里面，AI 每次去扫的时候都是同一份标准，最后按照“金额乘以风险”排序，并附处置建议。“申报前你先跑一下”这句话就是我们的提示词，即纳税申报风险清单的提示词。大家可以看到这五步工作流都在这里面，而金税四期这七类具体内容如果比较多，可以固化到 Skill 里面。可以看到当前这个税务场景输入的原始数据很多，包括销项开票、进项发票台账、未开票收入台账、账面收入与税负率数据；预期交付主要有这三个："}, {"type": "para", "start": 2377.9, "end": 2455.24, "ts": "39:37", "text": "纳税申报前风险清单、未开票收入排查表，还有待处置发票清单，搞财务的应该都非常清楚。接下来带大家看一遍我的纳税申报前风险清单的运行过程，其实跟前面两个走的流程基本一样：先把预期输入的数据直接拖拽进来，再把严格的提示词告诉 WorkBuddy，它就会自动调用我已经创建好的 Skill 技能包，根据技能包里的固定要求去执行。这里也是5项，大家可以关注一下第3个——"}, {"type": "figure", "ts": "40:00", "ts_sec": 2400.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_02400.jpg", "caption": "纳税申报前风险清单、未开票收入排查表，还有待处置发票清单，搞财务的应该都非常清楚。接下来带大家看一遍我的纳税申报前风险清单的运行过程，其实跟前面两个走的流程基本一样：先把预期输入的…"}, {"type": "para", "start": 2455.24, "end": 2523.82, "ts": "40:55", "text": "不好意思，是第4个——叫“金税四期7类高危对照”。我喂养的数据其实是有问题的，它就命中了好几个：隐瞒收入、税负率明显异常0.8%、三流不一致待核（就是上面第三步的三流一致检查）。下面其实就是跟我刚才讲的基本一样：不能提交，上面这么多问题怎么能提交呢？然后人就上来了，开始逐个复核、逐个清理，这些就是我们的预期交付。接下来我们来看最后一个场景。"}, {"type": "figure", "ts": "42:00", "ts_sec": 2520.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_02520.jpg", "caption": "不好意思，是第4个——叫“金税四期7类高危对照”。我喂养的数据其实是有问题的，它就命中了好几个：隐瞒收入、税负率明显异常0.8%、三流不一致待核（就是上面第三步的三流一致检查）。下…"}]}, {"index": 7, "title": "场景四实战：跨系统财务周报汇总与全课总结", "excerpt": "演示多系统台账拼表、缺项标注与周报结论生成，最后总结四大场景通用「五步工作流 + 三条铁律 + Skill 固化」实战框架。", "startTs": "42:03", "endTs": "48:25", "blocks": [{"type": "para", "start": 2523.82, "end": 2599.62, "ts": "42:03", "text": "最后一个场景我相信所有搞财务的同学基本都逃不过去，只不过根据各自场景，拼表的类型不一样。这个场景就是老板经常要的经营周报。周报的数据平时分散在不同的模块、不同的系统里，你们要做手工导出、粘贴、对口径等很多繁琐重复的人工工作。有了 WorkBuddy，对于这些数据模块——当前我们这个场景举了三个模块的数据：销售台账、财务收入和仓储库存，就是这三个——"}, {"type": "para", "start": 2599.62, "end": 2675.86, "ts": "43:19", "text": "不管你是周报也好，还是其他产品也好，都可以去定义这五步工作流。当然有些场景如果觉得五步不够，想加一步或有其他要求，完全可以，没有任何问题。这五步是我们经过实践检验的经验，如果你的场景需要六步、七步都没问题。我们来看一下，第一步就是口径对齐，这里直接带大家看环境：经营周报自动拼表，相当于把这些繁琐工作交给智能体，让它给你拼，你只需要把数据给它："}, {"type": "figure", "ts": "44:15", "ts_sec": 2655.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_02655.jpg", "caption": "不管你是周报也好，还是其他产品也好，都可以去定义这五步工作流。当然有些场景如果觉得五步不够，想加一步或有其他要求，完全可以，没有任何问题。这五步是我们经过实践检验的经验，如果你的场…"}, {"type": "para", "start": 2675.86, "end": 2751.58, "ts": "44:35", "text": "销售台账、财务收入数据跟仓储库存数据。这里面也有提示词，都有详细介绍。大家可以清楚看到这里面也是五步工作流，看看提示词里都说了啥：第一个是读取这三份数据，只要这三份数据，这是硬性的执行要求，没有商量余地，Skill 就是这么要求的，输入必须得有，没有就会提醒你；第二个是口径对齐，订单口径和收入确认口径有差异就进行标注；第三个是12指标拼表，给出12个关键性指标（发货量、订单量等），注意这里要逐项标注来源，这12项指标都来源于这三个数据表里面；然后是异常标注，"}, {"type": "para", "start": 2751.58, "end": 2827.2, "ts": "45:51", "text": "最后生成周报，老板一眼就能看懂，老板看了很开心。我们来看一下流程，重点关注这个12指标拼表的核心结论：它把12项指标拆成表格，后端会有来源标注，有问题的会标出来，缺少数据的会有缺项提示。当然我这个案例并没有颜色定性要求，所以输出里没有颜色或图标提示，大家可以后期自己去定义，像前面几个那样加上相应的图标提示。同样也是不能提交，如果老板要12项指标齐全，缺三项就不能提交——不然老板一看缺三项，直接劈头盖脸一顿骂。"}, {"type": "figure", "ts": "47:15", "ts_sec": 2835.0, "file": "media/keyframes/2128074190101225472_2128074192134873088/kf_02835.jpg", "caption": "最后生成周报，老板一眼就能看懂，老板看了很开心。我们来看一下流程，重点关注这个12指标拼表的核心结论：它把12项指标拆成表格，后端会有来源标注，有问题的会标出来，缺少数据的会有缺项…"}, {"type": "para", "start": 2827.2, "end": 2903.38, "ts": "47:07", "text": "有了智能体，提前就能帮你兜兜底。最后我们时间也差不多了，给大家总结一下：今天分享了高频的四个场景，但在实际工作中财务场景不止这四个，高频场景也不止这四个。不管有多少个场景，都要记住并学会前面的方法论：五步工作流、三条铁律，还有 Skill 的能力。大家记住这几个基本框架，未来不管遇到多少场景，都可以套用这个方法论去实现最终目标，这就是今天的核心。通过这四个典型场景，其实我们已经把流程跑通了，"}, {"type": "para", "start": 2903.38, "end": 2905.18, "ts": "48:23", "text": "没有什么问题，已经跑通了。"}]}], "analysis": {"summary": "本节课程聚焦财务工作中最具代表性的「银行对账、应收账款账龄与逾期预警、税务申报风控自检、跨系统财务周报」四大确定性规则高频场景，系统讲授如何用 WorkBuddy 实现从手工苦差到可控自动化复核的转型。课程提出了通吃四大场景的「五步工作流」与比流程更重要的「三条财务铁律」，详细拆解财务 Skill 的结构封装与 Zip 导入方法，并在真实报错与异常测试数据下逐一演示了四大场景的可追溯输出与拦截机制。", "audience": "面临月结对账、应收催收核算、税务申报自检与多系统周报汇总等高频重复工作的企业财务人员、税务会计与财务主管。", "capabilities": ["技能与 Skill", "Prompt 工程", "专家与智能体", "安全与企业治理"], "workflows": ["封装与导入财务 Skill：将经过打磨的提示词、输入要求、五步工作流与边界限制固化进 `SKILL.md`（含用于自动识别的 Frontmatter `name` 与 `description`）并打包为 Zip，在 WorkBuddy 中通过「技能 -> 添加技能」上传，通过锤子图标或指令自动触发调用。", "场景一「银行余额调节表」编制：拖入企业日记账、银行对账单与历史未达账三份数据，自动执行要素校验、逐笔勾兑与未达分类，标红/标黄问题项并在校验不通过时拦截提交，输出带「来源行号」追溯列的调节表。", "场景二「应收账款账龄分析与逾期预警」：导入应收明细、销售订单与销售开票记录三元数据，按口径对齐、部分回款顺次分摊、ABCD 四档账龄划分与坏账计提规则执行核销，生成预期催款清单与回款核销差异清单。", "场景三「税务申报风控自检」：输入进项发票台账、销项台账及税负率基准，执行未开票收入排查、三流（合同流/资金流/货物流）比对与金税四期七类高危对照，按「金额 × 风险」排序并拦截税负率明显异常项。", "场景四「跨系统财务周报」生成：汇总来自不同系统的三份分散台账（如销售台账等），执行缺项拦截、核心指标拼表与逐项标注来源，输出含核心结论、拆解表格与图标提示的标准化财务周报。"], "keyTakeaways": ["财务四大高频场景均可套用标准「五步工作流」：1. 要素校验与缺项识别；2. 逐笔核销与比对处理；3. 分层分级（如四档账龄）；4. 自检回退与问题标红；5. 标准化输出供人工复核签字。", "财务应用 AI 必须严守「三条铁律」：结果数字必须可追溯至原始文件行号；不承诺越界决策（不替财务人员做最终判定或资金性质定性）；校验不通过严禁提交至财务系统。", "将千锤百炼的财务口径与规则（如公司会计政策、坏账计提档位、金税四期七类高危规则）固化为 Skill，可消除不同同事重复粘贴提示词导致的口径偏差。", "Skill 包中 `README.md` 面向人阅读，`SKILL.md` 面向智能体执行；其中 Frontmatter 的 `name` 和 `description` 如同“门牌号”，能让 WorkBuddy 在无需手动指定时自动匹配对应财务技能。"], "pitfalls": ["绝对不能跳过人工复核直接让智能体向本地或企业财务系统提交数据；当自检发现缺项、口径冲突或税负率异常（如 0.8%）时，必须触发“不能提交”拦截并由人工逐个复核确认。", "税务风控自检或周报拼表时若缺乏基准参照系（如行业税负率参考值）或输入数据不全，智能体的判断能力会大幅下降，因此投喂的数据维度必须尽可能完整。", "不要把通用示例里的账龄档位（如示例中的四档）当成死规定，应根据本企业实际会计政策去自定义修改 Skill 中的计算与计提规则。"], "timeline": [{"start": 0.0, "ts": "00:00", "title": "财务高频痛点与四大场景框架引入", "excerpt": "梳理手工对账、应收催收、报税焦虑与跨系统导出四大痛点，引出确定性规则场景下的通用五步工作流。"}, {"start": 287.9, "ts": "04:47", "title": "五步工作流拆解与财务 AI 三条铁律", "excerpt": "详解要素校验、逐笔处理、分层分级、自检回退与人工复核五步法，并着重强调可追溯、不替代决策与校验不通过不提交三条铁律。"}, {"start": 651.9, "ts": "10:51", "title": "财务 Skill 封装方法与 `SKILL.md` 结构解析", "excerpt": "说明用 Skill 固化提示词与统一团队口径的价值，拆解 `README.md`、`SKILL.md`、Frontmatter 自动触发与边界定义规范。"}, {"start": 1097.8, "ts": "18:17", "title": "场景一实战：银行余额调节表编制与来源追溯", "excerpt": "演示用三份账单跑通五步工作流，展示红黄标示问题项、校验不通过拦截提示以及精确到原始表行号的来源追溯列。"}, {"start": 1489.7, "ts": "24:49", "title": "场景二实战：应收账龄分析与 Skill Zip 导入演示", "excerpt": "补充演示通过「技能 -> 添加技能」上传 Zip 包并调用，展示三元数据核销、顺次分摊、ABCD 账龄划分与催款差异清单输出。"}, {"start": 2069.8, "ts": "34:29", "title": "场景三实战：金税四期风控自检与异常拦截", "excerpt": "演示融合进销项台账与税负率基准，执行未开票排查、三流比对与七类高危对照，并在税负率异常数据时触发拦截提醒。"}, {"start": 2523.8, "ts": "42:03", "title": "场景四实战：跨系统财务周报汇总与全课总结", "excerpt": "演示多系统台账拼表、缺项标注与周报结论生成，最后总结四大场景通用「五步工作流 + 三条铁律 + Skill 固化」实战框架。"}], "replacements": [["Workbody", "WorkBuddy"], ["Wallbody", "WorkBuddy"], ["Mugabody", "WorkBuddy"], ["Wababa的", "WorkBuddy"], ["World Body", "WorkBuddy"], ["沃尔巴的", "WorkBuddy"], ["国家巴里", "WorkBuddy"], ["ValkerBody", "WorkBuddy"], ["Secure.mb", "SKILL.md"], ["Secure", "Skill"], ["sql.fb", "SKILL.md"], ["sql", "Skill"], ["SQL", "Skill"], ["CQ", "Skill"], ["SQ", "Skill"], ["Segu", "Skill"], ["Scale", "Skill"], ["sphere", "Skill"], ["CPU", "Skill"], ["friend matter", "Frontmatter"], ["Friend matter", "Frontmatter"], ["FriendMeter", "Frontmatter"], ["Friend Matter", "Frontmatter"], ["Exile", "Excel"], ["人工复合", "人工复核"], ["去复合", "去复核"], ["你复合", "你复核"], ["逐个复合", "逐个复核"], ["数核阶段", "复核阶段"], ["途笔", "逐笔"], ["主笔勾兑", "逐笔勾兑"], ["主笔标注", "逐笔标注"], ["购物兑", "勾兑"], ["预期一年", "逾期一年"], ["预期催款", "逾期催款"], ["金税四息", "金税四期"], ["金瑞斯期", "金税四期"], ["占领分级", "账龄分级"], ["应收占领", "应收账龄"], ["账铃", "账龄"], ["账领", "账龄"], ["帐领", "账龄"], ["账流", "账龄"], ["降临", "账龄"], ["回款和销", "回款核销"], ["和销比对", "核销比对"], ["回管回销", "回款核销"], ["状态为何销", "状态为核销"], ["回流金额", "回款金额"], ["精英周报", "经营周报"], ["包标", "报表"], ["地种", "币种"], ["智能器", "智能体"], ["机能体", "智能体"], ["执政体", "智能体"], ["财物", "财务"], ["教验", "校验"], ["结构跨输出", "结构化输出"], ["结论标准来源", "结论标注来源"], ["不听你做最终决定", "不替你做最终决定"], ["换台机去", "换台机器"], ["以私性导入", "一次性导入"], ["其实词", "提示词"], ["预额调节表", "余额调节表"], ["预约调节表", "余额调节表"], ["银行如何调节", "银行余额调节"], ["一个资源编制", "一个自动编制"], ["各市各亿", "格式各异"], ["未达账向财账", "未达账项台账"], ["为他账向清单", "未达账项清单"], ["为大分类", "未达分类"], ["魏达", "未达"], ["卫达", "未达"], ["账户自断", "账户字段"], ["银行测", "银行侧"], ["要飙红", "要标红"], ["免息", "明细"], ["开标记录", "开票记录"], ["数据员", "数据源"], ["会章集体", "坏账计提"], ["坏账记题", "坏账计提"], ["坏上计题", "坏账计提"], ["计题", "计提"], ["全额集体", "全额计提"], ["朝银年", "超一年"], ["投载进来", "拖拽进来"], ["客户并", "客户丙"], ["心里没地", "心里没底"], ["风影清单", "风险清单"], ["封建清单", "风险清单"], ["销向", "销项"], ["销线开票", "销项开票"], ["进向", "进项"], ["进行发票", "进项发票"], ["说服率", "税负率"], ["说服力明显异常", "税负率明显异常"], ["税速率", "税负率"], ["内洋", "喂养"], ["排长", "台账"], ["财账", "台账"], ["处置监狱", "处置建议"], ["轻肃", "清楚"], ["金融包", "技能包"], ["代合", "待核"], ["某块", "模块"], ["自动拼掉", "自动拼表"], ["拼标", "拼表"], ["数据标", "数据表"], ["发挥量", "发货量"], ["声称周报", "生成周报"], ["期权", "齐全"], ["三项铁力", "三条铁律"]], "source": "ai_analyzed"}}]</script>
+            </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="../index.html">首页</a>
+      <a href="../solutions.html">解决方案库</a>
+      <a href="../analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
+          const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
+          const content=code.cloneNode(true);
+          content.querySelectorAll('button').forEach(b=>b.remove());
+          const text=content.textContent.trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=window.WorkshopChinese?.toSimplified(copyBtn.textContent) ?? copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  <script>
+              (function(){
+                const lessons=JSON.parse(document.getElementById('video-lessons-data').textContent);
+                const summaryEl=document.getElementById('ai-summary-panel');
+                const outlineEl=document.getElementById('section-outline');
+                const bodyEl=document.getElementById('transcript-body');
+                const titleEl=document.getElementById('transcript-title');
+                const dlTxt=document.getElementById('dl-txt');
+                const segSearch=document.getElementById('seg-search'),segCount=document.getElementById('seg-count');
+                const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                let curIdx=0,query='';
+
+                function renderSummary(l){
+                  const a=l.analysis||{};
+                  const caps=(a.capabilities||[]).map(c=>`<span class="mini-tag">${esc(c)}</span>`).join('');
+                  const listBlock=(title,items,ordered)=>items&&items.length?`<div class="analysis-block"><h3>${title}</h3><${ordered?'ol':'ul'}>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</${ordered?'ol':'ul'}></div>`:'';
+                  summaryEl.innerHTML=`
+                    <span class="section-kicker" style="margin-bottom:4px">AI STRUCTURED ANALYSIS</span>
+                    <h2 style="margin:0 0 8px;font-size:21px">${esc(l.title)} · 核心内容分析整理</h2>
+                    <p style="margin:0;font-size:14.5px;color:#2c423b;line-height:1.8">${esc(a.summary)}</p>
+                    ${a.audience?`<p style="margin:8px 0 0;font-size:13px;color:var(--muted)"><strong>适用人群：</strong>${esc(a.audience)}</p>`:''}
+                    ${caps?`<div class="tag-row" style="margin-top:12px;margin-bottom:0">${caps}</div>`:''}
+                    <div class="summary-grid">
+                      ${listBlock('实操工作流与演示步骤',a.workflows,true)}
+                      ${listBlock('关键知识点与方法论',a.keyTakeaways,false)}
+                      ${listBlock('避坑指南与边界提醒',a.pitfalls,false)}
+                    </div>
+                  `;
+                }
+
+                function renderTranscript(){
+                  const l=lessons[curIdx];
+                  const secs=l.sections||[];
+                  if(!secs.length){
+                    outlineEl.innerHTML='<p style="font-size:12px;color:var(--muted)">等待语音识别...</p>';
+                    bodyEl.innerHTML='<div class="empty">该章节逐字稿正在识别中。</div>';
+                    segCount.textContent='';
+                    return;
+                  }
+                  outlineEl.innerHTML=secs.map(s=>`<a class="outline-link" href="#sec-${s.index}">${String(s.index).padStart(2,'0')} · ${esc(s.title)} <span style="opacity:.65">(${esc(s.startTs)})</span></a>`).join('');
+                  const q=(window.WorkshopChinese?.toSimplified(query) ?? query).trim().toLowerCase();
+                  let shownParas=0,shownFigs=0;
+                  const htmlParts=[];
+                  for(const s of secs){
+                    const blocks=[];
+                    for(const b of s.blocks){
+                      if(b.type==='para'){
+                        if(q && !b.text.toLowerCase().includes(q)) continue;
+                        let tx=esc(b.text);
+                        if(q){const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');tx=tx.replace(re,'<mark>$1</mark>');}
+                        blocks.push(`<div class="t-para"><span class="ts-badge">${esc(b.ts)}</span><div>${tx}</div></div>`);
+                        shownParas++;
+                      }else if(b.type==='figure' && !q){
+                        blocks.push(`<figure class="kf-figure"><img src="../${esc(b.file)}" alt="${esc(s.title)} 视频图解 ${esc(b.ts)}"><figcaption><span class="kf-badge">视频图解 · ${esc(b.ts)}</span><span>${esc(b.caption)}</span></figcaption></figure>`);
+                        shownFigs++;
+                      }
+                    }
+                    if(blocks.length){
+                      htmlParts.push(`
+                        <section class="t-section" id="sec-${s.index}">
+                          <h2><span>${String(s.index).padStart(2,'0')} · ${esc(s.title)}</span><span class="t-section-range">${esc(s.startTs)} – ${esc(s.endTs)}</span></h2>
+                          ${s.excerpt?`<p class="t-section-excerpt"><strong>本段要点：</strong>${esc(s.excerpt)}</p>`:''}
+                          ${blocks.join('')}
+                        </section>
+                      `);
+                    }
+                  }
+                  segCount.textContent=q?`匹配 ${shownParas} 段`:`共 ${secs.length} 章 · ${shownParas} 段正文 · ${shownFigs} 张视频图解`;
+                  bodyEl.innerHTML=htmlParts.length?htmlParts.join(''):'<div class="empty">未匹配到包含该关键词的段落。</div>';
+                }
+
+                function selectLesson(i){
+                  curIdx=i;
+                  const l=lessons[i];
+                  titleEl.textContent=`${l.title} · 排版完整逐字稿与视频图解`;
+                  dlTxt.href=l.txtSrc;
+                  document.querySelectorAll('.lesson-btn').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+                  renderSummary(l);
+                  renderTranscript();
+                }
+
+                document.querySelectorAll('.lesson-btn').forEach(b=>b.addEventListener('click',()=>selectLesson(Number(b.dataset.idx))));
+                segSearch.addEventListener('input',e=>{query=e.target.value;renderTranscript();});
+                selectLesson(0);
+              })();
+            </script>
+</body>
+</html>

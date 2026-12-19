@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基于 WorkBuddy + TC-AICC 可信AI机密计算的安全推理实践 · WorkBuddy工作坊</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script defer src="../assets/language.js"></script>
+  <link rel="stylesheet" href="../assets/official-content.css">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">WB</span><span>WorkBuddy工作坊</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../index.html#route" class="">学习路线</a>
+      <a href="../index.html#resources" class="active">课程与实践</a>
+      <a href="../solutions.html" class="">解决方案库</a>
+      <a href="../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html" >学习图谱</a>
+  </div>
+</header>
+  <main>
+            <div class="detail-hero">
+              <div class="container">
+                <div class="breadcrumb"><a href="../index.html">首页导航</a><span class="sep">/</span><a href="../index.html#resources">实践</a><span class="sep">/</span><span>基于 WorkBuddy + TC-AICC 可信AI机密计算的安全推理实践</span></div>
+                <h1>基于 WorkBuddy + TC-AICC 可信AI机密计算的安全推理实践</h1>
+                <p class="detail-sub">选对一个模型，让敏感数据在云端推理也“可用不可见”</p>
+                <div class="detail-meta">
+                  <span class="pill pill-practice">实战案例</span>
+                  <span class="pill pill-article">图文教程 · 6 章、21 节</span>
+                  <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">基础入门</span>
+                </div>
+              </div>
+            </div>
+            <div class="academy-article-html">
+              <div class="academy-article-layout">
+                <aside class="htmlTocContainer" style="padding:18px;overflow:auto;background:#fff">
+                  <div style="font-weight:800;font-size:15px;margin-bottom:10px;color:var(--forest)">章节目录 (6 章)</div>
+                  <div class="lesson-list" style="max-height:none"><a class="lesson-btn" href="#ch-1" data-ch="ch-1"><span>一、企业用 AI 处理敏感数据的痛点</span><span>2 节</span></a><a class="lesson-btn" href="#ch-2" data-ch="ch-2"><span>二、TC-AICC：让推理数据“可用不可见”</span><span>6 节</span></a><a class="lesson-btn" href="#ch-3" data-ch="ch-3"><span>三、快速上手：3 分钟用上 AICC 模型</span><span>4 节</span></a><a class="lesson-btn" href="#ch-4" data-ch="ch-4"><span>四、实践案例：从个人到团队</span><span>2 节</span></a><a class="lesson-btn" href="#ch-5" data-ch="ch-5"><span>五、4 大使用技巧</span><span>4 节</span></a><a class="lesson-btn" href="#ch-6" data-ch="ch-6"><span>六、一些心得启示</span><span>3 节</span></a></div>
+                </aside>
+                <div class="htmlContentContainer">
+                  <div class="article-chapter-sec" id="ch-1" style="scroll-margin-top:84px"><section><div class="kicker-group"><div class="kicker">第 一 章 · Chapter 1</div><div class="kicker-meta">Chapter 01 · 共 6 章</div></div><h2 id="sec-1" data-ref="1" class="sec-title">一、企业用 AI 处理敏感数据的痛点</h2><p class="standfirst">选对一个模型，让敏感数据在云端推理也“可用不可见”</p><div class="callout">
+<p><strong>导语</strong>：AI 早已不只是“能聊天”——2026 年 3 月起，Agent 就已进入真实业务“干活”，这一阶段至今已持续大半年。当 AI 开始处理真实业务数据，个人/企业的担心也从“说错话”变成“做错事”“数据被看到”。一线最常被问到四个问题：AI 可信机密计算是什么？和普通模型差别在哪？这么多模型怎么选？如何接入业务侧自己的模型？本文按这四问展开——原理、对比、选型、接入，再加 3 分钟上手、3 个实践案例与 4 个使用技巧，带你最短时间看懂并用上 AICC，欢迎查阅。</p>
+</div><div class="byline"><span>基于 WorkBuddy + TC-AICC 可信 AI 机密计算的安全推理实践</span><span>共 <strong>6</strong> 章</span><span><strong>21</strong> 节</span></div><h3 data-ref="1-1" class="sub-title" id="sec-1-1"><span>1.1</span> 一线最常问的四个问题</h3><p>在和外部企业客户、内部业务团队的大量交流中，我们发现大家的关切其实高度集中在同一件事上：<strong>数据交给 WorkBuddy 之后，谁能看到、能不能管住、怎么向安全团队交代</strong>。拆开来看，主要是四类：</p><p>● <strong>安全顾虑</strong>：未公开的经营数据、合同、核心代码交给云端模型推理时，中间环节是否可见、中间环节留下了什么。</p><p>● <strong>模型怎么选</strong>：列表里模型这么多，带 AICC 后缀的和普通模型该怎么选，是不是只有带 AICC 的才“安全”。</p><p>● <strong>自有模型诉求</strong>：业务团队自建或采购的模型，能不能只给自己用、又统一管起来。</p><p>● <strong>可验证性要求</strong>：怎么向安全、合规部门证明这次推理确实受保护。</p><p>这正是本文想归纳回答的四个问题。</p><p><strong>先给一个前提，后面所有讨论都建立在它之上</strong>：WorkBuddy 企业版对所有模型提供的是同一套安全体系（见 2.5 节）——数据不留存、不训练，传输加密、租户隔离、权限管控、审计留痕，以及沙箱、DLP、内容安全等纵深防护。普通模型不是“不安全”的版本；AICC 是在这套共同基线之上，为高敏感数据<strong>额外增强</strong>的一层机密计算保护与可验证证据，是加分项，不是及格线。所以下面要回答的不是“要不要换一个安全的模型”，而是“这段数据需要哪一档保护”。</p><p>同时，我们也发现了几个共性的痛点：</p><p>● <strong>不可能三角</strong>：敏感业务（经营分析、AI Coding）想用公有云的模型和算力，又要满足数据安全和监管合规；如果自建算力，利用率和运营成本又会大幅上升。</p><p>● <strong>推理过程是“黑盒”</strong>：传输加密只保护“路上”。传统方案里，数据到达推理服务后，会以明文形式出现在内存、显存、KV Cache 中，特权账号登录、容器逃逸、明文落盘都可能成为泄露口。AICC 技术材料把这类风险归纳为 7 类关键攻击面（T01–T07）。</p><p>● <strong>高敏感场景需要“可验证”</strong>：平台承诺“不留存、不训练”是行业通行底线，但对高敏感数据，客户的安全团队还会追问一句“怎么证明”，希望有技术手段把承诺变成可核验的事实。</p><p>● <strong>不会选模型</strong>：普通用户挑模型，习惯看“快不快、强不强、贵不贵”，很少意识到“这段内容该交给哪类模型”本身就是一道选择题。</p><h3 data-ref="1-2" class="sub-title" id="sec-1-2"><span>1.2</span> 从“制度保障”到“技术证据”</h3><p>用寄快递打个比方：</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>所有模型共同具备</th>
+<th>AICC 额外增强</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>像什么</td>
+<td>封好的信封：路上加密，到站后按权限拆封、用完即毁</td>
+<td>保险箱：钥匙只在寄件人和收件人手里，房间还要经第三方验收</td>
+</tr>
+<tr>
+<td>传输链路</td>
+<td>TLS 1.2+ 加密</td>
+<td>TLS 1.2+ 之上，再叠加端到端加密（应用层字段级加密）</td>
+</tr>
+<tr>
+<td>推理节点</td>
+<td>受权限、隔离与审计约束的推理服务</td>
+<td>仅在经远程证明的可信执行环境（TEE）内解密，“密文进、密文出”</td>
+</tr>
+<tr>
+<td>平台与运维</td>
+<td>依靠权限、制度与承诺约束</td>
+<td>技术上不可见：云服务商与运维人员也无法访问用户明文</td>
+</tr>
+<tr>
+<td>安全凭据</td>
+<td>合规评估、合同与承诺</td>
+<td>再加可独立验证的远程证明报告</td>
+</tr>
+</tbody>
+</table></div><p><strong>先说清楚：两类模型都在同一套安全体系内，都是安全的。</strong>差别是 AICC 在常规保护 之上，再叠加一层机密计算保护，并把“看不到”从制度承诺变成密码学可以验证的事实——是加分项，不是及格线。</p></section></div><div class="article-chapter-sec" id="ch-2" style="scroll-margin-top:84px"><section><div class="kicker-group"><div class="kicker">第 二 章 · Chapter 2</div><div class="kicker-meta">Chapter 02 · 共 6 章</div></div><h2 id="sec-2" data-ref="2" class="sec-title">二、TC-AICC：让推理数据“可用不可见”</h2><h3 data-ref="2-1" class="sub-title" id="sec-2-1"><span>2.1</span> 设计逻辑</h3><p>AICC（AI Confidential Computing，AI 机密计算）是面向 AI 推理、训练等场景的云安全技术方案：基于可信执行环境、远程证明等机密计算技术，在 AI 处理全链路中为数据提供“使用中”的加密保护。<strong>TC-AICC</strong>（TC = Tencent Cloud 腾讯云；AICC = AI Confidential Computing，AI 机密计算）是这套方案在腾讯云的实现，<strong>目前已在 WorkBuddy 落地</strong>。一句话概括：</p><p><strong>AICC = 可信执行环境（TEE） + 端到端加密 + 远程证明</strong></p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>TC-AICC 可信推理 · 在 WorkBuddy 中的链路</span></div><div>
+  <div class="stage-flow">
+    <div class="stage-card">TC-AICC 可信推理<small>数据“可用不可见”</small></div>
+    <div class="stage-arrow">=</div>
+    <div class="stage-card">可信执行环境 TEE<small>内存 / 显存加密 · 隔离区</small></div>
+    <div class="stage-arrow">+</div>
+    <div class="stage-card">端到端加密<small>字段级加密 · 抗量子混合密钥</small></div>
+    <div class="stage-arrow">+</div>
+    <div class="stage-card">远程证明<small>硬件信任根 · 先验证再给钥匙</small></div>
+  </div>
+  <div class="stage-flow">
+    <div class="stage-card stage-1"><b>① WorkBuddy 客户端</b>明文只在本地<br/><span>AICC-SDK 加密 Prompt</span></div><div class="stage-arrow">→</div>
+    <div class="stage-card stage-1"><b>② 中间链路</b>网关 · 路由 · 中间链路<br/><span>只经手密文</span></div><div class="stage-arrow">→</div>
+    <div class="stage-card stage-1"><b>③ AICC-Service</b>远程证明 · 密钥协商<br/><span class="stage-desc">验证通过才释放密钥</span></div><div class="stage-arrow">→</div>
+    <div class="stage-card stage-1"><b>④ TEE 推理节点</b>TEE 内解密 → 推理 → 加密<br/><span>SGLang / vLLM</span></div>
+  </div>
+  <div class="stage-desc">⑤ 响应以密文回传，客户端本地解密。全程只有“端侧”与“TEE 推理节点”内可见明文；明文、密钥不落盘。</div>
+  <div class="kp-grid">
+    <div class="kp-card"><h3 class="sub-title sub-sub">完整性 · 远程证明</h3><span class="stage-desc">TPM 可信启动 + 运行时证明；启动后每分钟检查上报，安全报告可追溯 30 天</span></div>
+    <div class="kp-card"><h3 class="sub-title sub-sub">隔离性 · 多重隔离</h3><span class="stage-desc">安全认证的推理镜像：封禁 SSH 等登录方式、网络白名单、LUKS 磁盘加密，“密文进、密文出”</span></div>
+    <div class="kp-card"><h3 class="sub-title sub-sub">机密性 · 加密计算</h3><span class="stage-desc">端到端加密 + TEE 内存 / 显存加密，运行中的数据无法被窃取</span></div>
+  </div>
+</div></div><p>● <strong>可信执行环境（TEE）</strong>：基于可信硬件构建的隔离区，通过内存、显存加密和访问控制，让边界外的主体无法读取或篡改其中的数据，解决“机密性”。</p><p>● <strong>端到端加密</strong>：WorkBuddy 客户端通过 AICC-SDK 对请求做字段级加密，密钥不向中间链路开放，网关与路由等中间环节拿到的都只是密文，解决“中间环节可见”。</p><p>● <strong>远程证明</strong>：推理节点出具由硬件信任根签名的证明报告，载明身份、启动状态与软件度量值；验证通过才释放密钥、建立安全信道，解决“怎么证明”。</p><p>三者互为前提、层层门控：<strong>完整性（远程证明）用来证明隔离性（TEE）与机密性（端到端加密）确实生效；先验证环境，再释放密钥，明文只存在于已证明的边界内</strong>。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>三重安全保证 · 一条证据链</span></div><div>
+  <div class="stage-flow">
+    <div class="stage-card"><div class="stage-step">①</div><div class="stage-title">先验环境</div><div class="stage-desc">远程证明</div></div>
+    <div class="stage-arrow">→</div>
+    <div class="stage-card"><div class="stage-step">②</div><div class="stage-title">通过才放行</div><div class="stage-desc">释放密钥</div></div>
+    <div class="stage-arrow">→</div>
+    <div class="stage-card"><div class="stage-step">③</div><div class="stage-title">隔离 + 加密</div><div class="stage-desc">明文只在区内</div></div>
+  </div>
+  <div class="shot-cap">完整性 <b>证明</b> 隔离性与机密性</div>
+</div></div><h3 data-ref="2-2" class="sub-title" id="sec-2-2"><span>2.2</span> 核心特性</h3><p>○ <strong>明文只在隔离区内短时存在</strong>：提示词与模型响应仅在客户端本地、以及经远程证明的 TEE 隔离区内短时解密用于推理，其余节点均为密文；明文、密钥不落盘。</p><p>○ <strong>先验证、再给钥匙</strong>：节点符合可信基线才允许准入，启动后每分钟检查上报，安全报告可追溯 30 天（AICC 技术材料口径）。</p><p>○ <strong>抗“先窃取、后解密”</strong>：密钥协商融合经典椭圆曲线（X25519）与后量子密码（ML-KEM-768）混合算法，任一算法未被攻破，共享秘密即安全。</p><p>○ <strong>请求级密钥隔离</strong>：每次请求派生独立数据密钥，请求与响应使用不同方向的密钥，绑定会话与时间窗，不可复用。</p><p>○ <strong>密钥由企业掌握</strong>：KMS 支持国密、RSA 与客户导入密钥（BYOK），凭据可由 SSM 托管并定期轮转。</p><p>○ <strong>支持国产化</strong>：除 GPU 机密计算方案外，还提供裸金属 TPM 可信方案，支持国产 TPM 与国产加速卡。</p><p>○ <strong>权威评价</strong>：2026 年 10 月 15 日，中国信通院发布“企业级大模型推理安全成熟度”检验结果，腾讯云 TC-AICC 可信计算获评最高级“引领级”。</p><h3 data-ref="2-3" class="sub-title" id="sec-2-3"><span>2.3</span> 组成拆解：一次 AICC 请求经过了什么</h3><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="C0MWXBsL0TJea8WjusxpV8">一次 AICC 推理请求/
+├── 客户端（WorkBuddy · 用户可信域）
+│   ├── AICC-SDK            # 字段级加密 Prompt，校验远程证明报告
+│   └── 明文只在本地         # 明文、密钥不落盘
+├── 控制面（腾讯云）
+│   ├── AICC-Service        # 安全会话 / 远程证明 / 密钥协商
+│   └── KMS + SSM           # 数据密钥托管与凭据轮转，支持国密 / BYOK
+├── 中间链路
+│   └── 网关 · 路由 · 中间链路   # 只经手密文，看不到内容
+└── TEE 推理节点（腾讯云安全推理区）
+    ├── AICC-Agent          # 启动验证 + 运行时度量上报
+    ├── 安全镜像             # 封禁 SSH 等登录方式、网络白名单、LUKS 磁盘加密
+    └── SGLang / vLLM       # TEE 内解密 → 推理 → 加密返回
+</code></pre></div><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>AICC 机密计算架构 · 全链路数据可用不可见</span></div><div><figure class="shot-img"><img alt="AICC 机密计算架构：WorkBuddy 端侧经 AICC-SDK 字段级加密，与 TEE 机密计算服务、KMS 密钥管理、远程证明服务协同，在 GPU 推理节点内完成密态推理" src="../media/images/52a8c35c9fee5fcf.png"/></figure></div></div><h3 data-ref="2-4" class="sub-title" id="sec-2-4"><span>2.4</span> AICC 模型和列表里的其他模型，差别在哪</h3><p>打开 WorkBuddy 的模型列表，你会看到 Hy、GLM、Kimi、DeepSeek 等模型，以及带“AICC”后缀的模型（如 GLM-5.2 AICC）。客户端对 AICC 模型的定位是：“基于机密计算技术的隐私增强版，适用敏感数据处理的专属模型”。它们的差别不在“聪不聪明”，而在“推理时谁能看到你的数据”：</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>普通模型（如 GLM-5.2）</th>
+<th>AICC 模型（如 GLM-5.2 AICC）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据使用承诺</td>
+<td>推理用完即删、不留存、不训练</td>
+<td>同样具备</td>
+</tr>
+<tr>
+<td>传输加密</td>
+<td>TLS 1.2+</td>
+<td>TLS 1.2+ ＋ 端到端加密</td>
+</tr>
+<tr>
+<td>推理环境</td>
+<td>常规推理集群</td>
+<td>经远程证明的 TEE 推理节点</td>
+</tr>
+<tr>
+<td>谁能看到明文</td>
+<td>推理链路（受权限、隔离与审计约束）</td>
+<td>仅你的客户端和 TEE 推理节点</td>
+</tr>
+<tr>
+<td>可验证凭据</td>
+<td>合规评估 + 合同承诺</td>
+<td>合规评估 + 合同承诺 + 远程证明</td>
+</tr>
+<tr>
+<td>消耗倍率（客户端显示）</td>
+<td>0.79x（GLM-5.2）</td>
+<td>GLM-5.2 AICC 1.58x｜GLM-5.3 AICC 1.38x｜Deepseek-V4.1-Flash AICC 0.22x</td>
+</tr>
+<tr>
+<td>更适合</td>
+<td>公开资料、通用写作、日常问答</td>
+<td>未公开经营数据、核心代码、合同、客户与人事信息</td>
+</tr>
+</tbody>
+</table></div><p>一句话理解：<strong>两类模型都安全、都遵守不留存不训练；AICC 的增量是把“不看”做成技术上看不到、而且能证明，给高敏感数据多一层可验证保护。</strong></p><h3 data-ref="2-5" class="sub-title" id="sec-2-5"><span>2.5</span> 放到全局看：WorkBuddy 的安全体系</h3><p>AICC 解决的是“推理时数据被看到”这一个环节。WorkBuddy 企业版的安全是一整套体系：以“可控、可溯、可管”为目标，围绕企业最关心的三类问题，构建“事前识别、事中拦截、事后恢复”三道防线。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>WorkBuddy 企业版安全白皮书 · 四大支柱</span></div><div><figure class="shot-img"><img alt="正式发布 WorkBuddy 企业版安全白皮书：识别、拦截、恢复、留痕四大支柱，权威评估、数据承诺与白皮书领取二维码" src="../media/images/55e56ff6c9b2a48b.jpg"/></figure><div class="shot-cap">本图为 10.29 腾讯数字生态大会WorkBuddy 提效专场发布</div></div></div><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>WorkBuddy 企业版安全全景 · 三类关切 × 核心能力</span></div><div>
+  <div class="scenes">
+    <div class="scene"><em class="scene-tag">关切一</em><h3 class="sub-title sub-sub">会不会失控？</h3><span class="kp-tag">系统原生沙箱</span><span class="kp-tag">命令行为检测</span><span class="kp-tag">Skill 安装前检测</span><span class="kp-tag">AIGC 三道防线</span><span class="kp-tag">MCP / 自定义模型安全网关</span><span class="kp-tag">异常一键叫停</span></div>
+    <div class="scene"><em class="scene-tag">关切二</em><h3 class="sub-title sub-sub">会不会误删？</h3><span class="kp-tag">每轮修改前自动备份</span><span class="kp-tag">删除先进回收站</span><span class="kp-tag">批量操作阈值审批</span><span class="kp-tag">整轮一键回滚</span></div>
+    <div class="scene"><em class="scene-tag">关切三</em><h3 class="sub-title sub-sub">会不会泄露？</h3><span class="kp-tag">租户隔离</span><span class="kp-tag">MCP 数据不经后端</span><span class="kp-tag">DLP 敏感信息保护</span><span class="kp-tag">★ TC-AICC 可信计算</span><span class="kp-tag">全链路 TLS 1.2+</span></div>
+  </div>
+  <div class="stage-flow">
+    <div class="stage-card stage-1"><b>事前识别</b>敏感信息本地识别、技能安装前检测</div><div class="stage-arrow">→</div>
+    <div class="stage-card stage-1"><b>事中拦截</b>越界操作在执行前被系统机制拦下</div><div class="stage-arrow">→</div>
+    <div class="stage-card stage-1"><b>事后恢复</b>误删误改整轮回滚</div>
+  </div>
+  <div><span class="kp-tag hl">6 项第三方评估与认证</span><span class="kp-tag hl">数据使用五条承诺</span><span class="kp-tag hl">旗舰版 / 专享版 / 私有化版</span><span class="kp-tag hl">iOA 终端纵深防御</span><span class="kp-tag hl">TC-AICC 信通院“引领级”</span></div>
+</div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>企业/个人关切</th>
+<th>风险本质</th>
+<th>WorkBuddy 的核心能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会不会失控，背着我干坏事？</td>
+<td>越权、恶意访问与失控</td>
+<td>系统原生沙箱，工作目录外默认不可写；本地 SDK + 云端引擎双重命令行为检测；Skill 安装前静态 + 动态检测，覆盖 6 大类 19 种风险；AIGC 三道递进内容防线；MCP 与自定义模型出站可经 AI Agent 安全网关防护</td>
+</tr>
+<tr>
+<td>会不会乱删我的东西，能拿回来吗？</td>
+<td>数据完整性与可恢复</td>
+<td>每轮修改前自动备份；删除先进回收站；批量操作超阈值暂停确认；整轮任务一键回滚</td>
+</tr>
+<tr>
+<td>会不会泄露我的数据和隐私？</td>
+<td>数据资产与敏感数据防护</td>
+<td>租户隔离；连接器（MCP）调用在客户端本地执行、业务数据不经腾讯后端；DLP 在输入框、工具返回、数据外发三个入口本地识别并加密或拒绝；<strong>TC-AICC 可信计算</strong>；全链路 TLS 1.2+</td>
+</tr>
+</tbody>
+</table></div><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>三项关键防护 · Agent 访问与外发数据</span></div><div><figure class="shot-img"><img alt="三项关键防护：DLP 端侧就地拦截、AICC 链路端到端加密、AgentID 身份持证上岗" src="../media/images/d25ae5c4b98bce8f.jpg"/></figure></div></div><p>在此之上，还有三层保障：</p><p>○ <strong>合规背书</strong>：WorkBuddy 已通过 6 项第三方评估与认证，包括中国泰尔实验室政务领域智能体安全检验三级（最高级，依据 AIIA/T 0348-2026，证书 2026VK008476-V1，2026-11-04）、中国网络安全产业联盟（CCIA）智能体个人信息保护影响评估最高级评价、信通院可信 AI 智能助理可信能力评估（国内首批）、国家互联网应急中心大模型安全众测优秀产品等。</p><p>○ <strong>数据使用五条承诺</strong>：推理只做运算、用完即删；模型侧不留存问答数据；不用客户数据训练或微调；不外泄给第三方；可签署数据安全与隐私合规协议作为合同附件。</p><p>○ <strong>三种部署形态</strong>：企业旗舰版（SaaS）、企业专享版（VPC）、企业私有化版共享同一套安全基线，差异在隔离边界与运维主体；终端侧还可结合腾讯 iOA，做影子 AI 识别、Agent 数据防泄密等纵深防御。</p><p>普通用户可以在客户端“头像 → 设置 → 安全中心”里，看到沙箱、文件、命令、网络等安全配置。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span></div><div>
+  <div class="recap-grid">
+    <div class="recap-card"><b class="recap-num">引领级</b><span class="recap-title">TC-AICC 获信通院“企业级大模型推理安全成熟度”最高级评价</span></div>
+    <div class="recap-card"><b class="recap-num">6 项</b><span class="recap-title">WorkBuddy 已通过的第三方安全评估与认证</span></div>
+  </div>
+  <div>
+    <div class="kp-card"><span class="kp-tag">信通院</span><span class="kp-card-body">企业级大模型推理安全成熟度评估：TC-AICC 可信计算方案获“引领级”（最高级别）</span></div>
+    <div class="kp-card"><span class="kp-tag">中国泰尔实验室</span><span class="kp-card-body">政务领域智能体安全检验三级（最高级）：WorkBuddy 企业专享版，依据 AIIA/T 0348-2026，证书 2026VK008476-V1，2026-11-04</span></div>
+    <div class="kp-card"><span class="kp-tag">CCIA</span><span class="kp-card-body">智能体个人信息保护影响评估（PIA）最高级评价，全国唯一获此评价的智能体产品</span></div>
+    <div class="kp-card"><span class="kp-tag">信通院</span><span class="kp-card-body">可信 AI-智能助理智能体可信能力评估，国内首批通过</span></div>
+    <div class="kp-card"><span class="kp-tag">国家互联网应急中心</span><span class="kp-card-body">2026 年人工智能大模型安全众测：Claw 类智能体应用优秀产品</span></div>
+    <div class="kp-card"><span class="kp-tag">中国泰尔实验室</span><span class="kp-card-body">企业级前线部署工程（FDE）交付能力检验三级：WorkBuddy 企业版 V5.9.3，依据 CTTL-XXFF-2026-0645-2026，证书 2026VY008504，2026-11-04</span></div>
+  </div>
+  <div>
+    <div class="scene-tag">配套安全材料</div>
+    <a class="kp-card" href="../media/attachments/6ff1d6b95e/aicc-cert.pdf"><span class="kp-card-title">检验证书</span><span><b>《企业级大模型推理安全成熟度检验证书》</b>｜中国信通院 · 中国泰尔实验室｜证书 2026VY008348、报告 26V01Y001293-001｜样品 TC-AICC 可信计算 / HAI-可信集群 V1.1｜依据 CTTL-XXFF-2026-0534-2026｜2026-10-15 签发，检验结论「满足引领级要求」。<span>↓ 下载 PDF</span></span></a>
+    <a class="kp-card" href="../media/attachments/af8d23c990/aicc-report.pdf"><span class="kp-card-title">合规报告</span><span><b>《TC-AICC 安全合规报告 v1.0》</b>｜腾讯云安全产品三部｜13 页｜涵盖安全架构、可信执行环境、远程证明、密钥管理与合规总览，可供安全、合规部门评审与验收时引用。<span>↓ 下载 PDF</span></span></a>
+    <a class="shot-img" href="../media/attachments/6ff1d6b95e/aicc-cert.pdf"><img alt="企业级大模型推理安全成熟度检验证书：TC-AICC 可信计算获引领级，证书编号 2026VY008348" src="../media/images/a64cda38b9bc82b9.jpg"/></a>
+  </div>
+</div></div><h3 data-ref="2-6" class="sub-title" id="sec-2-6"><span>2.6</span> 谁在用：企业客户与高敏感场景</h3><p>AICC 不是单独售卖的产品，而是 WorkBuddy 企业版里的一个模型档位。企业版已落地 50+ 行业，覆盖 50% 中国企业 500 强、60% 中国企业 100 强；开放平台汇聚 5 万+ 伙伴与开发者、20 万+ 上架 Skills。下图按行业展示当前在用企业（部分为集团下属主体，案例企业已脱敏，截至 2026-10-25）。金融、政务、芯片研发等高敏感行业的客户，会按数据分级在 AICC 模型、企业专享版和私有化形态之间选择。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>谁在用 · WorkBuddy 企业版客户</span></div><div>
+  <figure class="shot-img"><img alt="千行百业：WorkBuddy 企业版已落地 50+ 行业，覆盖 50% 中国企业 500 强、60% 100 强，5 万+ 开放平台伙伴与 20 万+ 上架 Skills；按行业展示电子信息、能源与工业、汽车出行、金融保险、医疗健康、食品饮料、消费零售、互联网与 IT 服务、教育科研、交通物流、地产建筑、通信与政企等 12 类 Buddy 与客户 Logo" src="../media/images/e423bf12c0d39202.jpg"/></figure>
+  <div class="kp-card">
+    <div class="kp-card-title">高敏感场景的 AICC 实践 · 客户名按原文脱敏口径</div>
+    <div><b>车规级智能汽车计算芯片供应商</b>：AICC + HAI + GLM-5.2 构建 AI Coding 云端推理，通过客户内部安全与合规审批后投入研发场景；规模化使用后长期算力成本降低约 40%。</div>
+    <div><b>某手机头部厂商</b>：AICC + GPU + 自建模型，在新版操作系统内置 AI 助手中实现端云协同的隐私保护推理。</div>
+  </div>
+  </div></div></section></div><div class="article-chapter-sec" id="ch-3" style="scroll-margin-top:84px"><section><div class="kicker-group"><div class="kicker">第 三 章 · Chapter 3</div><div class="kicker-meta">Chapter 03 · 共 6 章</div></div><h2 id="sec-3" data-ref="3" class="sec-title">三、快速上手：3 分钟用上 AICC 模型</h2><p class="standfirst">接下来，我们用一个最常见的场景，带你一步步用上 AICC 模型，并亲眼看到“密文”。</p><h3 data-ref="3-1" class="sub-title" id="sec-3-1"><span>3.1</span> 前提条件</h3><p>● <strong>腾讯内部用户</strong>：日常使用的就是 WorkBuddy 企业版，登录客户端即可，AICC 模型以实际开放范围为准。</p><p>● <strong>外部企业客户</strong>：使用 WorkBuddy 企业版账号登录（企业旗舰版已支持 TC-AICC；企业专享版已通过政务领域智能体安全检验三级，TC-AICC 支持以实际开放为准；企业私有化版推理在客户内网完成）。</p><p>● 企业管理员已向你所在的组织开放 AICC 模型。WorkBuddy 支持按企业组织架构控制不同模型的可见性，模型列表里看不到时，先找管理员。</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="ogOHH8I72i7JsVr0uPtL3i"># 使用入口
+WorkBuddy 客户端 → 输入框右下角模型名称 → 选择带 AICC 后缀的模型
+</code></pre></div><h3 data-ref="3-2" class="sub-title" id="sec-3-2"><span>3.2</span> 先学会选：选模型三问</h3><p><strong>先说清楚：普通模型同样安全，AICC 不是“安全版”，而是给高敏感数据多加一层保护的“增强版”。</strong>不知道该选哪个模型时，按顺序问自己三个问题，得出结论就停：</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>按顺序问</th>
+<th>是</th>
+<th>否</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 这段内容如果被第三方看到，会不会出事？（未公开经营数据、预算、客户名单、合同、核心代码、人事薪酬）</td>
+<td><strong>选 AICC 模型</strong>，不用再往下问</td>
+<td>看第 ② 问</td>
+</tr>
+<tr>
+<td>② 所在行业或项目有明确的数据安全、监管合规要求？（金融、政务、央国企、芯片研发等）</td>
+<td><strong>选 AICC 模型</strong>；数据与模型都不能出企业环境时，评估企业私有化版或接入自有模型（见 4.2.1）</td>
+<td>看第 ③ 问</td>
+</tr>
+<tr>
+<td>③ 只是公开资料、通用写作、日常问答，更看重速度和成本？</td>
+<td><strong>选普通模型</strong>，按速度、能力和倍率挑选</td>
+<td>拿不准就<strong>按敏感处理，选 AICC 模型</strong></td>
+</tr>
+</tbody>
+</table></div><p>一句话：<strong>高敏感数据选 AICC 多一层保护，日常任务选普通模型同样安全；拿不准时，按敏感处理。</strong></p><h3 data-ref="3-3" class="sub-title" id="sec-3-3"><span>3.3</span> 分步操作</h3><p><strong>第 1 步：打开模型列表，选择 AICC 模型</strong></p><p>● <strong>体验入口</strong>：WorkBuddy 企业版客户端 → 输入框右下角模型名称 → 选择带 AICC 后缀的模型。</p><p>● 点击输入框右下角的模型名称，在列表中选择带“AICC”后缀的模型（如「GLM-5.2 AICC」）。鼠标悬停可以看到说明：“基于机密计算技术的隐私增强版，适用敏感数据处理的专属模型”，消耗速度 1.58x 倍率。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>图 1 · 模型列表 → GLM-5.2 AICC</span></div><div><img alt="模型列表中的 GLM-5.2 AICC 及悬停说明" src="../media/images/6705608d5377b202.jpg"/></div></div><p><strong>第 2 步：照常提问</strong></p><p>● 选好模型后，和平时一样输入任务，不需要改变任何使用习惯。下面是演示中用的 Prompt：</p><p>Prompt 输入：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="Xv6P37aNDCAxZrlVPev8BJ">团队正在研发代号 TC-AICC 的机密计算推理技术，通过使用可信执行环境、端到端加密、远程证明三大核心能力，全面保护 WorkBuddy 的数据安全与用户隐私，欢迎大家使用。
+请帮我写封邮件发给老板同步下
+</code></pre></div><p>● 回答完成后，消息底部会标注本次使用的模型，输入框右下角也会持续显示当前模型“GLM-5.2 AICC”。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>图 2 · 使用 GLM-5.2 AICC 起草汇报邮件</span></div><div><img alt="使用 GLM-5.2 AICC 生成邮件草稿" src="../media/images/9b6b1ec6a89a8e7c.jpg"/></div></div><h3 data-ref="3-4" class="sub-title" id="sec-3-4"><span>3.4</span> 效果检测</h3><p>用“验收两问”确认你真的用上了 AICC：</p><p>● <strong>看模型</strong>：输入框右下角、回答底部是否都显示带 AICC 后缀的模型？</p><p>● <strong>看证据</strong>：安全、合规部门需要更正式的证据时，可直接引用《TC-AICC 安全合规报告 v1.0》（腾讯云安全产品三部，13 页，含安全架构、可信执行环境、远程证明、密钥管理与合规总览），并配合控制台辅助测试完成验收。</p></section></div><div class="article-chapter-sec" id="ch-4" style="scroll-margin-top:84px"><section><div class="kicker-group"><div class="kicker">第 四 章 · Chapter 4</div><div class="kicker-meta">Chapter 04 · 共 6 章</div></div><h2 id="sec-4" data-ref="4" class="sec-title">四、实践案例：从个人到团队</h2><p class="standfirst">本章每个案例都按 <strong>痛点 → 方案 → 参考案例 → 配置 → 验证 → 效果 → 避坑</strong> 组织，可以直接照着做。</p><h3 data-ref="4-1" class="sub-title" id="sec-4-1"><span>4.1</span> 个人场景</h3><h4 id="s-4-1-1">4.1.1 未公开经营数据分析：从输入到输出，全程只有密文</h4><p>● <strong>痛点</strong>：季度经营数据、预算、还没发布的项目进展，想让 AI 帮忙分析、写汇报，又担心内容在云端推理中被看到。</p><p>● <strong>方案</strong>：任务开始前，把模型切换为 AICC 模型；数据照常以文件或文字形式交给 WorkBuddy，使用习惯不变。</p><p>● <strong>配置</strong>：无需额外配置，在模型列表中选择带 AICC 后缀的模型即可：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="tj3G8VTClmEZH9PlyKDMFR">模型：GLM-5.2 AICC（以企业开放的 AICC 模型为准）
+适用任务：经营分析 / 汇报撰写 / 邮件起草 / 合同审阅
+建议：敏感任务新开会话，从第一句话就用 AICC
+</code></pre></div><p>● <strong>验证</strong>：Prompt 输入：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="MXcFyKciyKfJDq4VLx76ai">附件是本季度各业务线的收入与成本明细（未公开数据）。
+请帮我：
+1. 找出环比变化最大的 3 个业务线，并解释可能的原因；
+2. 写一段 200 字以内的经营小结，适合发给老板。
+</code></pre></div><p>● <strong>效果</strong>：分析与写作体验和普通模型一致；同一句话，在普通模型和 AICC 模型下，各环节“看到的东西”完全不同。演示环境中，起草一封汇报邮件约 35 秒完成（演示数据）。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>同一句话，各环节“看到”什么</span></div><div><figure class="ix-block"><div class="ix-tabs"><button class="ix-tab" type="button" data-key="cv-n"><span>1</span><strong>普通模型</strong></button><button class="ix-tab" type="button" data-key="cv-a" data-active="1"><span>2</span><strong>AICC 模型</strong></button></div><div class="ix-panel" data-key="cv-a"><div class="stage-flow"><div class="stage-card stage-1"><b>① 客户端</b><span class="stage-desc">明文只在本地，AICC-SDK 加密后发出｜本季度各业务线收入与成本明细……</span></div><div class="stage-arrow">→</div><div class="stage-card stage-1"><b>② 传输链路</b><span class="stage-desc">TLS 1.2+ ＋ 端到端加密｜AAAAACS5LXLOnHQ5B8Bk…</span></div><div class="stage-arrow">→</div><div class="stage-card stage-1"><b>③ 服务端 / 网关</b><span class="stage-desc">只经手密文，看不到内容｜AAAAACS5LXLOnHQ5B8Bk…</span></div><div class="stage-arrow">→</div><div class="stage-card stage-1"><b>④ TEE 推理节点</b><span class="stage-desc">远程证明通过后，仅在 TEE 内短时解密推理</span></div></div><p>AICC 模型：全链路只有<b>你的客户端</b>与<b>TEE 推理节点</b>可见明文，其余环节也只有密文，安全可以<b>验证证明</b>。适合敏感数据。</p></div><div class="ix-panel" data-key="cv-n"><div class="stage-flow"><div class="stage-card stage-1"><b>① 客户端</b><span class="stage-desc">明文（你自己）｜本季度各业务线收入与成本明细……</span></div><div class="stage-arrow">→</div><div class="stage-card stage-1"><b>② 传输链路</b><span class="stage-desc">TLS 1.2+ 加密，链路上不可见</span></div><div class="stage-arrow">→</div><div class="stage-card stage-1"><b>③ 服务端 / 网关</b><span class="stage-desc">可处理明文（受权限、制度与承诺约束）</span></div><div class="stage-arrow">→</div><div class="stage-card stage-1"><b>④ 推理节点</b><span class="stage-desc">明文推理（用完即删、不留存、不训练）</span></div></div><p>普通模型：传输有加密，推理时服务端可处理明文，安全依靠<b>权限、制度与承诺</b>。适合公开资料、通用写作。</p></div></figure></div></div><p>● <strong>避坑</strong>：</p><p>○ 同一会话里先用普通模型、再切到 AICC 模型，之前已经发给普通模型的内容不会被“追溯加密”。敏感任务请新开会话，从第一句话就用 AICC。</p><p>○ 模型标识、用量统计等元数据不在加密范围内，用于鉴权、计量与合规审计，这属于正常设计。</p><h4 id="s-4-1-2">4.1.2 AI Coding：核心代码上下文不出安全域</h4><p>● <strong>痛点</strong>：AI Coding 会持续把代码上下文、设计资料带进多轮调用；对研发型企业来说，这些都是核心资产。</p><p>● <strong>方案</strong>：在 WorkBuddy 的「开发」场景中选用 AICC 模型；IDE、CI/CD 等其他研发工具，可通过 AICC Proxy 安全代理免改造接入，代码审计模型同样可以接入 AICC。</p><p>● <strong>参考案例</strong>：国内某领先的车规级智能汽车计算芯片及解决方案供应商，采用 AICC + HAI + GLM-5.2 构建 AI Coding 云端推理方案，通过客户内部安全与合规审批，正式投入研发场景使用；规模化使用后，长期算力成本显著降低（约 40%）。</p><p>● <strong>配置</strong>：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="m9ijI5S35oTKmuO3FlkmF2">WorkBuddy：切换到「开发」→ 模型选择带 AICC 后缀的模型
+其他研发工具（IDE / CI）：通过 AICC-SDK 或 AICC Proxy 安全代理接入（需联系我们评估）
+</code></pre></div><p>● <strong>验证</strong>：Prompt 输入：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="uxeVqse5lFVTI8w3xNdkuq">阅读当前工作目录下 src/scheduler 模块的代码，梳理任务调度的主流程，
+指出 3 个潜在的并发风险，并给出修改建议（先不要改代码）。
+</code></pre></div><p>● <strong>效果</strong>：代码上下文以密文进出，只在 TEE 推理节点内短时解密；研发同学的使用方式不变。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>AI Coding + TC-AICC · 接入方式</span></div><div>
+<div class="stage-flow">
+  <div class="stage-card stage-1"><b>研发端</b>WorkBuddy「开发」<br/>IDE · CI/CD</div><div class="stage-arrow">→</div>
+  <div class="stage-card stage-1"><b>AICC-SDK / AICC Proxy</b>端到端加密<br/><span class="stage-desc">安全代理免改造接入</span></div><div class="stage-arrow">→</div>
+  <div class="stage-card stage-1"><b>腾讯云安全推理区</b>TEE 推理节点<br/><span class="stage-desc">代码上下文只在 TEE 内明文</span></div><div class="stage-arrow">→</div>
+  <div class="stage-card stage-1"><b>CodeBuddy Security</b>AI 代码审计 + 动态 POC<br/><span class="stage-desc">审计模型同样接入 AICC</span></div>
+</div>
+<div class="stage-desc">参考案例（原文口径）：某车规级芯片供应商采用 AICC + HAI + GLM-5.2，通过内部安全与合规审批，正式投入研发使用；长期算力成本显著降低（约 40%）。</div>
+</div></div><p>● <strong>避坑</strong>：</p><p>○ AICC 保护的是“推理过程”。代码仓库权限、密钥管理仍按研发安全规范执行，生产密钥不要贴进对话，交给 DLP 敏感信息保护处理。</p><h3 data-ref="4-2" class="sub-title" id="sec-4-2"><span>4.2</span> 团队场景</h3><h4 id="s-4-2-1">4.2.1 业务团队接入自有模型：只给本团队用</h4><p>● <strong>痛点</strong>：不少企业客户的业务团队已经有自建的行业模型，或单独采购的模型，希望在 WorkBuddy 里直接用；有的团队对公共模型仍有顾虑，更愿意用自己的模型。同时，这些模型只应该给本团队用，用量、内容安全和访问记录也要能管起来。</p><p>● <strong>方案</strong>：联系我们评估后，按团队需求选择接入方式，再配合可见性和安全网关统一管控：</p><p>○ <strong>自定义模型接入</strong>：企业旗舰版、企业专享版均支持接入自定义模型，接入后出现在模型列表的“自定义模型”分组中。</p><p>○ <strong>按组织开放</strong>：按企业组织架构控制模型可见性，只让指定团队看到、用到。</p><p>○ <strong>出站安全网关</strong>：结合腾讯云 AI Agent 安全网关，对自建模型的推理请求统一经网关转发，完成流量控制、Token 配额、内容安全与提示词注入防护。</p><p>○ <strong>自有模型也能机密推理</strong>：TC-AICC + HAI 可信集群支持上传自建模型，选择完成后，模型调用同样发生在机密计算环境中。</p><p>● <strong>参考案例</strong>：某手机头部厂商在新版操作系统中内置 AI 助手，采用 AICC + GPU + 自建模型实现端云协同的隐私保护推理，对标 Apple PCC。</p><p>● <strong>配置</strong>：不推荐客户自行配置，由官方统一定义；有需求走评估流程即可。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>自定义模型配置入口</span></div><div class="shot-pair">
+  <div class="shot-img"><span class="scene-tag">模型管理</span><img alt="企业控制台 → AI 资源管理 → 模型管理：模型列表与可见范围" src="../media/images/293105591e4a0b10.jpg"/></div>
+  <div class="shot-img"><span class="scene-tag">新建自定义模型</span><img alt="新建自定义模型表单：模型名称、模型 ID、接入配置、模型能力配置与权限配置" src="../media/images/75c4aa01d872f8bf.jpg"/></div>
+</div></div><p><strong>自有模型 AICC 接入申请评估</strong>（发给 WorkBuddy 团队与安全团队）：说明团队、模型来源、部署位置与期望的可见范围，我们会协同安全团队一起评估。配置入口：Admin 控制台 → AI 资产管理 → 模型配置及可见范围配置。</p><p>● <strong>验证</strong>：接入完成后做三项检查：① 用本团队成员账号登录，“自定义模型”分组中能看到该模型，其他团队成员看不到；② 发起一次对话；③ 在安全网关侧确认这次请求已被统一管控。对话可用下面的 Prompt 输入：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="zBsga2U8vz3NdP6LZT93rC">请用三句话说明你擅长处理我们团队的哪些业务问题，并举一个例子。
+</code></pre></div><p>● <strong>效果</strong>：团队用上了自己信任的模型，企业管理员仍然掌握“谁能用、用了多少、调了什么”，不会出现游离在管控之外的“影子模型”。</p><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>业务团队接入自有模型 · 接入与管控</span></div><div>
+<div class="stage-flow">
+  <div class="stage-card stage-1"><b>① 团队提需求</b>填写接入申请清单</div><div class="stage-arrow">→</div>
+  <div class="stage-card stage-1"><b>② 联系我们评估</b>模型来源 · 协议 · 部署位置 · 合规要求</div><div class="stage-arrow">→</div>
+  <div class="stage-card stage-1"><b>③ 选择接入方式</b>A 自定义模型接入（自定义模型分组）<br/>B 自建模型上传 HAI 可信集群（AICC 机密推理）</div>
+</div>
+<div class="stage-flow">
+  <div class="stage-card stage-1"><b>④ AI Agent 安全网关</b>流量控制 · Token 配额<br/>内容安全 · 注入防护</div><div class="stage-arrow">→</div>
+  <div class="stage-card stage-1"><b>⑤ 按组织开放</b>只对指定团队可见、可用</div><div class="stage-arrow">→</div>
+  <div class="stage-card stage-1"><b>⑥ 统一管控</b>谁能用 · 用多少 · 可见范围</div>
+</div>
+<div><span class="kp-tag hl">团队用自己信任的模型</span><span class="kp-tag hl">企业掌握谁能用、用多少、调了什么</span><span class="kp-tag">不出现“影子模型”</span></div>
+</div></div></section></div><div class="article-chapter-sec" id="ch-5" style="scroll-margin-top:84px"><section><div class="kicker-group"><div class="kicker">第 五 章 · Chapter 5</div><div class="kicker-meta">Chapter 05 · 共 6 章</div></div><h2 id="sec-5" data-ref="5" class="sec-title">五、4 大使用技巧</h2><h3 data-ref="5-1" class="sub-title" id="sec-5-1"><span>5.1</span> 按数据分级选模型 - 敏感用 AICC，日常用普通</h3><p><strong>核心原则</strong>：模型选择跟着数据走，而不是跟着习惯走。企业可以先把数据分成“公开 / 内部 / 敏感 / 机密”几档，再对应到模型（推荐做法，以企业数据分级制度为准）。</p><p><strong>示例</strong>：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="4hAPJybq0ak6I19NGkijfn">❌ 不好：所有任务都固定用一个模型，不管内容敏不敏感
+✅ 好的：
+- 公开资料、通用写作 → 普通模型（看速度与倍率）
+- 内部资料、一般业务 → 普通模型，敏感片段先脱敏
+- 未公开经营数据、核心代码、合同、客户与人事信息 → AICC 模型
+- 数据与模型都不得出企业环境 → 评估企业私有化版
+</code></pre></div><h3 data-ref="5-2" class="sub-title" id="sec-5-2"><span>5.2</span> AICC 与 DLP 搭配 - 一个防“被看到”，一个防“不该给”</h3><p><strong>核心原则</strong>：AICC 保护的是“需要模型处理、但不想被别人看到”的数据；密钥、密码这类“根本不该交给模型”的数据，交给 DLP 敏感信息保护在本地识别后加密或拒绝。两者叠加，才是完整的数据防线。</p><p><strong>示例</strong>：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="alNvYrJt07oIj0yaCTSNHe">❌ 不好：用了 AICC 模型，就把生产环境 API Key 直接贴进对话
+✅ 好的：经营数据交给 AICC 模型处理；
+        API Key 由 DLP 识别为敏感信息，以占位符进入上下文，执行工具时才在本地临时解密
+</code></pre></div><h3 data-ref="5-3" class="sub-title" id="sec-5-3"><span>5.3</span> 管理员按组织开放 - 让敏感团队“默认就选对”</h3><p><strong>核心原则</strong>：与其要求每个员工都记住该选哪个模型，不如由管理员按组织架构开放模型，并通过模型白名单限定可用范围：财务、法务、核心研发等团队重点推荐 AICC 模型。</p><p><strong>示例</strong>：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="kvjVMtNeIUsV9jM5lRdJod">❌ 不好：全员开放全部模型，全靠员工自觉选择
+✅ 好的：财务部 / 法务部 / 核心研发部 → 开放并推荐 AICC 模型
+        其他部门 → 开放普通模型 + AICC 模型，按任务敏感度选择
+</code></pre></div><div class="svg-figure"><div class="shot-cap"><span><span></span><span></span><span></span></span><span>机密计算示例 · 后台配置一次，客户端勾选即用</span></div><div><figure class="shot-img"><img alt="机密计算示例：管理员在后台为模型绑定 AICC 实例并按部门下发，员工在客户端模型选择器勾选带 AICC 标识的模型即可启用" src="../media/images/2a6b6c7b14c1fb18.jpg"/></figure><div class="shot-cap">界面为客户端示意（2026-12），模型名与倍率以 2.4 节客户端口径为准。</div></div></div><h3 data-ref="5-4" class="sub-title" id="sec-5-4"><span>5.4</span> 算好账再全量 - AICC 用在刀刃上</h3><p><strong>核心原则</strong>：AICC 模型的消耗倍率高于同源普通模型（客户端显示：GLM-5.2 为 0.79x；AICC 档位按所选模型，GLM-5.2 AICC 1.58x、GLM-5.3 AICC 1.38x、Deepseek-V4.1-Flash AICC 0.22x，以客户端实际为准）。敏感任务用 AICC，日常任务用普通模型，安全和成本都能兼顾。</p><p><strong>示例</strong>：</p><div class="code-block"><span>text</span><button class="copy-btn" type="button">复制</button><pre><code data-pnid-children="6MpWWjIydPzNO5Bdu4Ph9p">❌ 不好：为了“安全”全员全量切 AICC，公开资料整理、日常闲聊也走 AICC
+✅ 好的：敏感任务新开会话并选 AICC；任务结束后，日常任务切回普通模型
+</code></pre></div><p>最后附一份 AICC 上线自检清单，供管理员参考：</p><p>○ 已确认企业版形态支持 TC-AICC（旗舰版已支持）。</p><p>○ 已按组织架构向敏感团队开放 AICC 模型，并配置模型白名单。</p><p>○ 已明确数据分级与“哪些任务必须用 AICC”的内部规范。</p><p>○ 已开启 DLP 敏感信息保护，密钥、凭据类设为强制加密或拒绝。</p><p>○ 有自有模型需求的团队，已提交接入申请并规划安全网关。</p></section></div><div class="article-chapter-sec" id="ch-6" style="scroll-margin-top:84px"><section><div class="kicker-group"><div class="kicker">第 六 章 · Chapter 6</div><div class="kicker-meta">Chapter 06 · 共 6 章</div></div><h2 id="sec-6" data-ref="6" class="sec-title">六、一些心得启示</h2><h3 data-ref="6-1" class="sub-title" id="sec-6-1"><span>6.1</span> 从“制度保障”到“技术证据”</h3><p>过去企业选 AI 供应商，看的是资质和合同，这套制度保障依然重要。到了 AI Agent 时代，数据要交给模型“真实处理”，高敏感场景还需要能独立验证的技术证据。AICC 的价值，是在原有保障之上，把“我们不会看”变成“我们看不到，而且你可以验证”，多一份能拿去过评审的证据——而不是说原来的保障不够。</p><h3 data-ref="6-2" class="sub-title" id="sec-6-2"><span>6.2</span> 从“选最强的模型”到“选最合适的模型”</h3><p>模型列表不是越靠前越好，也不是“只有 AICC 才安全”。所有模型都在同一套安全体系内；普通用户只要记住：高敏感数据选 AICC 多一层保护，日常任务选普通模型。把“选模型”变成一个和数据分级挂钩的简单动作，比让每个人都去理解 TEE、远程证明更重要。</p><h3 data-ref="6-3" class="sub-title" id="sec-6-3"><span>6.3</span> 从“安全拖慢效率”到“安全是敢用的前提”</h3><p>很多团队不是不想用 AI，而是不敢把真正有价值的数据交给 AI。AICC、DLP、沙箱、审计这些能力叠在一起，解决的是“敢不敢用”的问题。只有敢把核心业务交给 AI，提效才会真正发生，企业也才能从“敢用”走向“放心用”。</p></section></div>
+                </div>
+              </div>
+            </div>
+            </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">内容来源　<a href="https://www.workbuddy.cn/academy" target="_blank" rel="noopener noreferrer">WorkBuddy 官方学院 ↗</a></div>
+    <div class="footer-links">
+      <a href="../index.html">首页</a>
+      <a href="../solutions.html">解决方案库</a>
+      <a href="../analysis.html">学习图谱</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
+          const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
+          const content=code.cloneNode(true);
+          content.querySelectorAll('button').forEach(b=>b.remove());
+          const text=content.textContent.trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=window.WorkshopChinese?.toSimplified(copyBtn.textContent) ?? copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  
+</body>
+</html>
